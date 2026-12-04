@@ -1,0 +1,483 @@
+/* Terrassencamping & Hotel Maltatal · Startseite (Entwurf)
+   Marke: Terrasse für Terrasse. Tauernblau, Kalk, Besley + Instrument Sans. Form: gerade Kanten, Stufenkante. */
+@font-face{font-family:Besley;src:url(fonts/besley.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:Besley;src:url(fonts/besley-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+
+:root{
+  --blau:#14284B;--nacht:#0E1D38;--malta:#1F6AA5;--rot:#B0284F;--rot-d:#93203F;--kalk:#FAF7F0;--dunst:#E1ECF3;--laerche:#E2B25C;--holz:#F0E4CC;--fels:#55607A;
+  --stufe-hell:#B5CDE0;
+  --linie:rgba(20,40,75,.18);
+  --serif:Besley,Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rand:clamp(1.125rem,5vw,4.5rem);
+  --kopf:74px;
+  --s:clamp(18px,2.2vw,30px);            /* Höhe und Tiefe einer Stufe */
+  --ab:clamp(3rem,5.2vw,4.75rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kalk);color:var(--blau);font:400 1.0625rem/1.6 var(--sans);overflow-x:hidden}
+@media (min-width:760px){body{font-size:1.1875rem}}
+img,picture{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.012em;text-wrap:balance}
+p{margin:0 0 1em;max-width:34em;text-wrap:pretty}
+a{color:var(--malta);text-underline-offset:.18em}
+a:hover{color:var(--blau)}
+:focus-visible{outline:3px solid var(--malta);outline-offset:3px}
+figure{margin:0}
+ul,ol,dl,dd{margin:0;padding:0;list-style:none}
+address{font-style:normal}
+.sprung{position:absolute;left:-999px;top:0;background:var(--blau);color:#fff;padding:.8rem 1rem;z-index:100}
+.sprung:focus{left:0}
+.w{width:min(100% - 2*var(--rand),81rem);margin-inline:auto}
+.ab{padding-block:var(--ab)}
+.kz{font:600 .9375rem/1.25 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--malta);margin:0 0 1.1rem}
+.laut{font-size:clamp(2.125rem,1.2rem + 3.3vw,3.75rem);line-height:1.08}
+.leise{font-size:clamp(1.75rem,1.3rem + 1.4vw,2.5rem);line-height:1.15}
+h3{font-size:clamp(1.375rem,1.2rem + .5vw,1.625rem);font-weight:600;line-height:1.25}
+.laut + p,.leise + p{margin-top:1.2rem}
+.zahl{display:block;font:500 clamp(3.25rem,2rem + 5vw,6.5rem)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.klein,.hinweis{font-size:1rem;line-height:1.55;color:var(--fels)}
+.klein{max-width:62em}
+figcaption{font-size:1rem;line-height:1.45;color:var(--fels);margin-top:.7rem}
+
+/* Knöpfe: Rechtecke, keine Pillen */
+.knopf{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.9rem 1.6rem;background:var(--rot);color:#fff;font:600 1.125rem/1.1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.knopf:hover{background:var(--rot-d);color:#fff}
+.knopf-2{background:transparent;color:var(--blau);box-shadow:inset 0 0 0 2px var(--blau)}
+.knopf-2:hover{background:var(--blau);color:#fff}
+
+/* Die Stufenkante */
+.stufe-ur{clip-path:polygon(0 0,100% 0,100% calc(100% - 2*var(--s)),calc(100% - 2*var(--s)) calc(100% - 2*var(--s)),calc(100% - 2*var(--s)) calc(100% - var(--s)),calc(100% - 4*var(--s)) calc(100% - var(--s)),calc(100% - 4*var(--s)) 100%,0 100%)}
+.stufe-ul{clip-path:polygon(0 0,100% 0,100% 100%,calc(4*var(--s)) 100%,calc(4*var(--s)) calc(100% - var(--s)),calc(2*var(--s)) calc(100% - var(--s)),calc(2*var(--s)) calc(100% - 2*var(--s)),0 calc(100% - 2*var(--s)))}
+
+/* Fotos decken sich einmal auf. Text bewegt sich nie. */
+.js .zeig{opacity:0;transition:opacity .9s ease}
+.js .zeig.da{opacity:1}
+.js .zeig img{transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .zeig.da img{transform:none}
+.zeig{overflow:hidden}
+.abzug.zeig{overflow:visible}.js .abzug.zeig img{transform:none}
+
+/* ---------- Kopf ---------- */
+.kopf{position:fixed;inset:0 0 auto 0;height:var(--kopf);z-index:50;background:var(--kalk);border-bottom:1px solid var(--linie);display:flex;align-items:center;gap:1.5rem;padding-inline:var(--rand)}
+.kopf-logo{display:block;flex:none;margin-right:auto}
+.kopf-logo img{height:50px;width:auto}
+.logo-kompakt{display:none}
+.kopf-nav{display:flex;gap:clamp(.9rem,1.6vw,1.75rem)}
+.kopf-nav a,.kopf-tel{color:var(--blau);text-decoration:none;font:500 1rem/1 var(--sans);padding:.75rem 0;white-space:nowrap}
+.kopf-nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.kopf-tel{font-weight:700;font-variant-numeric:tabular-nums}
+.kopf-knopf{min-height:2.875rem;padding:.6rem 1.15rem;font-size:1rem}
+.kopf-menue{display:none;min-height:2.875rem;padding:0 1rem;background:none;border:2px solid var(--blau);color:var(--blau);font:600 1rem/1 var(--sans);cursor:pointer}
+@media (max-width:1339px){
+  .kopf-menue{display:block}
+  .kopf-nav{position:absolute;top:100%;left:0;right:0;background:var(--kalk);border-bottom:1px solid var(--linie);flex-direction:column;gap:0;padding:.5rem var(--rand) 1.25rem;display:none}
+  .kopf-nav.offen{display:flex}
+  .kopf-nav a{padding:1rem 0;border-bottom:1px solid var(--linie);font-size:1.125rem}
+}
+@media (max-width:759px){
+  :root{--kopf:64px}
+  .kopf{gap:.75rem}
+  .kopf-tel,.kopf-knopf,.logo-quer{display:none}
+  .logo-kompakt{display:block}
+  .kopf-logo img{height:40px}
+}
+
+/* ---------- 1 Erster Bildschirm ---------- */
+.hero{position:relative;overflow:hidden;margin-top:var(--kopf);height:calc(100svh - var(--kopf));min-height:35rem;max-height:62.5rem;background:var(--dunst)}
+.hero-bild{position:absolute;inset:0;overflow:hidden;background:#55733F center/cover no-repeat}
+.hero-bild picture,.hero-bild img{width:100%;height:100%}
+.hero-bild img{object-fit:cover;object-position:0% 15%;filter:saturate(.86)}
+/* „Hier sind wir“ als Schildchen, die Spitze zeigt auf das Freibad */
+.pin{position:absolute;left:58%;top:66%;transform:translate(-50%,-100%);padding-bottom:1.7rem;pointer-events:none;white-space:nowrap;z-index:1}
+.pin b{display:block;background:var(--kalk);color:var(--blau);font:600 1.0625rem/1.2 var(--sans);padding:.6rem .85rem}
+.pin::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:1.7rem;margin-left:-1px;background:var(--kalk)}
+.pin::before{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;background:var(--rot);border:2px solid var(--kalk);border-radius:50%;z-index:1}
+@media (prefers-reduced-motion:no-preference){.pin::before{animation:ring 1.6s ease-out .9s 2}}
+@keyframes ring{from{box-shadow:0 0 0 0 rgba(250,247,240,.8)}to{box-shadow:0 0 0 22px rgba(250,247,240,0)}}
+.hero-tafel{position:absolute;left:0;bottom:0;width:clamp(30rem,36vw,40rem);background:var(--kalk);padding:calc(2*var(--s) + .9rem) clamp(1.5rem,2.6vw,2.75rem) clamp(1.25rem,2.8vh,2rem) var(--rand);
+  clip-path:polygon(0 0,calc(100% - 4*var(--s)) 0,calc(100% - 4*var(--s)) var(--s),calc(100% - 2*var(--s)) var(--s),calc(100% - 2*var(--s)) calc(2*var(--s)),100% calc(2*var(--s)),100% 100%,0 100%)}
+.hero-tafel .kz{margin-bottom:.9rem}
+h1{font-size:clamp(2.5rem,1.2rem + 2.6vw,4.25rem);line-height:1.04}
+.hero-satz{margin:1.1rem 0 1.5rem;max-width:30em}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.75rem}
+.hero-saison{margin:1rem 0 0;font-size:1rem;color:var(--fels)}
+.hero-belege-handy{display:none}
+.hero-belege{position:absolute;right:0;bottom:0;display:flex;gap:1.75rem;background:var(--blau);color:#fff;padding:1rem var(--rand) 1rem 1.75rem;font-size:1rem;line-height:1.3}
+.hero-belege b{font-weight:700;margin-right:.3em}
+@media (max-height:719px) and (min-width:760px){
+  h1{font-size:clamp(2.25rem,1rem + 2.9vw,3.5rem)}
+  .hero-satz{margin:.8rem 0 1.1rem;font-size:1.0625rem}
+  .hero-tafel{padding-top:calc(2*var(--s) + .6rem)}
+}
+@media (max-width:1239px){.hero-belege li:last-child{display:none}}
+@media (max-width:1023px){.hero-belege{display:none}.hero-belege-handy{display:block;margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid var(--linie);font-size:1rem;line-height:1.45}.hero-tafel{width:min(36rem,54vw)}}
+@media (max-width:899px){
+  .hero{height:auto;min-height:0;max-height:none;background:var(--kalk)}
+  .hero-bild{position:relative;height:46svh;min-height:17.5rem;max-height:26rem}
+  .hero-bild img{object-position:30% 62%}
+  .hero-belege{display:none}.hero-belege-handy{display:block;margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid var(--linie);font-size:1rem;line-height:1.45}
+  .hero-tafel{position:relative;width:100%;margin-top:calc(-2*var(--s));padding:calc(2*var(--s) + .6rem) var(--rand) 1.75rem;
+    clip-path:polygon(0 0,62% 0,62% var(--s),81% var(--s),81% calc(2*var(--s)),100% calc(2*var(--s)),100% 100%,0 100%)}
+  .hero-satz{margin:.9rem 0 1.2rem}
+  .knoepfe .knopf{flex:1 1 100%}
+}
+
+@media (max-width:759px){.hero-bild img{object-position:50% 62%}}
+
+/* ---------- 2 Stellplätze: die Kategorien steigen als Kalk-Fläche ins Foto ---------- */
+.stell{padding-top:var(--ab)}
+.stell-kopf{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,5rem);align-items:start;margin-left:max(var(--rand),calc((100% - 81rem)/2))}
+.stell-text{padding-top:clamp(0rem,2vw,2rem)}
+.stell-bild img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.stell-flaeche{position:relative;background:var(--kalk);margin-top:calc(-3*var(--s));padding:calc(3*var(--s) + 1.75rem) 0 var(--ab);
+  clip-path:polygon(0 calc(3*var(--s)),45% calc(3*var(--s)),45% calc(2*var(--s)),51% calc(2*var(--s)),51% var(--s),57% var(--s),57% 0,100% 0,100% 100%,0 100%)}
+.stell-unten{display:grid;grid-template-columns:4fr 8fr;gap:clamp(1.5rem,5vw,5rem);align-items:start}
+.kat-kopf .hinweis{margin:1rem 0 0}
+.kat > div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.75rem 0;border-top:1px solid var(--linie)}
+.kat > div:last-child{border-bottom:1px solid var(--linie)}
+.kat dt{font:600 1.125rem/1.4 var(--serif)}
+.liste{border-top:1px solid var(--linie)}
+.liste li{padding:.7rem 0;border-bottom:1px solid var(--linie)}
+@media (max-width:759px){
+  .stell-kopf,.stell-unten{grid-template-columns:1fr}
+  .stell-kopf{margin-inline:0;gap:1.75rem}
+  .stell-text{padding-inline:var(--rand)}
+  .stell-flaeche{margin-top:calc(-2*var(--s));padding-top:calc(2*var(--s) + 1.25rem);clip-path:polygon(0 calc(2*var(--s)),19% calc(2*var(--s)),19% var(--s),38% var(--s),38% 0,100% 0,100% 100%,0 100%)}
+  .stell-unten{gap:1.25rem}
+  .kat > div{grid-template-columns:1fr;gap:.2rem;padding:.7rem 0}
+}
+
+/* ---------- 5 Sanitär: Foto breit, die Texttafel steigt hinein ---------- */
+.sani{position:relative}
+.sani-bild img{width:100%;aspect-ratio:21/8;object-fit:cover}
+.sani-tafel{position:absolute;left:0;bottom:0;width:min(33rem,48%);background:var(--kalk);padding:calc(2*var(--s) + .9rem) clamp(1.5rem,3vw,2.75rem) 0 0;
+  clip-path:polygon(0 0,calc(100% - 4*var(--s)) 0,calc(100% - 4*var(--s)) var(--s),calc(100% - 2*var(--s)) var(--s),calc(100% - 2*var(--s)) calc(2*var(--s)),100% calc(2*var(--s)),100% 100%,0 100%)}
+.sani-tafel p{margin:.8rem 0 0}
+@media (max-width:899px){
+  .sani-tafel{position:relative;width:auto;margin-top:calc(-2*var(--s));padding:calc(2*var(--s) + .75rem) 0 0;clip-path:polygon(0 0,62% 0,62% var(--s),81% var(--s),81% calc(2*var(--s)),100% calc(2*var(--s)),100% 100%,0 100%)}
+  .sani-bild img{aspect-ratio:16/9}
+}
+@media (max-width:759px){.sani{width:100%}.sani-tafel{padding-inline:var(--rand)}}
+
+/* ---------- 3 Freibad und Familie ---------- */
+.bad{padding-bottom:var(--ab)}
+.bad-bild{position:relative;height:min(80vh,56rem);min-height:26rem}
+.bad-bild picture,.bad-bild img{width:100%;height:100%}
+.bad-bild img{object-fit:cover;object-position:50% 40%}
+.bad-bild figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:6rem var(--rand) clamp(1.5rem,4vh,2.75rem);color:#fff;font:500 clamp(1.5rem,1rem + 1.9vw,2.75rem)/1.15 var(--serif);letter-spacing:-.01em;background:linear-gradient(rgba(14,29,56,0),rgba(14,29,56,.62));text-shadow:0 1px 12px rgba(14,29,56,.55)}
+.bad-raster{display:grid;grid-template-columns:7fr 4fr;gap:clamp(2rem,6vw,6rem);align-items:end;margin-top:clamp(2.5rem,5vw,4rem)}
+.bad-text .zahl{font-size:clamp(3rem,1.6rem + 4.6vw,6rem);margin-bottom:.9rem;white-space:nowrap}
+.bad-leiter img{width:100%;aspect-ratio:1;object-fit:cover;object-position:12% 50%}
+.drei-formate{display:grid;grid-template-columns:5fr 3fr 4fr;gap:clamp(1rem,2.6vw,2.5rem);margin-top:clamp(2rem,4vw,3.25rem);align-items:start}
+.drei-formate img{width:100%;object-fit:cover}
+.f-quer img{aspect-ratio:3/2}.f-hoch img{aspect-ratio:4/5;object-position:60% 50%}.f-quadrat img{aspect-ratio:1}
+.f-quer{margin-top:var(--s)}.f-quadrat{margin-top:calc(.5*var(--s))}
+@media (max-width:759px){
+  .bad-bild{height:60svh;min-height:22rem}
+  .bad-bild img{object-position:50% 50%}
+  .bad-raster{grid-template-columns:1fr;gap:1.5rem;align-items:start}
+  .bad-leiter{margin-inline:calc(-1*var(--rand))}
+  .bad-leiter img{aspect-ratio:3/2}
+  .drei-formate{grid-template-columns:1fr 1fr;row-gap:1.5rem}
+  .f-quer{grid-column:1/-1;margin-top:0}
+  .f-quadrat{margin-top:0}
+  .f-hoch img,.f-quadrat img{aspect-ratio:4/5}
+}
+
+/* ---------- 4 Preise: die Preis-Terrassen ---------- */
+.preise{background:var(--dunst);padding-block:clamp(3.5rem,7vw,6rem)}
+.rechner{display:grid;grid-template-columns:minmax(17rem,4.4fr) 7.6fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.preise-links .laut + p{margin-bottom:1.5rem}
+.wahl{display:grid;gap:0;border-top:1px solid var(--linie)}
+.zaehler{display:grid;grid-template-columns:1fr 2.75rem 2.5rem 2.75rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--linie)}
+.zaehler button{width:2.75rem;height:2.75rem;border:2px solid var(--blau);background:transparent;color:var(--blau);font:500 1.5rem/1 var(--sans);cursor:pointer}
+.zaehler button:hover{background:var(--blau);color:#fff}
+.zaehler button:disabled{opacity:.3;cursor:default;background:transparent;color:var(--blau)}
+.zaehler output{text-align:center;font:600 1.375rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.feld{display:grid;grid-template-columns:4.5rem 1fr;align-items:center;gap:.75rem;padding:.5rem 0;border-bottom:1px solid var(--linie)}
+select,input,textarea{font:400 1.0625rem/1.3 var(--sans);color:var(--blau);background:#fff;border:1.5px solid var(--blau);border-radius:0;padding:.7rem .8rem;width:100%;min-width:0;min-height:3rem}
+.haken{display:flex;align-items:center;gap:.75rem;padding:.7rem 0;cursor:pointer}
+.haken input{width:1.6rem;height:1.6rem;min-height:0;padding:0;accent-color:var(--blau)}
+
+.profil{position:relative;height:21rem;display:flex;align-items:flex-end;padding-top:3rem;margin-bottom:4.75rem;border-bottom:2px solid var(--blau)}
+.seg{position:relative;flex:var(--tage) 1 0;height:calc(var(--p)*100%);transition:height .35s cubic-bezier(.2,.7,.2,1);cursor:pointer;min-width:0;color:var(--blau)}
+.seg[data-s="0"]{background:#CADCEA}.seg[data-s="1"]{background:#9FBDD8}.seg[data-s="2"]{background:#5C8CBB;color:#fff}.seg[data-s="3"]{background:var(--blau);color:#fff}
+.seg.an{box-shadow:inset 0 7px 0 var(--rot)}
+.seg-preis{position:absolute;left:0;bottom:calc(100% + .4rem);font:500 1.5rem/1 var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--blau)}
+.seg-name{position:absolute;left:.55rem;top:.85rem;font:600 .9375rem/1 var(--sans);white-space:nowrap}
+.seg-name.kurz{left:0;right:0;top:auto;bottom:.5rem;text-align:center}
+.profil.flach .seg{height:0}
+.profil.flach .seg-preis,.profil.flach .seg-name{opacity:0}
+.seg-preis,.seg-name{transition:opacity .3s .5s}
+.seg{transition:height .6s cubic-bezier(.2,.7,.2,1)}
+.tick{position:absolute;top:100%;left:var(--l);height:.8rem;border-left:2px solid var(--blau);font:400 .9375rem/1 var(--sans);font-variant-numeric:tabular-nums}
+.tick span{position:absolute;top:1.05rem;left:0;transform:translateX(-50%);white-space:nowrap}
+.tick.tief{height:2.1rem}.tick.tief span{top:2.35rem}
+.tick.tiefer{height:3.4rem}.tick.tiefer span{top:3.65rem}
+.tick.erst span{transform:none}.tick.letzt span{transform:translateX(-100%)}
+.stufen{display:grid;gap:0;border-top:1px solid var(--linie)}
+.stufen button{position:relative;display:grid;grid-template-columns:1.1rem 5.25rem 1fr auto;gap:.9rem;align-items:center;width:100%;padding:.8rem .9rem .8rem 0;border:0;border-bottom:1px solid var(--linie);border-left:7px solid transparent;padding-left:.8rem;background:transparent;color:var(--blau);font:400 1.0625rem/1.35 var(--sans);text-align:left;cursor:pointer}
+.stufen button i{width:1.1rem;height:1.1rem;background:var(--c)}
+.stufen button b{font:600 1.125rem/1.2 var(--serif)}
+.stufen button strong{font:500 1.5rem/1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stufen button[aria-checked="true"]{border-left-color:var(--rot);background:rgba(255,255,255,.6)}
+.stufen button:hover:not([aria-checked="true"]){background:rgba(255,255,255,.35)}
+.beleg-tipp{margin:1rem 0 0;color:var(--fels);font-size:1rem}
+.beleg{display:grid;grid-template-columns:7fr 5fr;gap:.75rem clamp(1.5rem,3vw,3rem);align-items:end;margin-top:1.75rem}
+.beleg[hidden]{display:none}
+.beleg h3{grid-column:1/-1}
+.beleg dl > div{display:flex;justify-content:space-between;gap:1.5rem;padding:.4rem 0;border-bottom:1px solid var(--linie);font-size:1.0625rem}
+.beleg dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.beleg-summe{display:grid;gap:.4rem;max-width:none;margin:0 0 1.1rem}
+.beleg-summe span{color:var(--fels);font-size:1rem}
+.beleg-summe strong{font:500 clamp(2.5rem,2rem + 2vw,3.5rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+.beispiel{max-width:none;margin:clamp(2rem,4vw,3rem) 0 0;padding-top:clamp(1.25rem,2.5vw,2rem);border-top:1px solid var(--linie)}
+.preise .klein{margin:.9rem 0 0}
+@media (max-width:1023px){
+  .rechner{grid-template-columns:1fr}
+  .beleg{grid-template-columns:1fr}
+}
+@media (max-width:759px){
+  .profil{display:none}
+  /* Am Handy: vier Stufen untereinander, Länge nach Preis */
+  .stufen{border-top:0;gap:.5rem}
+  .stufen button{grid-template-columns:1fr auto;gap:.15rem 1rem;border:0;padding:.85rem .9rem;background:linear-gradient(90deg,var(--c) calc(var(--p)*(100% - 7rem)),rgba(255,255,255,.6) 0);color:var(--blau)}
+  .stufen button i{display:none}
+  .stufen button b{grid-column:1}.stufen button span{grid-column:1;grid-row:2;font-size:1rem}
+  .stufen button strong{grid-column:2;grid-row:1/3;align-self:center}
+  .stufen button[data-s="2"] b,.stufen button[data-s="2"] span,.stufen button[data-s="3"] b,.stufen button[data-s="3"] span{color:#fff}
+  .stufen button[aria-checked="true"]{background:linear-gradient(90deg,var(--c) calc(var(--p)*(100% - 7rem)),rgba(255,255,255,.6) 0);box-shadow:inset 0 0 0 4px var(--rot)}
+  .stufen button span{max-width:calc(var(--p)*(100vw - 2*var(--rand) - 7rem) - 1.2rem)}
+}
+
+/* ---------- 5 Der Platz von oben ---------- */
+.luft-bild{position:relative}
+.luft-bild img{width:100%;aspect-ratio:3600/1822;object-fit:cover}
+.luft-titel{position:absolute;left:0;top:0;background:var(--kalk);padding:1rem 1.75rem 1.1rem var(--rand);font-size:clamp(1.375rem,1rem + 1.2vw,2.125rem);z-index:2}
+.marken li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-100%);padding-bottom:1.6rem}
+.marken span{display:block;background:var(--kalk);color:var(--blau);font:600 1rem/1.2 var(--sans);padding:.6rem .8rem;white-space:nowrap}
+.marken li::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:1.6rem;background:var(--kalk)}
+.marken li::before{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-4px;background:var(--laerche);border:2px solid var(--kalk);border-radius:50%;z-index:1}
+.js .marken li{opacity:0;transition:opacity .5s}
+.js .luft-bild.da .marken li{opacity:1}
+.js .luft-bild.da .marken li:nth-child(2){transition-delay:.15s}.js .luft-bild.da .marken li:nth-child(3){transition-delay:.3s}.js .luft-bild.da .marken li:nth-child(4){transition-delay:.45s}.js .luft-bild.da .marken li:nth-child(5){transition-delay:.6s}
+.marken-liste{display:none}
+@media (min-width:760px) and (max-width:1100px){
+  .marken li:nth-child(4){transform:translate(-85%,-100%)}
+  .marken li:nth-child(4)::after{left:85%}.marken li:nth-child(4)::before{left:85%}
+}
+@media (max-width:759px){
+  .luft{padding-top:clamp(3rem,9vw,4rem)}
+  .luft-titel{position:static;padding:0 var(--rand) 1rem;background:none}
+  .luft-bild{display:flex;flex-direction:column}
+  .luft-bild picture{order:2;position:relative}
+  .luft-bild img{aspect-ratio:2088/2025}
+  .luft-bild .marken{position:absolute;left:0;right:0;bottom:0;aspect-ratio:2088/2025;z-index:2;margin:0;counter-reset:m}
+  .marken li{left:var(--hx);top:var(--hy);transform:translate(-50%,-50%);padding:0;counter-increment:m}
+  .marken li::after,.marken li::before{display:none}
+  .marken span{font-size:0;padding:0;width:2.1rem;height:2.1rem;display:grid;place-items:center;background:var(--kalk);border:2px solid var(--blau)}
+  .marken span::before{content:counter(m);font:600 1.0625rem/1 var(--serif)}
+  .marken-liste{display:grid;grid-template-columns:1fr;gap:.5rem;counter-reset:m;padding-top:1.25rem;font-size:1rem;line-height:1.3}
+  .marken-liste li{counter-increment:m;display:flex;gap:.6rem;align-items:baseline}
+  .marken-liste li::before{content:counter(m);flex:none;width:1.7rem;height:1.7rem;display:grid;place-items:center;border:2px solid var(--blau);font:600 .9375rem/1 var(--serif)}
+}
+
+/* ---------- 7 Restaurant: Foto links bündig mit der Kennzeile, Pizza ragt hinein ---------- */
+.pfiff{background:var(--holz)}
+.pfiff-kopf{display:grid;grid-template-columns:6fr 6fr;gap:clamp(2.5rem,6vw,6rem);align-items:start;margin-right:max(var(--rand),calc((100% - 81rem)/2))}
+.pfiff-bilder{position:relative;margin-bottom:2.5rem}
+.pfiff-bild img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:60% 60%}
+.pfiff-pizza{position:absolute;right:-2.5rem;bottom:-2.5rem;width:min(17.5rem,42%);border:8px solid var(--holz)}
+.pfiff-pizza img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.pfiff-preis{display:flex;gap:1.5rem;align-items:center;margin:1.75rem 0}
+.pfiff-preis img{width:7.5rem;height:auto;flex:none}
+.pfiff-preis p{margin:0;line-height:1.45}
+.pfiff-preis b{display:block;font:500 1.625rem/1.2 var(--serif);margin-bottom:.4rem}
+.pfiff .liste{border-color:rgba(20,40,75,.28)}.pfiff .liste li{border-color:rgba(20,40,75,.28)}
+@media (max-width:759px){
+  .pfiff-kopf{grid-template-columns:1fr;margin-right:0;gap:1.25rem}
+  .pfiff-text{padding-inline:var(--rand)}
+  .pfiff-bild img{aspect-ratio:16/10;object-position:50% 60%}
+  .pfiff-pizza{right:var(--rand);bottom:-2rem;width:40%;border-width:6px}
+  .pfiff-preis img{width:5.5rem}
+  .pfiff-preis b{font-size:1.375rem}
+}
+
+/* ---------- 8 Hotel und Mobile Homes: Hotel breit mit Zimmer, Mobile Homes schmal ---------- */
+.unter{padding-bottom:var(--ab)}
+.unter-titel{margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.unter-raster{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.unter-bilder{position:relative;margin-bottom:1.75rem}
+.unter-hotel .unter-bilder > figure:first-child img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.unter-zimmer{position:absolute;right:1.5rem;bottom:-1.75rem;width:36%;border:8px solid var(--kalk)}
+.unter-zimmer img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.unter-mobil img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.unter-mobil{margin-top:clamp(0rem,2vw,2rem)}
+.unter-text{padding-top:1.1rem;max-width:34rem}
+.unter-text h3{margin-bottom:.6rem}
+.ab-preis{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;margin:1rem 0 0;padding-top:.9rem;border-top:1px solid var(--linie);max-width:none}
+.ab-preis strong{font:500 clamp(2.25rem,1.8rem + 1.4vw,3rem)/1 var(--serif);font-variant-numeric:tabular-nums}
+.ab-preis span:last-child{color:var(--fels);font-size:1rem}
+.weiter{margin:.7rem 0 0}
+.weiter a{font-weight:600}
+@media (max-width:759px){
+  .unter-raster{grid-template-columns:1fr;gap:2.25rem}
+  .unter .w{width:100%}.unter-titel,.unter-text{padding-inline:var(--rand)}
+  .unter-mobil{margin-top:0}
+  .unter-mobil img{aspect-ratio:16/10}
+  .unter-zimmer{right:var(--rand);border-width:6px}
+  .ab-preis span:last-child{flex-basis:100%}
+}
+
+/* ---------- 9 Familie: drei Generationen als drei ansteigende Flächen, Fotos als Papierabzüge ---------- */
+.fam{background:var(--holz)}
+.fam-kopf{max-width:62rem;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.gen{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;hyphens:manual}
+.gen li{display:flex;flex-direction:column;align-items:center}
+.gen-stufe{width:100%;padding:1.3rem clamp(1rem,2vw,1.75rem) 1.5rem}
+.gen-stufe p{margin:.45rem 0 0;line-height:1.5}
+.gen-1 .gen-stufe{background:#E4D2AE;min-height:10.5rem}
+.gen-2 .gen-stufe{background:#CFB889;min-height:13rem}
+.gen-3 .gen-stufe{background:var(--blau);color:#fff;min-height:15.5rem}
+.abzug{background:#fff;padding:.55rem .55rem 0;box-shadow:0 14px 30px -18px rgba(20,40,75,.65);margin-bottom:1.25rem;rotate:-2deg;width:min(15.5rem,74%)}
+.gen-2 .abzug{rotate:1.5deg;width:min(16.25rem,78%)}
+.gen-3 .abzug{rotate:-1deg;width:min(19rem,80%)}
+.abzug.zeig{overflow:visible}
+.js .abzug.zeig img{transform:none}
+.abzug img{width:100%;aspect-ratio:940/788;object-fit:cover}
+.abzug-gross img{aspect-ratio:1}
+.abzug figcaption{font:italic 500 1rem/1.25 var(--serif);color:var(--blau);text-align:center;margin:0;padding:.55rem 0 .7rem}
+.belege{margin-top:clamp(2.5rem,4.5vw,3.5rem)}
+.belege h3{margin-bottom:1rem}
+.belege ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(1rem,2.4vw,2.25rem)}
+.belege li{border-top:2px solid var(--blau);padding-top:.7rem;font-size:1.125rem;line-height:1.4}
+.belege b{display:block;font:500 clamp(2.25rem,1.6rem + 1.8vw,3.25rem)/1 var(--serif);font-variant-numeric:tabular-nums;margin-bottom:.35rem}
+.belege p{margin:1.25rem 0 0;max-width:none}
+@media (max-width:759px){
+  .gen{grid-template-columns:1fr;gap:1.75rem}
+  .gen li{align-items:stretch}
+  .gen .abzug{align-self:center;margin-bottom:-1.25rem;position:relative;z-index:1;width:68%}
+  .gen-3 .abzug{width:86%}
+  .gen-stufe{min-height:0 !important;padding-top:2.25rem}
+  .gen-2{margin-left:var(--s)}.gen-3{margin-left:calc(2*var(--s))}
+  .gen-1{margin-right:calc(2*var(--s))}.gen-2{margin-right:var(--s)}
+  .belege ul{grid-template-columns:1fr 1fr;row-gap:1.25rem}
+}
+
+/* ---------- 10 Umgebung: ein großes Bild, daneben ruhig die Ziele, Höhenlinien im Grund ---------- */
+.umg{background:var(--kalk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 420' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%231F6AA5' stroke-width='1.3' opacity='.16'%3E%3Cpath d='M0 380 C200 330 340 372 560 342 S960 282 1200 306'/%3E%3Cpath d='M0 310 C210 258 350 300 580 268 S970 206 1200 232'/%3E%3Cpath d='M0 240 C220 186 370 228 600 194 S980 130 1200 158'/%3E%3Cpath d='M0 170 C230 114 380 156 620 120 S990 54 1200 84'/%3E%3Cpath d='M0 100 C240 42 390 84 640 46 S1000 -22 1200 10'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;padding-bottom:clamp(3rem,5.5vw,4.5rem)}
+.umg-raster{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.umg-bild img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.umg-bild figcaption{font-size:.9375rem}
+.ziele{margin-top:1.25rem;border-top:1px solid var(--linie)}
+.ziele > div{padding:.8rem 0;border-bottom:1px solid var(--linie)}
+.ziele dt{font:600 1.1875rem/1.3 var(--serif);display:flex;align-items:center;gap:.6rem}
+.ziele dt::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--laerche);border:2px solid var(--blau);flex:none}
+.ziele dd{margin-top:.2rem;padding-left:1.3rem}
+@media (max-width:759px){
+  .umg-raster{grid-template-columns:1fr;gap:1.5rem;width:100%}
+  .umg-bild figcaption,.umg-text{padding-inline:var(--rand)}
+}
+
+/* ---------- Schluss und Anfrage ---------- */
+.schluss-bild img{width:100%;aspect-ratio:3000/840;object-fit:cover;object-position:50% 70%}
+.schluss-block{background:var(--blau);color:#fff;position:relative;margin-top:calc(-1*clamp(3rem,7vw,6rem));padding:calc(2*var(--s) + clamp(2rem,4vw,3.5rem)) 0 clamp(3.5rem,7vw,6rem);
+  clip-path:polygon(0 calc(2*var(--s)),calc(4*var(--s) + var(--rand)) calc(2*var(--s)),calc(4*var(--s) + var(--rand)) var(--s),calc(8*var(--s) + var(--rand)) var(--s),calc(8*var(--s) + var(--rand)) 0,100% 0,100% 100%,0 100%)}
+.schluss-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.schluss-raster > *{min-width:0}
+.schluss-text .laut{font-size:clamp(2rem,1.2rem + 2.6vw,3.25rem)}
+.schluss a{color:#fff}
+.gross-tel{margin:1.5rem 0 .3rem}
+.gross-tel a{font:500 clamp(2.125rem,1.4rem + 2.2vw,3.5rem)/1.05 var(--serif);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.infos{margin-top:1.75rem;border-top:1px solid rgba(255,255,255,.3)}
+.infos > div{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:1rem;line-height:1.5}
+.infos dt{font:600 1.0625rem/1.4 var(--serif)}
+.schluss .klein{color:#C9D6E8}
+.anfrage{display:grid;gap:.9rem}
+.anfrage label{display:grid;gap:.35rem;font:600 1rem/1.3 var(--sans);min-width:0}
+.anfrage .opt{font-weight:400;color:#C9D6E8}
+.anfrage input,.anfrage select,.anfrage textarea{border-color:#fff}
+.paar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.drei-sp{grid-template-columns:repeat(3,minmax(0,1fr))}
+.anfrage .knopf{justify-self:start;margin-top:.4rem;min-width:14rem}
+.anfrage .klein{margin:0}
+.fehler{margin:0;padding:.7rem .9rem;background:#fff;color:#8A1C3A;font-weight:600;font-size:1rem;border-left:6px solid var(--rot)}
+.mehr{border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
+.mehr summary{cursor:pointer;padding:.85rem 0;font:600 1.0625rem/1.3 var(--sans);list-style-position:inside}
+.mehr[open]{padding-bottom:1rem}
+.mehr[open] > *:not(summary){margin-top:.9rem}
+.kopie{background:rgba(255,255,255,.1);padding:1.1rem 1.2rem 1.25rem;display:grid;gap:.8rem}
+.kopie[hidden],.fehler[hidden]{display:none}
+.kopie p{margin:0;max-width:none;font-size:1rem}
+.knopf-hell{background:#fff;color:var(--blau);min-height:3rem}
+.knopf-hell:hover{background:var(--dunst);color:var(--blau)}
+@media (max-width:759px){
+  .schluss-bild img{aspect-ratio:1680/1240}
+  .schluss-block{margin-top:calc(-2*var(--s));clip-path:polygon(0 calc(2*var(--s)),19% calc(2*var(--s)),19% var(--s),38% var(--s),38% 0,100% 0,100% 100%,0 100%)}
+  .schluss-raster{grid-template-columns:minmax(0,1fr)}
+  .anfrage .paar:not(.drei-sp){grid-template-columns:minmax(0,1fr)}
+  .anfrage .paar:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .anfrage .knopf{justify-self:stretch}
+  .anfrage input[type=date]{padding-inline:.5rem;font-size:1rem}
+  .infos > div{grid-template-columns:1fr;gap:.1rem}
+}
+
+/* ---------- Fuß ---------- */
+.fuss{background:var(--nacht);color:#DCE5F2;padding:clamp(2.5rem,5vw,4rem) 0 2rem;font-size:1rem;line-height:1.6;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%232A78B5' stroke-width='1.2' opacity='.45'%3E%3Cpath d='M0 190 C200 150 340 185 560 160 S960 110 1200 130'/%3E%3Cpath d='M0 150 C210 108 350 142 580 116 S970 66 1200 88'/%3E%3Cpath d='M0 110 C220 66 370 100 600 72 S980 22 1200 46'/%3E%3Cpath d='M0 70 C230 24 380 58 620 30 S990 -18 1200 6'/%3E%3C/g%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat}
+.fuss a{color:#fff}
+.fuss-raster{display:grid;grid-template-columns:2fr 1.3fr 1.2fr 1fr;gap:2rem;align-items:start}
+.fuss-raster img{width:min(17rem,100%);height:auto}
+.fuss p{margin:0}
+.fuss-unten{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.2);font-size:.9375rem;color:#B9C6DA}
+@media (max-width:759px){.fuss-raster{grid-template-columns:1fr 1fr}.fuss-raster img{grid-column:1/-1}.fuss{padding-bottom:6rem}}
+
+/* ---------- Aktionsleiste am Handy ---------- */
+.leiste{display:none}
+@media (max-width:759px){
+  .leiste{position:fixed;inset:auto 0 0 0;z-index:40;display:grid;grid-template-columns:1.3fr 1fr;box-shadow:0 -6px 20px -10px rgba(14,29,56,.5)}
+  .leiste a{display:grid;place-items:center;min-height:3.75rem;padding-bottom:env(safe-area-inset-bottom);color:#fff;text-decoration:none;font:600 1.125rem/1 var(--sans)}
+  .leiste-anfrage{background:var(--rot)}.leiste-tel{background:var(--blau)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .zeig,.js .zeig img,.js .marken li{opacity:1;transform:none;transition:none}
+  .seg{transition:none}
+}
+
+/* ---------- Feinschliff Handy ---------- */
+@media (max-width:759px){
+  .hero-tafel .knoepfe .knopf:first-child{display:none}   /* „Anfrage senden“ steht in der festen Leiste */
+}
+
+/* ---------- Lesetext ab Tablet mindestens 18 px ---------- */
+@media (min-width:760px){
+  .sani-tafel p,.gen-stufe p,.pfiff-preis p,.beleg dl > div,.infos > div,.stufen button,.ziele dd,.belege li,.feld span,.zaehler span,.haken span{font-size:1.125rem}
+  .stufen button span{font-size:1.125rem}
+}
+
+/* ---------- Kürzer am Handy ---------- */
+@media (max-width:759px){
+  :root{--ab:2.75rem}
+  .hero-bild{height:41svh}
+  .schluss-bild img{aspect-ratio:16/9}
+  .marken-liste{grid-template-columns:1fr 1fr;gap:.5rem .9rem}
+}
+
+/* Hero-Tafel kompakt: Knöpfe nebeneinander */
+@media (min-width:900px){
+  .hero-tafel .knopf{min-height:3.125rem;padding:.75rem 1.05rem;font-size:1.0625rem}
+  .hero-tafel .knoepfe{flex-wrap:nowrap;gap:.6rem}
+  .hero-satz{margin:.9rem 0 1.25rem}
+}
+.bad-bild figcaption{text-wrap:balance}
+@media (max-width:759px){
+  .gen{gap:1.25rem}
+  .gen .abzug{width:58%}
+  .gen-3 .abzug{width:74%}
+  .bad-leiter img{aspect-ratio:16/9}
+}
