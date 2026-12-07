@@ -6,12 +6,14 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Terrassencamping &amp; Hotel Maltatal · Camping in Malta, Kärnten</title>
 <meta name="description" content="Camping, kleines Hotel und Mobile Homes im Bergsteigerdorf Malta in Kärnten. Rund 220 Stellplätze auf Terrassen, Freibad, Restaurant Pfiff. Familie Pirker.">
-<meta name="theme-color" content="#FAF7F0">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero-1440.avif" imagesrcset="img/hero-960.avif 960w, img/hero-1440.avif 1440w, img/hero-1920.avif 1920w, img/hero-2500.avif 2500w" imagesizes="100vw" media="(min-width: 760px)" type="image/avif" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero-handy-780.avif" imagesrcset="img/hero-handy-480.avif 480w, img/hero-handy-780.avif 780w, img/hero-handy-1170.avif 1170w, img/hero-handy-1560.avif 1560w" imagesizes="100vw" media="(max-width: 759px)" type="image/avif" fetchpriority="high">
+<meta name="theme-color" content="#FFFDF8">
+<link rel="icon" href="marke/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="marke/favicon-192.png">
+<link rel="apple-touch-icon" href="marke/apple-touch-icon-180.png">
+<!-- Schrift: Radio Canada Big (SIL OFL), selbst gehostet, nur lateinisch, ein variabler Schnitt 400 bis 700 (auch für die Überschriften) -->
+<link rel="preload" href="fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img-m2/hero-m2-1440.avif" imagesrcset="img-m2/hero-m2-960.avif 960w, img-m2/hero-m2-1440.avif 1440w, img-m2/hero-m2-1920.avif 1920w, img-m2/hero-m2-2560.avif 2560w, img-m2/hero-m2-3200.avif 3200w, img-m2/hero-m2-4032.avif 4032w" imagesizes="calc(100vw - 48px)" media="(min-width: 760px)" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="img-m2/hero-m2-handy-780.avif" imagesrcset="img-m2/hero-m2-handy-480.avif 480w, img-m2/hero-m2-handy-780.avif 780w, img-m2/hero-m2-handy-1170.avif 1170w, img-m2/hero-m2-handy-1560.avif 1560w" imagesizes="100vw" media="(max-width: 759px)" type="image/avif" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -20,120 +22,142 @@
 
 <header class="kopf" id="kopf">
   <a class="kopf-logo" href="#oben" aria-label="Terrassencamping &amp; Hotel Maltatal, zum Seitenanfang">
-    <img class="logo-quer" src="img/logo-quer.svg" width="409" height="100" alt="">
-    <img class="logo-kompakt" src="img/logo-kompakt.svg" width="422" height="100" alt="">
+    <picture class="logo-voll"><source type="image/webp" srcset="marke/logo-farbig-240.webp 240w, marke/logo-farbig-480.webp 480w, marke/logo-farbig-720.webp 720w" sizes="(max-width: 759px) 164px, 232px"><img src="marke/logo-farbig-480.png" srcset="marke/logo-farbig-240.png 240w, marke/logo-farbig-480.png 480w, marke/logo-farbig-720.png 720w" sizes="(max-width: 759px) 164px, 232px" width="232" height="65" alt=""></picture>
+    <picture class="logo-symbol"><source type="image/webp" srcset="marke/symbol-farbig-96.webp 96w, marke/symbol-farbig-192.webp 192w" sizes="62px"><img src="marke/symbol-farbig-192.png" srcset="marke/symbol-farbig-96.png 96w, marke/symbol-farbig-192.png 192w" sizes="62px" width="62" height="43" alt=""></picture>
   </a>
   <nav class="kopf-nav" id="menue" aria-label="Hauptmenü">
-    <a href="#stellplaetze">Stellplätze &amp; Preise</a>
-    <a href="#unterkunft">Hotel &amp; Mobile Homes</a>
-    <a href="#restaurant">Restaurant Pfiff</a>
-    <a href="#freibad">Freibad &amp; Familie</a>
-    <a href="#anreise">Anreise</a>
+    <a href="#stellplaetze" data-spy="stellplaetze preise platz sanitaer">Stellplätze &amp; Preise</a>
+    <a href="#unterkunft" data-spy="unterkunft">Hotel &amp; Mobile Homes</a>
+    <a href="#restaurant" data-spy="restaurant">Restaurant Pfiff</a>
+    <a href="#freibad" data-spy="freibad familie umgebung">Freibad &amp; Familie</a>
+    <a href="#anreise" data-spy="anfrage">Anreise</a>
   </nav>
-  <a class="kopf-tel" href="tel:+4347332340">+43 4733 2340</a>
+  <a class="kopf-tel" href="tel:+4347332340"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>+43&nbsp;4733&nbsp;2340</a>
   <a class="knopf kopf-knopf" href="#anfrage">Anfrage senden</a>
-  <button class="kopf-menue" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+  <a class="kopf-rund" href="tel:+4347332340" aria-label="Anrufen, +43 4733 2340"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></a>
+  <button class="kopf-menue" type="button" aria-expanded="false" aria-controls="menue"><svg aria-hidden="true" focusable="false" viewBox="0 0 18 14" width="18" height="14"><path d="M1 1.5h16M1 7h16M1 12.5h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg><span>Menü</span></button>
 </header>
 
 <main id="inhalt">
 
-<!-- 1 Erster Bildschirm -->
+<!-- 1 Erster Bildschirm: Postkarte. Foto und Pinselkreis teilen sich denselben Rahmen. Die Bildstelle (--px, --py) ist
+     zugleich object-position des Fotos und Position des Kreises: Bei object-fit: cover landet dieser Bildpunkt
+     (die Beckenmitte) bei jeder Fenstergröße genau dort. Werte aus img-m2/masse.json („freibad_im_schnitt“). -->
 <section class="hero" id="oben">
-  <div class="hero-bild" id="hero-bild" style="background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAYACADASIAAhEBAxEB/8QAGQAAAgMBAAAAAAAAAAAAAAAAAAMBAgQF/8QAJBAAAgIBAwQCAwAAAAAAAAAAAQIDEQAEEiETIjFBQnFRYZH/xAAYAQACAwAAAAAAAAAAAAAAAAAAAgEDBP/EABsRAAMAAgMAAAAAAAAAAAAAAAABAhITETFB/9oADAMBAAIRAxEAPwDnwws7KFNk4142iXuokGsh3lhB2uBxdWMSureaM7nVj724u2+0VYIazsKGyjiH1BcBXd6++Bj+syQC07SKse8okWldRaFefifP9ydtehgV0UcGp3u8dsDXnjNZ08TRdNEC14KiqwwzJbaoYwF5I3MLklh4/f1l0g1UgDUFH4YesMMd20kw5P/Z)">
-    <picture><source media="(max-width: 759px)" type="image/avif" srcset="img/hero-handy-480.avif 480w, img/hero-handy-780.avif 780w, img/hero-handy-1170.avif 1170w, img/hero-handy-1560.avif 1560w" sizes="100vw" width="1854" height="1928"><source media="(max-width: 759px)" type="image/webp" srcset="img/hero-handy-480.webp 480w, img/hero-handy-780.webp 780w, img/hero-handy-1170.webp 1170w, img/hero-handy-1560.webp 1560w" sizes="100vw" width="1854" height="1928"><source media="(max-width: 759px)" srcset="img/hero-handy-480.jpg 480w, img/hero-handy-780.jpg 780w, img/hero-handy-1170.jpg 1170w, img/hero-handy-1560.jpg 1560w" sizes="100vw" width="1854" height="1928"><source type="image/avif" srcset="img/hero-960.avif 960w, img/hero-1440.avif 1440w, img/hero-1920.avif 1920w, img/hero-2500.avif 2500w" sizes="100vw"><source type="image/webp" srcset="img/hero-960.webp 960w, img/hero-1440.webp 1440w, img/hero-1920.webp 1920w, img/hero-2500.webp 2500w" sizes="100vw"><img src="img/hero-1440.jpg" srcset="img/hero-960.jpg 960w, img/hero-1440.jpg 1440w, img/hero-1920.jpg 1920w, img/hero-2500.jpg 2500w" sizes="100vw" width="2500" height="1860" alt="Das Maltatal von oben: Wiesen, Wald und Berge, rechts der Bildmitte der Campingplatz mit dem Freibad" decoding="async" fetchpriority="high" id="hero-img"></picture>
-    <span class="pin" id="pin" data-x="0.581" data-y="0.659" data-hx="0.50" data-hy="0.706"><b>Hier sind wir</b></span>
+ <div class="hero-raster">
+  <div class="hero-karte" id="hero-bild" style="--lqip:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAPACADASIAAhEBAxEB/8QAFwABAQEBAAAAAAAAAAAAAAAABAMAAv/EACMQAAIBBAEDBQAAAAAAAAAAAAECAwAREiEEBTFhIiNRcYL/xAAVAQEBAAAAAAAAAAAAAAAAAAABA//EABoRAAIDAQEAAAAAAAAAAAAAAAABAgMTESH/2gAMAwEAAhEDEQA/ADx9R5g0WB+91R+XyRbMlfAFGklUgMmZPYW1XDGdUymJxy1c3o3kRdaFP1R0Fiqk/JFqK/UJSx90fms7qXJkVXHYEjdXTiQP6jHiPBpd8uehmkf/2Q==);--lqip-handy:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABIMDRANCxIQDhAUExIVGywdGxgYGzYnKSAsQDlEQz85Pj1HUGZXR0thTT0+WXlaYWltcnNyRVV9hnxvhWZwcm7/2wBDARMUFBsXGzQdHTRuST5Jbm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm5ubm7/wAARCAAdACADASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAgMEBQD/xAAmEAACAQMDAwQDAAAAAAAAAAABAgMABBESITEFIkEjUVJxYZGx/8QAGAEAAwEBAAAAAAAAAAAAAAAAAQIDAAT/xAAdEQACAgEFAAAAAAAAAAAAAAAAAQMRIQQSEzFh/9oADAMBAAIRAxEAPwBI6ncNj1NP0BQi4l1bytRo1sI9OtS/yOc0hwjTjkhvzjFMtR4Q2Fa9RkjHeVf+0E3VXYARQ6c+TUs9uVjYx5Z88cD91MY7lGHYwJ8Deip76Bxo5kkmlQx2znbGXOAKYwKSBZBpIO+eDWi7kUq5hWaEl+V3BriUlvJWyaUEN6b5Xxqo4rhkKrrIA9t9vqs6GQzxEbKQce+a0oumRAqxYlgOcU7aTyaz/9k=)">
+    <div class="hero-foto"><picture><source media="(max-width: 759px)" type="image/avif" srcset="img-m2/hero-m2-handy-480.avif 480w, img-m2/hero-m2-handy-780.avif 780w, img-m2/hero-m2-handy-1170.avif 1170w, img-m2/hero-m2-handy-1560.avif 1560w" sizes="100vw" width="2221" height="2019"><source media="(max-width: 759px)" type="image/webp" srcset="img-m2/hero-m2-handy-480.webp 480w, img-m2/hero-m2-handy-780.webp 780w, img-m2/hero-m2-handy-1170.webp 1170w, img-m2/hero-m2-handy-1560.webp 1560w" sizes="100vw" width="2221" height="2019"><source media="(max-width: 759px)" srcset="img-m2/hero-m2-handy-480.jpg 480w, img-m2/hero-m2-handy-780.jpg 780w, img-m2/hero-m2-handy-1170.jpg 1170w, img-m2/hero-m2-handy-1560.jpg 1560w" sizes="100vw" width="2221" height="2019"><source type="image/avif" srcset="img-m2/hero-m2-960.avif 960w, img-m2/hero-m2-1440.avif 1440w, img-m2/hero-m2-1920.avif 1920w, img-m2/hero-m2-2560.avif 2560w, img-m2/hero-m2-3200.avif 3200w, img-m2/hero-m2-4032.avif 4032w" sizes="(min-width: 760px) calc(100vw - 48px), 100vw"><source type="image/webp" srcset="img-m2/hero-m2-960.webp 960w, img-m2/hero-m2-1440.webp 1440w, img-m2/hero-m2-1920.webp 1920w, img-m2/hero-m2-2560.webp 2560w, img-m2/hero-m2-3200.webp 3200w, img-m2/hero-m2-4032.webp 4032w" sizes="(min-width: 760px) calc(100vw - 48px), 100vw"><img src="img-m2/hero-m2-1440.jpg" srcset="img-m2/hero-m2-960.jpg 960w, img-m2/hero-m2-1440.jpg 1440w, img-m2/hero-m2-1920.jpg 1920w, img-m2/hero-m2-2560.jpg 2560w, img-m2/hero-m2-3200.jpg 3200w, img-m2/hero-m2-4032.jpg 4032w" sizes="(min-width: 760px) calc(100vw - 48px), 100vw" width="4032" height="1849" alt="Das Maltatal von oben: Wiesen, Wald und Berge, in der Bildmitte der Campingplatz mit dem Freibad" decoding="async" fetchpriority="high" id="hero-img"></picture></div>
+    <span class="pin" id="pin"><b>Hier sind wir</b><svg class="pin-kreis" width="128" height="80" aria-hidden="true" focusable="false" viewBox="0 0 200 124"><path d="M22.3 79.2 L19.6 73.7 L18.4 69.7 L18.2 68.3 L18.1 66.3 L18.6 62.8 L20.4 56.3 L21.7 52.7 L23.0 49.9 L24.5 47.1 L26.2 44.5 L28.1 42.1 L30.1 39.7 L34.6 35.4 L39.6 31.5 L45.6 27.8 L51.2 25.0 L57.7 22.4 L64.5 20.5 L71.3 19.1 L78.9 18.1 L83.5 17.9 L88.0 17.8 L93.3 17.9 L98.5 18.3 L108.0 19.5 L118.0 21.6 L127.6 24.4 L137.8 28.0 L147.6 32.3 L156.6 37.0 L160.8 39.6 L164.4 42.0 L167.9 44.6 L171.2 47.3 L173.8 49.7 L176.4 52.3 L178.7 55.2 L180.4 57.5 L181.9 60.0 L183.1 62.7 L184.1 65.6 L184.7 68.5 L184.9 70.7 L184.8 73.0 L184.4 75.2 L183.5 78.2 L182.5 80.2 L181.3 82.2 L179.9 84.0 L178.4 85.7 L176.6 87.2 L174.2 89.1 L171.6 90.8 L168.9 92.3 L163.2 94.8 L155.8 97.2 L148.2 98.9 L138.8 100.4 L125.3 101.6 L112.5 102.2 L97.4 102.4 L85.7 101.9 L76.7 101.2 L67.2 99.7 L58.1 97.7 L48.5 94.9 L41.4 92.3 L34.8 89.4 L29.3 86.4 L24.7 83.4 L20.4 79.7 L16.4 75.4 L13.9 71.8 L11.5 67.1 L9.5 61.9 L8.4 57.3 L8.1 54.9 L7.8 51.6 L8.1 45.9 L8.9 41.2 L10.6 35.8 L11.6 33.7 L13.2 30.9 L17.7 24.4 L17.5 24.0 L16.6 23.7 L10.4 31.4 L8.0 34.7 L5.2 39.6 L3.8 42.5 L3.0 44.7 L1.6 50.2 L1.1 54.9 L1.2 57.3 L1.5 59.7 L2.0 62.1 L3.0 65.2 L4.4 68.3 L5.6 70.6 L9.1 75.5 L13.7 80.7 L18.3 84.9 L23.5 88.8 L29.6 92.6 L37.4 96.7 L44.9 100.1 L50.8 102.3 L56.7 104.3 L61.9 105.7 L67.9 107.2 L74.7 108.4 L81.5 109.4 L87.5 110.0 L93.4 110.3 L101.5 110.5 L108.1 110.4 L119.3 110.0 L128.2 109.3 L138.5 108.3 L145.8 107.4 L152.2 106.3 L159.3 104.8 L164.1 103.5 L168.7 101.9 L173.3 100.1 L177.8 98.0 L180.7 96.4 L184.1 94.0 L187.2 91.3 L189.5 88.9 L191.6 86.3 L193.2 83.3 L194.4 80.2 L195.1 76.9 L195.3 74.4 L195.1 71.0 L194.4 67.6 L193.3 64.4 L191.9 61.2 L190.7 58.9 L187.2 53.9 L184.9 51.3 L182.0 48.1 L176.7 43.3 L169.8 38.0 L162.3 33.0 L153.1 27.8 L144.4 23.6 L135.4 19.8 L125.4 16.3 L116.9 13.8 L107.5 11.7 L98.1 10.2 L89.5 9.5 L81.0 9.3 L72.6 9.7 L63.5 10.9 L55.4 12.6 L51.4 13.8 L46.8 15.4 L43.0 17.0 L39.3 18.8 L35.7 20.7 L32.2 22.9 L28.9 25.2 L25.7 27.8 L23.2 29.9 L20.3 32.8 L17.6 35.9 L15.6 38.5 L13.8 41.2 L12.2 44.1 L10.8 47.1 L9.9 49.4 L9.5 51.0 L9.2 53.6 L9.2 56.2 L9.4 58.8 L10.2 62.4 L11.1 65.0 L12.3 67.6 L13.7 70.0 L19.5 79.0 L20.9 79.8 L21.6 79.9 L22.3 79.8 L22.4 79.4Z" fill="currentColor"/></svg></span>
   </div>
-  <div class="hero-tafel">
-    <p class="kz">Malta in Kärnten, 800 m Seehöhe</p>
-    <h1>Ihr Platz auf den Terrassen im Maltatal</h1>
-    <p class="hero-satz">Camping, kleines Hotel und Mobile Homes im Bergsteigerdorf Malta, am Eingang zum Nationalpark Hohe Tauern.</p>
-    <div class="knoepfe">
-      <a class="knopf" href="#anfrage">Anfrage senden</a>
-      <a class="knopf knopf-2" href="#preise">Zu den Preisen 2026</a>
+  <div class="hero-text">
+    <div class="hero-links">
+      <h1>Ihr Platz auf den Terrassen im Maltatal</h1>
     </div>
-    <p class="hero-saison">Wir öffnen wieder am 19. April.</p>
+    <div class="hero-rechts">
+      <p class="hero-satz">Camping, kleines Hotel und Mobile Homes im Bergsteigerdorf Malta in Kärnten, am Eingang zum Nationalpark Hohe Tauern.</p>
+      <div class="knoepfe">
+        <a class="knopf" href="#anfrage">Anfrage senden</a>
+        <a class="knopf knopf-2" href="#preise">Zu den Preisen 2026</a>
+      </div>
+      <p class="hero-saison">Wir öffnen wieder am 19. April.</p>
+    </div>
   </div>
-  <ul class="hero-belege">
-    <li><b>ADAC Tipp 2026</b> 4,5 Sterne</li>
-    <li><b>ANWB 2026</b> Erkende camping</li>
-    <li><b>4,5 von 5</b> bei camping.info</li>
+  <!-- Auszeichnungen: die Grafiken, die der Betrieb selbst auf seiner Startseite zeigt (unverändert, nur verkleinert, tools/bilder-0712.py) -->
+  <ul class="hero-belege" aria-label="Auszeichnungen">
+    <li class="beleg-logo"><picture><source type="image/avif" srcset="img-m2/logo-adac-64.avif 1x, img-m2/logo-adac-128.avif 2x, img-m2/logo-adac-192.avif 3x"><source type="image/webp" srcset="img-m2/logo-adac-64.webp 1x, img-m2/logo-adac-128.webp 2x, img-m2/logo-adac-192.webp 3x"><img class="logo-adac" src="img-m2/logo-adac-128.png" srcset="img-m2/logo-adac-64.png 1x, img-m2/logo-adac-128.png 2x, img-m2/logo-adac-192.png 3x" width="62" height="44" alt="ADAC Tipp 2026, 4,5 Sterne" decoding="async"></picture></li>
+    <li class="beleg-logo"><picture><source type="image/avif" srcset="img-m2/logo-anwb-44.avif 1x, img-m2/logo-anwb-88.avif 2x, img-m2/logo-anwb-132.avif 3x"><source type="image/webp" srcset="img-m2/logo-anwb-44.webp 1x, img-m2/logo-anwb-88.webp 2x, img-m2/logo-anwb-132.webp 3x"><img class="logo-anwb" src="img-m2/logo-anwb-88.png" srcset="img-m2/logo-anwb-44.png 1x, img-m2/logo-anwb-88.png 2x, img-m2/logo-anwb-132.png 3x" width="44" height="44" alt="ANWB Erkende camping 2026, 4,5 Sterne" decoding="async"></picture></li>
+    <li class="beleg-text"><b>4,5 von 5</b> <span>bei camping.info</span></li>
   </ul>
+ </div>
 </section>
 
 <!-- 2 Stellplätze -->
-<section class="stell" id="stellplaetze">
-  <div class="stell-kopf">
+<section class="ab stell" id="stellplaetze">
+  <div class="w stell-kopf">
     <div class="stell-text">
       <h2 class="laut">Rund 220 Plätze, terrassenförmig angelegt</h2>
       <p>Unsere Stellplätze sind zwischen 80 und 110 m² groß. Alle haben Strom, die meisten auch Wasser und Abwasser direkt am Platz. Bäume und Hecken geben Schatten.</p>
       <p>Feste Platznummern vergeben wir nicht. Ihren Wunschbereich berücksichtigen wir aber gern.</p>
     </div>
     <figure class="stell-bild zeig">
-      <picture><source type="image/avif" srcset="img/terrasse-720.avif 720w, img/terrasse-1080.avif 1080w, img/terrasse-1600.avif 1600w, img/terrasse-2000.avif 2000w" sizes="(min-width: 760px) 56vw, 100vw"><source type="image/webp" srcset="img/terrasse-720.webp 720w, img/terrasse-1080.webp 1080w, img/terrasse-1600.webp 1600w, img/terrasse-2000.webp 2000w" sizes="(min-width: 760px) 56vw, 100vw"><img src="img/terrasse-1080.jpg" srcset="img/terrasse-720.jpg 720w, img/terrasse-1080.jpg 1080w, img/terrasse-1600.jpg 1600w, img/terrasse-2000.jpg 2000w" sizes="(min-width: 760px) 56vw, 100vw" width="3000" height="2000" alt="Blick von oben über Stellplätze mit Wohnwagen und Zelten zwischen jungen Bäumen, dahinter die Berge" decoding="async" loading="lazy"></picture>
+      <picture><source type="image/avif" srcset="img/terrasse-720.avif 720w, img/terrasse-1080.avif 1080w, img/terrasse-1600.avif 1600w, img/terrasse-2000.avif 2000w" sizes="(min-width: 760px) 54vw, 100vw"><source type="image/webp" srcset="img/terrasse-720.webp 720w, img/terrasse-1080.webp 1080w, img/terrasse-1600.webp 1600w, img/terrasse-2000.webp 2000w" sizes="(min-width: 760px) 54vw, 100vw"><img src="img/terrasse-1080.jpg" srcset="img/terrasse-720.jpg 720w, img/terrasse-1080.jpg 1080w, img/terrasse-1600.jpg 1600w, img/terrasse-2000.jpg 2000w" sizes="(min-width: 760px) 54vw, 100vw" width="3000" height="2000" alt="Blick von oben über Stellplätze mit Wohnwagen und Zelten zwischen jungen Bäumen, dahinter die Berge" decoding="async" loading="lazy"></picture>
     </figure>
-  </div>
-  <div class="stell-flaeche">
-    <div class="w stell-unten">
-      <div class="kat-kopf">
-        <h3>Drei Kategorien und ein Doppelplatz</h3>
-        <p class="hinweis">Der Boden ist hart und steinig. Bringen Sie bitte Felsbodenheringe mit.</p>
-      </div>
-      <dl class="kat">
-        <div><dt>Kategorie 1</dt><dd>Terrassen- oder Randlage mit Strom, Wasser und Abwasser. Für jede Campingausrüstung.</dd></div>
-        <div><dt>Kategorie 2</dt><dd>Terrassen- und Randlage mit Strom, vor allem für Zelte und Faltwagen.</dd></div>
-        <div><dt>Kategorie 3</dt><dd>Mittellage oder nahe der Straße, mit Strom, vor allem für Zelte und Faltwagen.</dd></div>
-        <div><dt>Doppelplatz</dt><dd>Rund 140 m² für alle, die mehr Raum möchten.</dd></div>
-        <div><dt>Mit Hund</dt><dd>Hunde sind am Campingplatz willkommen und haben eine eigene Hundewiese. Sie kosten je nach Saison 4,10 bis 7,50&nbsp;€ pro Tag (Preise 2026). In Zimmern und Mobile Homes sind Hunde nicht erlaubt.</dd></div>
-      </dl>
-    </div>
   </div>
 </section>
 
-<!-- 3 Preise -->
+<!-- 3 Preise: Rechner mit Anreise und Abreise, Nacht für Nacht (Rechenkern rechner-kern.js, unverändert aus vorschau-r3) -->
 <section class="ab preise" id="preise">
-  <div class="w rechner" id="rechner">
-    <div class="preise-links">
-      <p class="kz">Preise 2026</p>
-      <h2 class="laut">Ihr Preis pro Nacht</h2>
-      <p>Stellen Sie ein, wer mitkommt. Sie sehen die ganze Saison in vier Stufen, mit Strom und allen Abgaben. Die Preise für 2027 stehen noch nicht fest.</p>
-      <form class="wahl" aria-label="Wer kommt mit">
-        <div class="zaehler" data-feld="erw" data-min="1" data-max="8"><span id="l-erw">Erwachsene ab 18</span><button type="button" aria-label="Erwachsene: weniger">−</button><output aria-labelledby="l-erw">2</output><button type="button" aria-label="Erwachsene: mehr">+</button></div>
-        <div class="zaehler" data-feld="jug" data-min="0" data-max="6"><span id="l-jug">Jugendliche 14 bis 17</span><button type="button" aria-label="Jugendliche: weniger">−</button><output aria-labelledby="l-jug">0</output><button type="button" aria-label="Jugendliche: mehr">+</button></div>
-        <div class="zaehler" data-feld="kind" data-min="0" data-max="6"><span id="l-kind">Kinder 2 bis 13</span><button type="button" aria-label="Kinder: weniger">−</button><output aria-labelledby="l-kind">0</output><button type="button" aria-label="Kinder: mehr">+</button></div>
-        <div class="zaehler" data-feld="hund" data-min="0" data-max="3"><span id="l-hund">Hunde</span><button type="button" aria-label="Hunde: weniger">−</button><output aria-labelledby="l-hund">0</output><button type="button" aria-label="Hunde: mehr">+</button></div>
-        <label class="feld"><span>Platz</span>
-          <select id="r-platz">
-            <option value="k1">Kategorie 1</option>
-            <option value="k2">Kategorie 2</option>
-            <option value="k3">Kategorie 3</option>
-            <option value="dp">Doppelplatz, rund 140 m²</option>
-          </select></label>
-        <label class="feld"><span>Strom</span>
-          <select id="r-strom">
-            <option value="550">Wohnwagen, Wohnmobil</option>
-            <option value="370">Zelt, Van oder Faltwagen</option>
-            <option value="0">ohne Strom</option>
-          </select></label>
-        <label class="haken"><input type="checkbox" id="r-auto"> <span>zweites Auto</span></label>
-      </form>
-    </div>
-    <div class="stufen-seite">
-      <div class="profil" id="profil" aria-hidden="true"></div>
-      <div class="stufen" id="stufen" role="radiogroup" aria-label="Preisstufe wählen"></div>
-      <p class="beleg-tipp" id="beleg-tipp">Tippen Sie auf eine Stufe, dann sehen Sie die genaue Rechnung.</p>
-      <div class="beleg" id="beleg-box" aria-live="polite" hidden>
-        <h3 id="beleg-titel"></h3>
-        <dl id="beleg"></dl>
-        <div class="beleg-rechts">
-          <p class="beleg-summe"><strong id="beleg-summe"></strong><span>pro Nacht, mit Strom und allen Abgaben</span></p>
-          <a class="knopf" href="#anfrage" id="beleg-knopf">Mit diesen Angaben anfragen</a>
+  <div class="w">
+    <div class="pr pr-1" data-rechner>
+      <div class="pr-kopf">
+        <h2 class="laut">Ihr Preis für Ihre Tage</h2>
+        <p>Wählen Sie Ihren Platz, Ihre Tage und wer mitkommt. Wir rechnen jede Nacht nach der Preisliste 2026, mit Strom und allen Abgaben.</p>
+      </div>
+      <!-- Platzkärtchen: das unsichtbare Auswahlfeld liegt über der ganzen Karte. Das „i“ liegt darüber und wählt die Karte nicht aus.
+           Es öffnet ein kleines Fenster (Popover) mit einem Foto der Terrassen-Stellplätze; nur bei Kategorie 1 und 2. -->
+      <fieldset class="pr1-karten" data-r="platz">
+        <legend class="pr-frage">Welcher Platz passt zu Ihnen?</legend>
+        <div class="pr1-raster">
+          <div class="pr-karte"><input type="radio" name="platz-1" value="k1" checked aria-labelledby="pk-k1" aria-describedby="pk-k1-text pk-k1-preis"><span><span class="pr-karte-titel"><b id="pk-k1">Kategorie 1</b><button class="pr-info" type="button" popovertarget="pr-foto" aria-label="Foto der Stellplätze auf den Terrassen">i</button></span><em id="pk-k1-text">Terrassen- oder Randlage. Strom, Wasser und Abwasser direkt am Platz. Für jede Campingausrüstung.</em><strong id="pk-k1-preis" data-preis-fuer="k1"></strong></span></div>
+          <div class="pr-karte"><input type="radio" name="platz-1" value="k2" aria-labelledby="pk-k2" aria-describedby="pk-k2-text pk-k2-preis"><span><span class="pr-karte-titel"><b id="pk-k2">Kategorie 2</b><button class="pr-info" type="button" popovertarget="pr-foto" aria-label="Foto der Stellplätze auf den Terrassen">i</button></span><em id="pk-k2-text">Terrassen- und Randlage mit Strom. Vor allem für Zelte und Faltwagen.</em><strong id="pk-k2-preis" data-preis-fuer="k2"></strong></span></div>
+          <div class="pr-karte"><input type="radio" name="platz-1" value="k3" aria-labelledby="pk-k3" aria-describedby="pk-k3-text pk-k3-preis"><span><span class="pr-karte-titel"><b id="pk-k3">Kategorie 3</b></span><em id="pk-k3-text">Mittellage oder nahe der Straße, mit Strom. Vor allem für Zelte und Faltwagen.</em><strong id="pk-k3-preis" data-preis-fuer="k3"></strong></span></div>
+          <div class="pr-karte"><input type="radio" name="platz-1" value="dp" aria-labelledby="pk-dp" aria-describedby="pk-dp-text pk-dp-preis"><span><span class="pr-karte-titel"><b id="pk-dp">Doppelplatz</b></span><em id="pk-dp-text">Rund 140&nbsp;m², für alle, die mehr Raum möchten.</em><strong id="pk-dp-preis" data-preis-fuer="dp"></strong></span></div>
         </div>
+      </fieldset>
+      <div class="pr-zusatz">
+        <p class="hinweis"><b class="hinweis-titel">Der Boden ist hart und steinig.</b> Bringen Sie bitte Felsbodenheringe mit.</p>
+        <p class="hinweis pr-hund"><b class="hinweis-titel">Mit Hund</b> Hunde sind am Campingplatz willkommen und haben eine eigene Hundewiese. Sie kosten je nach Saison 4,10 bis 7,50&nbsp;€ pro Tag (Preise 2026). In Zimmern und Mobile Homes sind Hunde nicht erlaubt.</p>
+      </div>
+      <div class="pr-foto" id="pr-foto" popover>
+        <figure>
+          <picture><source type="image/avif" srcset="img-m2/stellplatz-info-480.avif 480w, img-m2/stellplatz-info-720.avif 720w, img-m2/stellplatz-info-1080.avif 1080w, img-m2/stellplatz-info-1440.avif 1440w" sizes="(max-width: 759px) calc(100vw - 52px), 400px"><source type="image/webp" srcset="img-m2/stellplatz-info-480.webp 480w, img-m2/stellplatz-info-720.webp 720w, img-m2/stellplatz-info-1080.webp 1080w, img-m2/stellplatz-info-1440.webp 1440w" sizes="(max-width: 759px) calc(100vw - 52px), 400px"><img src="img-m2/stellplatz-info-720.jpg" srcset="img-m2/stellplatz-info-480.jpg 480w, img-m2/stellplatz-info-720.jpg 720w, img-m2/stellplatz-info-1080.jpg 1080w, img-m2/stellplatz-info-1440.jpg 1440w" sizes="(max-width: 759px) calc(100vw - 52px), 400px" width="1740" height="1080" alt="Blick über Stellplätze mit Wohnwagen zwischen herbstlichen Bäumen, dahinter die Berge" decoding="async" loading="lazy"></picture>
+          <figcaption>Stellplätze auf den Terrassen</figcaption>
+        </figure>
+        <button class="pr-foto-zu" type="button" popovertarget="pr-foto" popovertargetaction="hide" aria-label="Foto schließen"><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="18" height="18"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button>
+      </div>
+      <div class="pr1-unten">
+        <div class="pr1-eingaben">
+          <div class="pr-block"><h3 class="pr-frage">Wann kommen Sie?</h3>
+            <div class="pr-daten">
+              <label class="pr-feld"><span>Anreise</span><input type="date" data-r="an" lang="de"></label>
+              <label class="pr-feld"><span>Abreise</span><input type="date" data-r="ab" lang="de"></label>
+            </div>
+            <p class="pr-naechte" data-r="naechte" aria-live="polite"></p>
+          </div>
+          <div class="pr-block"><h3 class="pr-frage">Wer kommt mit?</h3>
+            <div class="pr-wer">
+              <div class="zaehler" data-feld="erw" data-min="1" data-max="8"><span id="l-erw-1">Erwachsene ab 18</span><button type="button" aria-label="Erwachsene: weniger">−</button><output aria-labelledby="l-erw-1" aria-live="polite">2</output><button type="button" aria-label="Erwachsene: mehr">+</button></div>
+              <div class="zaehler" data-feld="jug" data-min="0" data-max="6"><span id="l-jug-1">Jugendliche 14 bis 17</span><button type="button" aria-label="Jugendliche: weniger">−</button><output aria-labelledby="l-jug-1" aria-live="polite">0</output><button type="button" aria-label="Jugendliche: mehr">+</button></div>
+              <div class="zaehler" data-feld="kind" data-min="0" data-max="6"><span id="l-kind-1">Kinder 2 bis 13</span><button type="button" aria-label="Kinder: weniger">−</button><output aria-labelledby="l-kind-1" aria-live="polite">0</output><button type="button" aria-label="Kinder: mehr">+</button></div>
+              <div class="zaehler" data-feld="hund" data-min="0" data-max="3"><span id="l-hund-1">Hunde</span><button type="button" aria-label="Hunde: weniger">−</button><output aria-labelledby="l-hund-1" aria-live="polite">0</output><button type="button" aria-label="Hunde: mehr">+</button></div>
+            </div>
+            <p class="pr-hinweis">Kinder unter 2 Jahren stehen nicht in der Preisliste. Fragen Sie dafür bitte nach.</p>
+          </div>
+          <div class="pr-block">
+            <fieldset class="pr-ausr" data-r="ausr"><legend class="pr-frage">Womit kommen Sie?</legend>
+              <div class="pr-optionen pr-vier">
+                <label class="pr-wahl"><input type="radio" name="ausr-1" value="zelt"><span>Zelt</span></label>
+                <label class="pr-wahl"><input type="radio" name="ausr-1" value="van"><span><span class="pr-t">Van, Bus oder <span class="nw">V-Wagen</span></span></span></label>
+                <label class="pr-wahl"><input type="radio" name="ausr-1" value="ww"><span>Wohnwagen</span></label>
+                <label class="pr-wahl"><input type="radio" name="ausr-1" value="womo" checked><span>Wohnmobil</span></label>
+              </div>
+            </fieldset>
+            <div class="pr-strom-zeile">
+              <fieldset class="pr-strom" data-r="strom"><legend class="pr-unterfrage">Strom am Platz</legend>
+                <div class="pr-optionen pr-zwei">
+                  <label class="pr-wahl"><input type="radio" name="strom-1" value="ja" checked><span>Ja</span></label>
+                  <label class="pr-wahl"><input type="radio" name="strom-1" value="nein"><span>Nein</span></label>
+                </div>
+              </fieldset>
+              <label class="haken pr-auto"><input type="checkbox" data-r="auto2"> <span>Zweites Auto</span></label>
+            </div>
+            <p class="pr-hinweis" data-r="strom-text"></p>
+          </div>
+        </div>
+        <div class="pr-ergebnis pr1-ergebnis" data-r="ergebnis" aria-live="polite"></div>
       </div>
     </div>
-  </div>
-  <div class="w">
-    <p class="beispiel"><b>Zum Vergleich:</b> Eine Familie mit zwei Kindern von 2 bis 13 Jahren zahlt mit dem Wohnwagen auf einem Platz der Kategorie 1 zwischen 58,40&nbsp;€ und 85,10&nbsp;€ pro Nacht.</p>
-    <p class="klein">Nach der Preisliste 2026, inklusive Mehrwertsteuer, WLAN und Freibad. Ortstaxe 2,40&nbsp;€ ab 18 Jahren (Stand 2025). Für Kinder unter 2 Jahren fragen Sie bitte nach. Ab 11 Tagen 5&nbsp;% Nachlass, ab 21 Tagen 10&nbsp;%, bei Anreise bis 5. Juli oder nach dem 17. August. <a href="https://www.camping-maltatal.at/wp-content/uploads/2026/03/Terrassencamping_Maltatal_Preisliste_2026.pdf" rel="noopener">Preisliste 2026 als PDF</a></p>
+    <p class="klein pr-fuss">Alle Preise laut Preisliste 2026, inklusive Mehrwertsteuer, einem Fahrzeug, WLAN und Freibad. Ortstaxe 2,40&nbsp;€ pro Person ab 18 Jahren und Tag (Stand 2025). Ab 11 Tagen 5&nbsp;% und ab 21 Tagen 10&nbsp;% Nachlass auf Platz und Personen, bei Anreise bis 5. Juli oder nach dem 17. August; bei Rabatten ist nur Barzahlung möglich. <a href="https://www.camping-maltatal.at/wp-content/uploads/2026/03/Terrassencamping_Maltatal_Preisliste_2026.pdf" rel="noopener">Preisliste 2026 als PDF</a></p>
   </div>
 </section>
 
@@ -141,7 +165,7 @@
 <section class="luft" id="platz" aria-labelledby="luft-titel">
   <div class="luft-bild zeig">
     <picture><source media="(max-width: 759px)" type="image/avif" srcset="img/luft-handy-480.avif 480w, img/luft-handy-780.avif 780w, img/luft-handy-1170.avif 1170w, img/luft-handy-1560.avif 1560w" sizes="100vw" width="2088" height="2025"><source media="(max-width: 759px)" type="image/webp" srcset="img/luft-handy-480.webp 480w, img/luft-handy-780.webp 780w, img/luft-handy-1170.webp 1170w, img/luft-handy-1560.webp 1560w" sizes="100vw" width="2088" height="2025"><source media="(max-width: 759px)" srcset="img/luft-handy-480.jpg 480w, img/luft-handy-780.jpg 780w, img/luft-handy-1170.jpg 1170w, img/luft-handy-1560.jpg 1560w" sizes="100vw" width="2088" height="2025"><source type="image/avif" srcset="img/luft-960.avif 960w, img/luft-1440.avif 1440w, img/luft-1920.avif 1920w, img/luft-2560.avif 2560w, img/luft-3200.avif 3200w" sizes="100vw"><source type="image/webp" srcset="img/luft-960.webp 960w, img/luft-1440.webp 1440w, img/luft-1920.webp 1920w, img/luft-2560.webp 2560w, img/luft-3200.webp 3200w" sizes="100vw"><img src="img/luft-1440.jpg" srcset="img/luft-960.jpg 960w, img/luft-1440.jpg 1440w, img/luft-1920.jpg 1920w, img/luft-2560.jpg 2560w, img/luft-3200.jpg 3200w" sizes="100vw" width="3600" height="1822" alt="Senkrechter Blick aus der Luft auf Freibad, Kinderbecken, Pavillon, Haupthaus und Stellplätze unter Bäumen" decoding="async" loading="lazy"></picture>
-    <h2 class="luft-titel" id="luft-titel">Der Platz von oben</h2>
+    <h2 class="luft-titel leise" id="luft-titel">Der Platz von oben</h2>
     <ol class="marken" id="marken">
       <li style="--x:50%;--y:52.2%;--hx:31%;--hy:47%"><span>Freibad</span></li>
       <li style="--x:63.5%;--y:33.3%;--hx:54%;--hy:31%"><span>Kinderbecken</span></li>
@@ -159,7 +183,7 @@
 <section class="ab sani-ab" id="sanitaer">
   <div class="w sani">
     <figure class="sani-bild zeig">
-      <picture><source type="image/avif" srcset="img/sanitaer-halle-720.avif 720w, img/sanitaer-halle-1080.avif 1080w, img/sanitaer-halle-1600.avif 1600w, img/sanitaer-halle-2400.avif 2400w, img/sanitaer-halle-3000.avif 3000w" sizes="(min-width: 760px) 90vw, 100vw"><source type="image/webp" srcset="img/sanitaer-halle-720.webp 720w, img/sanitaer-halle-1080.webp 1080w, img/sanitaer-halle-1600.webp 1600w, img/sanitaer-halle-2400.webp 2400w, img/sanitaer-halle-3000.webp 3000w" sizes="(min-width: 760px) 90vw, 100vw"><img src="img/sanitaer-halle-1080.jpg" srcset="img/sanitaer-halle-720.jpg 720w, img/sanitaer-halle-1080.jpg 1080w, img/sanitaer-halle-1600.jpg 1600w, img/sanitaer-halle-2400.jpg 2400w, img/sanitaer-halle-3000.jpg 3000w" sizes="(min-width: 760px) 90vw, 100vw" width="3000" height="1680" alt="Sanitärgebäude innen: helle Halle mit Holzdecke, Oberlichtern, roten Fliesen und Waschtischen" decoding="async" loading="lazy"></picture>
+      <picture><source type="image/avif" srcset="img/sanitaer-halle-720.avif 720w, img/sanitaer-halle-1080.avif 1080w, img/sanitaer-halle-1600.avif 1600w, img/sanitaer-halle-2400.avif 2400w, img/sanitaer-halle-3000.avif 3000w" sizes="(min-width: 760px) 58vw, 100vw"><source type="image/webp" srcset="img/sanitaer-halle-720.webp 720w, img/sanitaer-halle-1080.webp 1080w, img/sanitaer-halle-1600.webp 1600w, img/sanitaer-halle-2400.webp 2400w, img/sanitaer-halle-3000.webp 3000w" sizes="(min-width: 760px) 58vw, 100vw"><img src="img/sanitaer-halle-1080.jpg" srcset="img/sanitaer-halle-720.jpg 720w, img/sanitaer-halle-1080.jpg 1080w, img/sanitaer-halle-1600.jpg 1600w, img/sanitaer-halle-2400.jpg 2400w, img/sanitaer-halle-3000.jpg 3000w" sizes="(min-width: 760px) 58vw, 100vw" width="3000" height="1680" alt="Sanitärgebäude innen: helle Halle mit Holzdecke, Oberlichtern, roten Fliesen und Waschtischen" decoding="async" loading="lazy"></picture>
     </figure>
     <div class="sani-tafel">
       <h2 class="leise">Zwei Sanitärgebäude, eines davon unsere Panorama-Oase</h2>
@@ -170,18 +194,19 @@
 
 <!-- 6 Freibad und Familie -->
 <section class="bad" id="freibad">
-  <figure class="bad-bild zeig">
+  <figure class="bad-bild">
     <picture><source media="(max-width: 759px)" type="image/avif" srcset="img/freibad-handy-480.avif 480w, img/freibad-handy-780.avif 780w, img/freibad-handy-1170.avif 1170w, img/freibad-handy-1560.avif 1560w" sizes="100vw" width="1584" height="2304"><source media="(max-width: 759px)" type="image/webp" srcset="img/freibad-handy-480.webp 480w, img/freibad-handy-780.webp 780w, img/freibad-handy-1170.webp 1170w, img/freibad-handy-1560.webp 1560w" sizes="100vw" width="1584" height="2304"><source media="(max-width: 759px)" srcset="img/freibad-handy-480.jpg 480w, img/freibad-handy-780.jpg 780w, img/freibad-handy-1170.jpg 1170w, img/freibad-handy-1560.jpg 1560w" sizes="100vw" width="1584" height="2304"><source type="image/avif" srcset="img/freibad-960.avif 960w, img/freibad-1440.avif 1440w, img/freibad-1920.avif 1920w, img/freibad-2560.avif 2560w, img/freibad-3200.avif 3200w" sizes="100vw"><source type="image/webp" srcset="img/freibad-960.webp 960w, img/freibad-1440.webp 1440w, img/freibad-1920.webp 1920w, img/freibad-2560.webp 2560w, img/freibad-3200.webp 3200w" sizes="100vw"><img src="img/freibad-1440.jpg" srcset="img/freibad-960.jpg 960w, img/freibad-1440.jpg 1440w, img/freibad-1920.jpg 1920w, img/freibad-2560.jpg 2560w, img/freibad-3200.jpg 3200w" sizes="100vw" width="3600" height="1824" alt="Das Freibad mit spiegelglattem Wasser, darin spiegeln sich Bäume, Berge und Wolken" decoding="async" loading="lazy"></picture>
-    <figcaption>Schwimmen mit Blick auf die Berge</figcaption>
+    <figcaption class="w">Schwimmen mit Blick auf die Berge</figcaption>
   </figure>
   <div class="w bad-raster">
     <div class="bad-text">
+      <svg class="schwung" width="300" height="29" aria-hidden="true" focusable="false" viewBox="0 0 420 40"><path d="M6.3 25.0 L15.7 22.9 L23.6 21.5 L34.0 20.0 L44.4 18.8 L54.7 17.7 L59.4 17.4 L65.8 17.4 L73.7 17.7 L83.2 18.6 L91.9 19.8 L103.8 21.6 L121.2 24.7 L131.3 27.0 L154.6 33.3 L165.0 35.6 L169.9 36.4 L174.8 36.9 L179.7 37.1 L185.4 37.0 L192.6 36.6 L199.9 35.9 L207.8 34.7 L218.1 32.9 L239.3 28.6 L244.8 27.3 L251.8 25.3 L270.2 19.7 L276.3 18.0 L280.9 16.9 L285.6 16.0 L290.3 15.4 L295.0 15.1 L300.5 14.9 L310.1 15.3 L320.4 16.2 L332.3 17.8 L369.5 23.4 L377.3 24.2 L399.6 26.0 L405.8 26.7 L412.2 27.8 L412.4 27.6 L412.5 27.2 L412.3 26.5 L411.9 26.2 L407.2 25.2 L400.8 23.5 L375.2 15.7 L369.6 14.2 L364.8 13.2 L353.7 11.4 L326.0 8.0 L313.2 6.9 L301.1 6.5 L295.4 6.6 L289.0 7.0 L284.1 7.6 L279.3 8.4 L269.9 10.5 L246.6 16.6 L239.6 18.1 L234.9 18.9 L214.3 22.1 L202.4 23.6 L192.1 24.6 L181.9 25.1 L172.5 24.9 L167.8 24.4 L163.1 23.8 L153.1 21.8 L133.8 17.0 L124.4 15.0 L117.2 13.8 L99.1 11.3 L86.3 9.8 L74.3 8.8 L63.9 8.4 L54.9 8.7 L50.1 9.2 L45.3 10.1 L39.9 11.4 L34.5 13.1 L14.1 20.5 L9.6 22.0 L5.6 23.0 L5.4 23.3 L5.4 24.0 L5.8 24.8 L6.2 25.0Z" fill="currentColor"/></svg>
       <span class="zahl">25&nbsp;×&nbsp;12,5&nbsp;m</span>
       <h2 class="leise">Edelstahlbecken, von der Sonne geheizt</h2>
       <p>Daneben liegt das Kleinkindbecken. Geöffnet ist von Mitte Mai bis Mitte September, je nach Wetter. Für unsere Gäste ist das Bad im Preis enthalten.</p>
     </div>
     <figure class="bad-leiter zeig">
-      <picture><source type="image/avif" srcset="img/leiter-480.avif 480w, img/leiter-800.avif 800w, img/leiter-1200.avif 1200w" sizes="(min-width: 760px) 30vw, 100vw"><source type="image/webp" srcset="img/leiter-480.webp 480w, img/leiter-800.webp 800w, img/leiter-1200.webp 1200w" sizes="(min-width: 760px) 30vw, 100vw"><img src="img/leiter-800.jpg" srcset="img/leiter-480.jpg 480w, img/leiter-800.jpg 800w, img/leiter-1200.jpg 1200w" sizes="(min-width: 760px) 30vw, 100vw" width="1860" height="2000" alt="Edelstahlleiter am Beckenrand im Gegenlicht, dahinter Obstbäume und Berge" decoding="async" loading="lazy"></picture>
+      <picture><source type="image/avif" srcset="img/leiter-480.avif 480w, img/leiter-800.avif 800w, img/leiter-1200.avif 1200w" sizes="(min-width: 760px) 34vw, 100vw"><source type="image/webp" srcset="img/leiter-480.webp 480w, img/leiter-800.webp 800w, img/leiter-1200.webp 1200w" sizes="(min-width: 760px) 34vw, 100vw"><img src="img/leiter-800.jpg" srcset="img/leiter-480.jpg 480w, img/leiter-800.jpg 800w, img/leiter-1200.jpg 1200w" sizes="(min-width: 760px) 34vw, 100vw" width="1860" height="2000" alt="Edelstahlleiter am Beckenrand im Gegenlicht, dahinter Obstbäume und Berge" decoding="async" loading="lazy"></picture>
     </figure>
   </div>
   <div class="w drei-formate">
@@ -190,19 +215,19 @@
       <figcaption>In der Hauptsaison fährt die Traktorkutsche täglich und kostenlos.</figcaption>
     </figure>
     <figure class="f-hoch zeig">
-      <picture><source type="image/avif" srcset="img/pony-480.avif 480w, img/pony-800.avif 800w, img/pony-1200.avif 1200w" sizes="(min-width: 760px) 22vw, 50vw"><source type="image/webp" srcset="img/pony-480.webp 480w, img/pony-800.webp 800w, img/pony-1200.webp 1200w" sizes="(min-width: 760px) 22vw, 50vw"><img src="img/pony-800.jpg" srcset="img/pony-480.jpg 480w, img/pony-800.jpg 800w, img/pony-1200.jpg 1200w" sizes="(min-width: 760px) 22vw, 50vw" width="1500" height="1000" alt="Ein Mann mit Hut streichelt ein graues Pony am Zaun" decoding="async" class="pos-pony" loading="lazy"></picture>
-      <figcaption>Unsere Ponys heißen Lena und Edelweiß. Kinder dürfen in der Hauptsaison reiten.</figcaption>
+      <picture><source type="image/avif" srcset="img/pony-480.avif 480w, img/pony-800.avif 800w, img/pony-1200.avif 1200w" sizes="(min-width: 760px) 24vw, 50vw"><source type="image/webp" srcset="img/pony-480.webp 480w, img/pony-800.webp 800w, img/pony-1200.webp 1200w" sizes="(min-width: 760px) 24vw, 50vw"><img src="img/pony-800.jpg" srcset="img/pony-480.jpg 480w, img/pony-800.jpg 800w, img/pony-1200.jpg 1200w" sizes="(min-width: 760px) 24vw, 50vw" width="1500" height="1000" alt="Ein Mann mit Hut streichelt ein graues Pony am Zaun" decoding="async" class="pos-pony" loading="lazy"></picture>
+      <figcaption>Unsere Ponys heißen Lena und Edelweiß. Kinder dürfen in der Hauptsaison reiten. Außerdem gibt es Streicheltiere, einen Spielplatz und eine Dreirollerbahn.</figcaption>
     </figure>
     <figure class="f-quadrat zeig">
-      <picture><source type="image/avif" srcset="img/nashorn-400.avif 400w, img/nashorn-800.avif 800w, img/nashorn-1200.avif 1200w" sizes="(min-width: 760px) 26vw, 50vw"><source type="image/webp" srcset="img/nashorn-400.webp 400w, img/nashorn-800.webp 800w, img/nashorn-1200.webp 1200w" sizes="(min-width: 760px) 26vw, 50vw"><img src="img/nashorn-800.jpg" srcset="img/nashorn-400.jpg 400w, img/nashorn-800.jpg 800w, img/nashorn-1200.jpg 1200w" sizes="(min-width: 760px) 26vw, 50vw" width="2400" height="2000" alt="Rote Nashorn-Figur, die Wasser ins Kinderbecken spritzt" decoding="async" loading="lazy"></picture>
-      <figcaption>Streicheltiere, Spielplatz und Dreirollerbahn gibt es am Platz.</figcaption>
+      <picture><source type="image/avif" srcset="img/nashorn-400.avif 400w, img/nashorn-800.avif 800w, img/nashorn-1200.avif 1200w" sizes="(min-width: 760px) 28vw, 50vw"><source type="image/webp" srcset="img/nashorn-400.webp 400w, img/nashorn-800.webp 800w, img/nashorn-1200.webp 1200w" sizes="(min-width: 760px) 28vw, 50vw"><img src="img/nashorn-800.jpg" srcset="img/nashorn-400.jpg 400w, img/nashorn-800.jpg 800w, img/nashorn-1200.jpg 1200w" sizes="(min-width: 760px) 28vw, 50vw" width="2400" height="2000" alt="Rote Nashorn-Figur, die Wasser ins Kinderbecken spritzt" decoding="async" loading="lazy"></picture>
+      <figcaption>Im Kleinkindbecken spritzt ein rotes Nashorn Wasser.</figcaption>
     </figure>
   </div>
 </section>
 
 <!-- 7 Restaurant -->
 <section class="ab pfiff" id="restaurant">
-  <div class="pfiff-kopf">
+  <div class="w pfiff-kopf">
     <div class="pfiff-bilder">
       <figure class="pfiff-bild zeig">
         <picture><source type="image/avif" srcset="img/kasnudeln-600.avif 600w, img/kasnudeln-900.avif 900w, img/kasnudeln-1200.avif 1200w, img/kasnudeln-1600.avif 1600w, img/kasnudeln-2220.avif 2220w" sizes="(min-width: 760px) 46vw, 100vw"><source type="image/webp" srcset="img/kasnudeln-600.webp 600w, img/kasnudeln-900.webp 900w, img/kasnudeln-1200.webp 1200w, img/kasnudeln-1600.webp 1600w, img/kasnudeln-2220.webp 2220w" sizes="(min-width: 760px) 46vw, 100vw"><img src="img/kasnudeln-900.jpg" srcset="img/kasnudeln-600.jpg 600w, img/kasnudeln-900.jpg 900w, img/kasnudeln-1200.jpg 1200w, img/kasnudeln-1600.jpg 1600w, img/kasnudeln-2220.jpg 2220w" sizes="(min-width: 760px) 46vw, 100vw" width="2220" height="2000" alt="Kärntner Kasnudeln auf einem Holztisch im Gastgarten, dahinter ein Wohnwagen im Grünen" decoding="async" loading="lazy"></picture>
@@ -212,17 +237,17 @@
       </figure>
     </div>
     <div class="pfiff-text">
-      <p class="kz">Restaurant &amp; Pizzeria Pfiff</p>
       <h2 class="laut">Kärntner Kasnudeln und Pizza aus dem Holzofen</h2>
-      <p>In unserem Restaurant kochen Michael und Günter traditionelle Hausmannskost, die Pizzen kommen aus dem Holzofen. Auf der sonnigen Terrasse sitzen unsere Gäste neben Einheimischen.</p>
+      <p>In unserem Restaurant Pfiff kochen Michael und Günter traditionelle Hausmannskost, die Pizzen kommen aus dem Holzofen. Auf der sonnigen Terrasse sitzen unsere Gäste neben Einheimischen.</p>
       <div class="pfiff-preis">
         <picture><source type="image/webp" srcset="img/acsi.webp"><img src="img/acsi.png" width="330" height="440" alt="ACSI Awards 2025, Winner: Best campsite restaurant Austria" loading="lazy" decoding="async"></picture>
         <p><b>Bestes Campingrestaurant Österreichs 2025</b>ACSI Award, Kategorie „Best campsite restaurant Austria“</p>
       </div>
-      <ul class="liste">
-        <li>Pizza gibt es Montag bis Freitag ab 17 Uhr, am Wochenende und an Feiertagen ab 12 Uhr.</li>
-        <li>In der Hauptsaison spielt die Trachtenkapelle Malta bei uns.</li>
-        <li>Mittwoch ist Ruhetag.</li>
+      <!-- Drei Angaben ohne Aufzählungspunkte -->
+      <ul class="pfiff-infos">
+        <li>Pizza gibt es Montag bis Freitag <strong>ab 17&nbsp;Uhr</strong>, am Wochenende und an Feiertagen <strong>ab 12&nbsp;Uhr</strong>.</li>
+        <li>In der Hauptsaison spielt die <strong>Trachtenkapelle Malta</strong> bei uns.</li>
+        <li><strong>Mittwoch</strong> ist Ruhetag.</li>
       </ul>
     </div>
   </div>
@@ -233,10 +258,10 @@
   <div class="w">
     <h2 class="leise unter-titel">Hotel und Mobile Homes direkt am Platz</h2>
     <div class="unter-raster">
-      <article class="unter-hotel">
+      <article class="unter-karte unter-hotel">
         <div class="unter-bilder">
-          <figure class="zeig"><picture><source type="image/avif" srcset="img/haupthaus-480.avif 480w, img/haupthaus-800.avif 800w, img/haupthaus-1240.avif 1240w, img/haupthaus-1600.avif 1600w" sizes="(min-width: 760px) 50vw, 100vw"><source type="image/webp" srcset="img/haupthaus-480.webp 480w, img/haupthaus-800.webp 800w, img/haupthaus-1240.webp 1240w, img/haupthaus-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw"><img src="img/haupthaus-800.jpg" srcset="img/haupthaus-480.jpg 480w, img/haupthaus-800.jpg 800w, img/haupthaus-1240.jpg 1240w, img/haupthaus-1600.jpg 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1620" height="1080" alt="Das Haupthaus mit Holzbalkonen und roten Geranien" decoding="async" loading="lazy"></picture></figure>
-          <figure class="unter-zimmer zeig"><picture><source type="image/avif" srcset="img/suite-400.avif 400w, img/suite-800.avif 800w" sizes="(min-width: 760px) 20vw, 42vw"><source type="image/webp" srcset="img/suite-400.webp 400w, img/suite-800.webp 800w" sizes="(min-width: 760px) 20vw, 42vw"><img src="img/suite-800.jpg" srcset="img/suite-400.jpg 400w, img/suite-800.jpg 800w" sizes="(min-width: 760px) 20vw, 42vw" width="1410" height="920" alt="Juniorsuite mit Doppelbett, hellen Holzmöbeln und großen Fenstern" decoding="async" loading="lazy"></picture></figure>
+          <figure class="unter-haupt"><picture><source type="image/avif" srcset="img/haupthaus-480.avif 480w, img/haupthaus-800.avif 800w, img/haupthaus-1240.avif 1240w, img/haupthaus-1600.avif 1600w" sizes="(min-width: 760px) 50vw, 100vw"><source type="image/webp" srcset="img/haupthaus-480.webp 480w, img/haupthaus-800.webp 800w, img/haupthaus-1240.webp 1240w, img/haupthaus-1600.webp 1600w" sizes="(min-width: 760px) 50vw, 100vw"><img src="img/haupthaus-800.jpg" srcset="img/haupthaus-480.jpg 480w, img/haupthaus-800.jpg 800w, img/haupthaus-1240.jpg 1240w, img/haupthaus-1600.jpg 1600w" sizes="(min-width: 760px) 50vw, 100vw" width="1620" height="1080" alt="Das Haupthaus mit Holzbalkonen und roten Geranien" decoding="async" loading="lazy"></picture></figure>
+          <figure class="unter-zimmer"><picture><source type="image/avif" srcset="img/suite-400.avif 400w, img/suite-800.avif 800w" sizes="(min-width: 760px) 20vw, 42vw"><source type="image/webp" srcset="img/suite-400.webp 400w, img/suite-800.webp 800w" sizes="(min-width: 760px) 20vw, 42vw"><img src="img/suite-800.jpg" srcset="img/suite-400.jpg 400w, img/suite-800.jpg 800w" sizes="(min-width: 760px) 20vw, 42vw" width="1410" height="920" alt="Juniorsuite mit Doppelbett, hellen Holzmöbeln und großen Fenstern" decoding="async" loading="lazy"></picture></figure>
         </div>
         <div class="unter-text">
           <h3>Hotel mit acht Juniorsuiten</h3>
@@ -245,8 +270,10 @@
           <p class="weiter"><a href="#anfrage" data-unterkunft="5">Zimmer anfragen</a></p>
         </div>
       </article>
-      <article class="unter-mobil">
-        <figure class="zeig"><picture><source type="image/avif" srcset="img/mobilheim-480.avif 480w, img/mobilheim-800.avif 800w, img/mobilheim-1240.avif 1240w" sizes="(min-width: 760px) 34vw, 100vw"><source type="image/webp" srcset="img/mobilheim-480.webp 480w, img/mobilheim-800.webp 800w, img/mobilheim-1240.webp 1240w" sizes="(min-width: 760px) 34vw, 100vw"><img src="img/mobilheim-800.jpg" srcset="img/mobilheim-480.jpg 480w, img/mobilheim-800.jpg 800w, img/mobilheim-1240.jpg 1240w" sizes="(min-width: 760px) 34vw, 100vw" width="2000" height="1333" alt="Überdachte Holzveranda eines Mobile Homes mit gedecktem Tisch, die Tür zur Wohnküche steht offen" decoding="async" loading="lazy"></picture></figure>
+      <article class="unter-karte unter-mobil">
+        <div class="unter-bilder">
+          <figure class="unter-haupt"><picture><source type="image/avif" srcset="img/mobilheim-480.avif 480w, img/mobilheim-800.avif 800w, img/mobilheim-1240.avif 1240w" sizes="(min-width: 760px) 40vw, 100vw"><source type="image/webp" srcset="img/mobilheim-480.webp 480w, img/mobilheim-800.webp 800w, img/mobilheim-1240.webp 1240w" sizes="(min-width: 760px) 40vw, 100vw"><img src="img/mobilheim-800.jpg" srcset="img/mobilheim-480.jpg 480w, img/mobilheim-800.jpg 800w, img/mobilheim-1240.jpg 1240w" sizes="(min-width: 760px) 40vw, 100vw" width="2000" height="1333" alt="Überdachte Holzveranda eines Mobile Homes mit gedecktem Tisch, die Tür zur Wohnküche steht offen" decoding="async" loading="lazy"></picture></figure>
+        </div>
         <div class="unter-text">
           <h3>Sechs Mobile Homes im Grünen</h3>
           <p>Jedes hat zwei Schlafzimmer, Küche, Bad und eine überdachte Veranda. Bettwäsche und Handtücher bringen Sie bitte selbst mit.</p>
@@ -262,30 +289,30 @@
 <section class="ab fam" id="familie">
   <div class="w">
     <div class="fam-kopf">
-      <p class="kz">Familie Pirker</p>
       <h2 class="laut">Ein Familienbetrieb, Stufe für Stufe gewachsen</h2>
     </div>
     <ol class="gen">
-      <li class="gen-1">
-        <figure class="abzug zeig"><picture><source type="image/avif" srcset="img/hist-kaffeehaus-300.avif 300w, img/hist-kaffeehaus-600.avif 600w" sizes="(min-width: 760px) 250px, 60vw"><source type="image/webp" srcset="img/hist-kaffeehaus-300.webp 300w, img/hist-kaffeehaus-600.webp 600w" sizes="(min-width: 760px) 250px, 60vw"><img src="img/hist-kaffeehaus-600.jpg" srcset="img/hist-kaffeehaus-300.jpg 300w, img/hist-kaffeehaus-600.jpg 600w" sizes="(min-width: 760px) 250px, 60vw" width="940" height="788" alt="Altes Foto: das Kaffeehaus und Restaurant in den Anfangsjahren" decoding="async" loading="lazy"></picture><figcaption>Kaffeehaus und Restaurant</figcaption></figure>
-        <div class="gen-stufe"><h3>Alfred</h3><p>Der Großvater eröffnet ein Kaffeehaus und Restaurant mit Campingplatz. Damals gehört sogar ein Golfplatz mit zwölf Bahnen dazu.</p></div>
+      <li class="gen-1 zeig">
+        <figure class="abzug"><picture><source type="image/avif" srcset="img/hist-kaffeehaus-300.avif 300w, img/hist-kaffeehaus-600.avif 600w" sizes="(min-width: 760px) 280px, 60vw"><source type="image/webp" srcset="img/hist-kaffeehaus-300.webp 300w, img/hist-kaffeehaus-600.webp 600w" sizes="(min-width: 760px) 280px, 60vw"><img src="img/hist-kaffeehaus-600.jpg" srcset="img/hist-kaffeehaus-300.jpg 300w, img/hist-kaffeehaus-600.jpg 600w" sizes="(min-width: 760px) 280px, 60vw" width="940" height="788" alt="Altes Foto: das Kaffeehaus und Restaurant in den Anfangsjahren" decoding="async" loading="lazy"></picture><figcaption>Kaffeehaus und Restaurant</figcaption></figure>
+        <div class="gen-text"><h3>Alfred</h3><p>Der Großvater eröffnet ein Kaffeehaus und Restaurant mit Campingplatz. Damals gehört sogar ein Golfplatz mit zwölf Bahnen dazu.</p></div>
       </li>
-      <li class="gen-2">
-        <figure class="abzug zeig"><picture><source type="image/avif" srcset="img/hist-zeltgasse-300.avif 300w, img/hist-zeltgasse-600.avif 600w" sizes="(min-width: 760px) 260px, 60vw"><source type="image/webp" srcset="img/hist-zeltgasse-300.webp 300w, img/hist-zeltgasse-600.webp 600w" sizes="(min-width: 760px) 260px, 60vw"><img src="img/hist-zeltgasse-600.jpg" srcset="img/hist-zeltgasse-300.jpg 300w, img/hist-zeltgasse-600.jpg 600w" sizes="(min-width: 760px) 260px, 60vw" width="940" height="788" alt="Altes Farbfoto: Zelte und Wohnwagen entlang des Platzwegs, dahinter die Berge" decoding="async" loading="lazy"></picture><figcaption>Camping damals</figcaption></figure>
-        <div class="gen-stufe"><h3>Erika und Herbert&nbsp;Pirker</h3><p>Alfreds jüngste Tochter Erika und Herbert Pirker übernehmen. Sie entfernen den Golfplatz und geben dem Platz seinen Namen: Terrassencamping Maltatal.</p></div>
+      <li class="gen-2 zeig">
+        <figure class="abzug"><picture><source type="image/avif" srcset="img/hist-zeltgasse-300.avif 300w, img/hist-zeltgasse-600.avif 600w" sizes="(min-width: 760px) 280px, 60vw"><source type="image/webp" srcset="img/hist-zeltgasse-300.webp 300w, img/hist-zeltgasse-600.webp 600w" sizes="(min-width: 760px) 280px, 60vw"><img src="img/hist-zeltgasse-600.jpg" srcset="img/hist-zeltgasse-300.jpg 300w, img/hist-zeltgasse-600.jpg 600w" sizes="(min-width: 760px) 280px, 60vw" width="940" height="788" alt="Altes Farbfoto: Zelte und Wohnwagen entlang des Platzwegs, dahinter die Berge" decoding="async" loading="lazy"></picture><figcaption>Camping damals</figcaption></figure>
+        <div class="gen-text"><h3>Erika und Herbert&nbsp;Pirker</h3><p>Alfreds jüngste Tochter Erika und Herbert Pirker übernehmen. Sie entfernen den Golfplatz und geben dem Platz seinen Namen: Terrassencamping Maltatal.</p></div>
       </li>
-      <li class="gen-3">
-        <figure class="abzug abzug-gross zeig"><picture><source type="image/avif" srcset="img/familie-400.avif 400w, img/familie-640.avif 640w, img/familie-880.avif 880w" sizes="(min-width: 760px) 340px, 80vw"><source type="image/webp" srcset="img/familie-400.webp 400w, img/familie-640.webp 640w, img/familie-880.webp 880w" sizes="(min-width: 760px) 340px, 80vw"><img src="img/familie-640.jpg" srcset="img/familie-400.jpg 400w, img/familie-640.jpg 640w, img/familie-880.jpg 880w" sizes="(min-width: 760px) 340px, 80vw" width="1024" height="1024" alt="Familie Pirker im Jahr 2025: vier Personen in Tracht, lachend" decoding="async" loading="lazy"></picture><figcaption>Familie Pirker, 2025</figcaption></figure>
-        <div class="gen-stufe"><h3>Andreas&nbsp;Pirker</h3><p>Seit 1999 leitet ihr Sohn Andreas den Betrieb. Heute gehören rund 220 Stellplätze, das Hotel, sechs Mobile Homes und das Restaurant dazu.</p></div>
+      <li class="gen-3 zeig">
+        <figure class="abzug abzug-gross"><picture><source type="image/avif" srcset="img/familie-400.avif 400w, img/familie-640.avif 640w, img/familie-880.avif 880w" sizes="(min-width: 760px) 420px, 90vw"><source type="image/webp" srcset="img/familie-400.webp 400w, img/familie-640.webp 640w, img/familie-880.webp 880w" sizes="(min-width: 760px) 420px, 90vw"><img src="img/familie-640.jpg" srcset="img/familie-400.jpg 400w, img/familie-640.jpg 640w, img/familie-880.jpg 880w" sizes="(min-width: 760px) 420px, 90vw" width="1024" height="1024" alt="Familie Pirker im Jahr 2025: vier Personen in Tracht, lachend" decoding="async" loading="lazy"></picture><figcaption>Familie Pirker, 2025</figcaption></figure>
+        <div class="gen-text"><h3>Andreas&nbsp;Pirker</h3><p>Seit 1999 leitet ihr Sohn Andreas den Betrieb. Heute gehören rund 220 Stellplätze, das Hotel, sechs Mobile Homes und das Restaurant dazu.</p></div>
       </li>
     </ol>
     <div class="belege">
       <h3>Ausgezeichnet</h3>
       <ul>
-        <li><b>2026</b>ADAC Tipp, 4,5 Sterne</li>
-        <li><b>2026</b>ANWB Erkende camping, 4,5 Sterne</li>
-        <li><b>2025</b>ACSI Award für das Restaurant</li>
-        <li><b>4,5</b>von 5 bei camping.info, 74 Bewertungen, Stand 4.12.2026</li>
+        <!-- 07.12.: echte Auszeichnungs-Grafiken statt Jahreszahlen (unverändert, nur verkleinert, tools/bilder-0712.py); der Text darunter sagt dasselbe, darum alt="" -->
+        <li class="beleg-mit-logo"><span class="beleg-marke"><picture><source type="image/avif" srcset="img-m2/logo-adac-102.avif 1x, img-m2/logo-adac-204.avif 2x"><source type="image/webp" srcset="img-m2/logo-adac-102.webp 1x, img-m2/logo-adac-204.webp 2x"><img src="img-m2/logo-adac-204.png" srcset="img-m2/logo-adac-102.png 1x, img-m2/logo-adac-204.png 2x" width="102" height="72" alt="" loading="lazy" decoding="async"></picture></span>ADAC Tipp 2026, 4,5 Sterne</li>
+        <li class="beleg-mit-logo"><span class="beleg-marke"><picture><source type="image/avif" srcset="img-m2/logo-anwb-72.avif 1x, img-m2/logo-anwb-144.avif 2x"><source type="image/webp" srcset="img-m2/logo-anwb-72.webp 1x, img-m2/logo-anwb-144.webp 2x"><img src="img-m2/logo-anwb-144.png" srcset="img-m2/logo-anwb-72.png 1x, img-m2/logo-anwb-144.png 2x" width="72" height="72" alt="" loading="lazy" decoding="async"></picture></span>ANWB Erkende camping 2026, 4,5 Sterne</li>
+        <li class="beleg-mit-logo"><span class="beleg-marke"><picture><source type="image/avif" srcset="img-m2/logo-acsi-54.avif 1x, img-m2/logo-acsi-108.avif 2x"><source type="image/webp" srcset="img-m2/logo-acsi-54.webp 1x, img-m2/logo-acsi-108.webp 2x"><img src="img-m2/logo-acsi-108.png" srcset="img-m2/logo-acsi-54.png 1x, img-m2/logo-acsi-108.png 2x" width="54" height="72" alt="" loading="lazy" decoding="async"></picture></span>ACSI Award 2025 für das Restaurant</li>
+        <li class="beleg-zahl"><span class="beleg-marke"><b>4,5</b></span>von 5 bei camping.info, 74 Bewertungen, Stand 4.12.2026</li>
       </ul>
       <p>Dazu sind wir DCC-Europapreisträger und tragen das Siegel „Qualität Kärnten Campingplatz“.</p>
     </div>
@@ -296,99 +323,125 @@
 <section class="ab umg" id="umgebung">
   <div class="w umg-raster">
     <figure class="umg-bild zeig">
-      <picture><source type="image/avif" srcset="img/region-koelnbrein-720.avif 720w, img/region-koelnbrein-1080.avif 1080w, img/region-koelnbrein-1600.avif 1600w, img/region-koelnbrein-2400.avif 2400w" sizes="(min-width: 760px) 54vw, 100vw"><source type="image/webp" srcset="img/region-koelnbrein-720.webp 720w, img/region-koelnbrein-1080.webp 1080w, img/region-koelnbrein-1600.webp 1600w, img/region-koelnbrein-2400.webp 2400w" sizes="(min-width: 760px) 54vw, 100vw"><img src="img/region-koelnbrein-1080.jpg" srcset="img/region-koelnbrein-720.jpg 720w, img/region-koelnbrein-1080.jpg 1080w, img/region-koelnbrein-1600.jpg 1600w, img/region-koelnbrein-2400.jpg 2400w" sizes="(min-width: 760px) 54vw, 100vw" width="2700" height="1334" alt="Der türkisfarbene Kölnbreinspeicher zwischen hohen Bergen unter blauem Himmel" decoding="async" loading="lazy"></picture>
-      <figcaption>Umgebung: der Kölnbreinspeicher an der Malta-Hochalmstraße. Foto: Fenyvesi Nikoletta (openwonders.hu), CC BY-SA 4.0, bearbeitet</figcaption>
+      <picture><source type="image/avif" srcset="img-m2/umgebung-koelnbrein-720.avif 720w, img-m2/umgebung-koelnbrein-1080.avif 1080w, img-m2/umgebung-koelnbrein-1600.avif 1600w, img-m2/umgebung-koelnbrein-2400.avif 2400w, img-m2/umgebung-koelnbrein-3200.avif 3200w" sizes="(min-width: 900px) 57vw, calc(112vw - 40px)"><source type="image/webp" srcset="img-m2/umgebung-koelnbrein-720.webp 720w, img-m2/umgebung-koelnbrein-1080.webp 1080w, img-m2/umgebung-koelnbrein-1600.webp 1600w, img-m2/umgebung-koelnbrein-2400.webp 2400w, img-m2/umgebung-koelnbrein-3200.webp 3200w" sizes="(min-width: 900px) 57vw, calc(112vw - 40px)"><img src="img-m2/umgebung-koelnbrein-1080.jpg" srcset="img-m2/umgebung-koelnbrein-720.jpg 720w, img-m2/umgebung-koelnbrein-1080.jpg 1080w, img-m2/umgebung-koelnbrein-1600.jpg 1600w, img-m2/umgebung-koelnbrein-2400.jpg 2400w, img-m2/umgebung-koelnbrein-3200.jpg 3200w" sizes="(min-width: 900px) 57vw, calc(112vw - 40px)" width="3840" height="1707" alt="Der türkisfarbene Kölnbreinspeicher zwischen hohen Bergen unter blauem Himmel" decoding="async" loading="lazy"></picture>
     </figure>
     <div class="umg-text">
       <h2 class="leise">Vor der Tür: die Hohen Tauern</h2>
       <dl class="ziele">
-        <div><dt>Malta-Hochalmstraße</dt><dd>Sie beginnt 5,4 km vom Platz und führt hinauf zur Kölnbreinsperre, mit 200 m die höchste Talsperre Österreichs.</dd></div>
-        <div><dt>Fallbach</dt><dd>Kärntens höchster Wasserfall, 5,3 km entfernt, mit Erlebnispark und Klettersteig.</dd></div>
-        <div><dt>Gmünd</dt><dd>Die Künstlerstadt mit alter Burg und dem Porsche Museum, 6,4 km entfernt.</dd></div>
+        <div><dt>Malta-Hochalmstraße</dt><dd>Sie beginnt <b>5,4 km</b> vom Platz und führt hinauf zur Kölnbreinsperre, mit 200 m die höchste Talsperre Österreichs.</dd></div>
+        <div><dt>Fallbach</dt><dd>Kärntens höchster Wasserfall, <b>5,3 km</b> entfernt, mit Erlebnispark und Klettersteig.</dd></div>
+        <div><dt>Gmünd</dt><dd>Die Künstlerstadt mit alter Burg und dem Porsche Museum, <b>6,4 km</b> entfernt.</dd></div>
         <div><dt>Wandern und Radfahren</dt><dd>Über 300 km markierte Wanderwege und ein Familienradweg entlang der Malta.</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<!-- Schluss und Anfrage -->
-<section class="schluss" id="anfrage">
-  <div class="schluss-bild zeig">
-    <picture><source media="(max-width: 759px)" type="image/avif" srcset="img/schluss-handy-480.avif 480w, img/schluss-handy-780.avif 780w, img/schluss-handy-1170.avif 1170w" sizes="100vw" width="1680" height="1140"><source media="(max-width: 759px)" type="image/webp" srcset="img/schluss-handy-480.webp 480w, img/schluss-handy-780.webp 780w, img/schluss-handy-1170.webp 1170w" sizes="100vw" width="1680" height="1140"><source media="(max-width: 759px)" srcset="img/schluss-handy-480.jpg 480w, img/schluss-handy-780.jpg 780w, img/schluss-handy-1170.jpg 1170w" sizes="100vw" width="1680" height="1140"><source type="image/avif" srcset="img/schluss-960.avif 960w, img/schluss-1440.avif 1440w, img/schluss-1920.avif 1920w, img/schluss-2560.avif 2560w, img/schluss-3000.avif 3000w" sizes="100vw"><source type="image/webp" srcset="img/schluss-960.webp 960w, img/schluss-1440.webp 1440w, img/schluss-1920.webp 1920w, img/schluss-2560.webp 2560w, img/schluss-3000.webp 3000w" sizes="100vw"><img src="img/schluss-1440.jpg" srcset="img/schluss-960.jpg 960w, img/schluss-1440.jpg 1440w, img/schluss-1920.jpg 1920w, img/schluss-2560.jpg 2560w, img/schluss-3000.jpg 3000w" sizes="100vw" width="3000" height="900" alt="Blick über das herbstliche Maltatal mit Dörfern, Wiesen und der Bergkette" decoding="async" loading="lazy"></picture>
-  </div>
-  <div class="schluss-block">
-    <div class="w schluss-raster">
-      <div class="schluss-text">
-        <h2 class="laut">Ihre Anfrage an Familie Pirker</h2>
-        <p>Wir schicken Ihnen ein Angebot. Wenn es schnell gehen soll, rufen Sie uns an.</p>
-        <p class="gross-tel"><a href="tel:+4347332340">+43 4733 2340</a></p>
-        <p><a href="mailto:info@maltacamp.at">info@maltacamp.at</a></p>
-        <dl class="infos" id="anreise">
-          <div><dt>Anreise</dt><dd>Über die A10 Tauernautobahn, Ausfahrt Gmünd, von dort ins Maltatal. Für das Navi: Malta 6, 9854 Malta. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Malta+6%2C+9854+Malta%2C+%C3%96sterreich" rel="noopener">Route planen</a></dd></div>
-          <div><dt>Ankommen</dt><dd>Am Campingplatz von 12.30 bis 20.30 Uhr. Am Abreisetag bitten wir Sie, den Platz bis 11 Uhr zu räumen.</dd></div>
-          <div><dt>Saison</dt><dd>Der Campingplatz öffnet wieder am 19. April, das Restaurant am 24. April 2027. Für Juli und August bitten wir um Reservierung.</dd></div>
+<!-- 11 Anfrage nach Seecamping-Aufbau: randloses Talfoto mit Überschrift, darunter Sonnenhell mit Kontaktspalte und schwebender Karte -->
+<section class="anf" id="anfrage">
+  <figure class="anf-bild">
+    <picture><source media="(max-width: 759px)" type="image/avif" srcset="img-m2/anfrage-m2-handy-480.avif 480w, img-m2/anfrage-m2-handy-780.avif 780w, img-m2/anfrage-m2-handy-1170.avif 1170w, img-m2/anfrage-m2-handy-1560.avif 1560w" sizes="100vw" width="1980" height="1440"><source media="(max-width: 759px)" type="image/webp" srcset="img-m2/anfrage-m2-handy-480.webp 480w, img-m2/anfrage-m2-handy-780.webp 780w, img-m2/anfrage-m2-handy-1170.webp 1170w, img-m2/anfrage-m2-handy-1560.webp 1560w" sizes="100vw" width="1980" height="1440"><source media="(max-width: 759px)" srcset="img-m2/anfrage-m2-handy-480.jpg 480w, img-m2/anfrage-m2-handy-780.jpg 780w, img-m2/anfrage-m2-handy-1170.jpg 1170w, img-m2/anfrage-m2-handy-1560.jpg 1560w" sizes="100vw" width="1980" height="1440"><source type="image/avif" srcset="img-m2/anfrage-m2-960.avif 960w, img-m2/anfrage-m2-1440.avif 1440w, img-m2/anfrage-m2-1920.avif 1920w, img-m2/anfrage-m2-2560.avif 2560w, img-m2/anfrage-m2-3000.avif 3000w" sizes="100vw"><source type="image/webp" srcset="img-m2/anfrage-m2-960.webp 960w, img-m2/anfrage-m2-1440.webp 1440w, img-m2/anfrage-m2-1920.webp 1920w, img-m2/anfrage-m2-2560.webp 2560w, img-m2/anfrage-m2-3000.webp 3000w" sizes="100vw"><img src="img-m2/anfrage-m2-1440.jpg" srcset="img-m2/anfrage-m2-960.jpg 960w, img-m2/anfrage-m2-1440.jpg 1440w, img-m2/anfrage-m2-1920.jpg 1920w, img-m2/anfrage-m2-2560.jpg 2560w, img-m2/anfrage-m2-3000.jpg 3000w" sizes="100vw" width="3000" height="1440" alt="Blick über das herbstliche Maltatal mit Dörfern, Wiesen und der Bergkette" decoding="async" loading="lazy"></picture>
+    <figcaption class="w"><h2 class="anf-titel">Wann dürfen wir Sie bei uns begrüßen?</h2></figcaption>
+  </figure>
+  <div class="w anf-raster">
+    <div class="anf-info">
+      <p class="anf-saison"><strong>Wir öffnen wieder am 19. April.</strong> Für Juli und August bitten wir um Reservierung.</p>
+      <div class="anf-block">
+        <h3>Telefon und E-Mail</h3>
+        <p>Wenn es schnell gehen soll, rufen Sie uns am besten an.</p>
+        <ul class="anf-kontakt">
+          <li><span>Telefon</span><a class="anf-tel" href="tel:+4347332340">+43&nbsp;4733&nbsp;2340</a></li>
+          <li><span>E-Mail</span><a class="anf-mail" href="mailto:info@maltacamp.at">info@maltacamp.at</a></li>
+        </ul>
+      </div>
+      <div class="anf-block" id="anreise">
+        <h3>Anreise</h3>
+        <p>Über die A10 Tauernautobahn bis zur Ausfahrt Gmünd, von dort ins Maltatal nach Malta.</p>
+        <p class="anf-navi">Für das Navi: Malta 6, 9854 Malta</p>
+        <a class="anf-route" href="https://www.google.com/maps/dir/?api=1&amp;destination=Malta+6%2C+9854+Malta%2C+%C3%96sterreich" rel="noopener">Route planen<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+        <dl class="anf-zeiten">
+          <div><dt>Ankommen</dt><dd>12.30 bis 20.30 Uhr</dd></div>
+          <div><dt>Abreise</dt><dd>Platz frei bis 11 Uhr</dd></div>
         </dl>
       </div>
-      <form class="anfrage" id="anfrage-form" action="mailto:info@maltacamp.at" method="post" enctype="text/plain" novalidate>
-        <div class="paar">
-          <label>Anreise<input type="date" name="anreise" required></label>
-          <label>Abreise<input type="date" name="abreise" required></label>
-        </div>
-        <p class="fehler" id="datum-fehler" role="alert" hidden></p>
-        <div class="paar drei-sp">
-          <label>Erwachsene<input type="number" name="erwachsene" min="1" max="12" value="2" inputmode="numeric"></label>
-          <label>Kinder<input type="number" name="kinder" min="0" max="10" value="0" inputmode="numeric"></label>
-          <label>Hunde<input type="number" name="hunde" min="0" max="4" value="0" inputmode="numeric"></label>
-        </div>
-        <div class="paar">
-        <label>Unterkunft
-          <select name="unterkunft">
-            <option>Stellplatz Kategorie 1</option>
-            <option>Stellplatz Kategorie 2</option>
-            <option>Stellplatz Kategorie 3</option>
-            <option>Doppelplatz</option>
-            <option>Mobile Home</option>
-            <option>Juniorsuite im Hotel</option>
-          </select></label>
-        <label>Ihr Name<input type="text" name="name" autocomplete="name" required></label>
-        </div>
-        <details class="mehr" id="mehr">
-          <summary>Weitere Angaben, wenn Sie möchten</summary>
-          <div class="paar">
-            <label>Alter der Kinder<input type="text" name="kinderalter" autocomplete="off"></label>
-            <label>Ihre Ausrüstung mit Länge<input type="text" name="ausruestung" autocomplete="off"></label>
-          </div>
-          <label>Nachricht<textarea name="nachricht" rows="3"></textarea></label>
-        </details>
-        <button class="knopf" type="submit">Anfrage senden</button>
-        <p class="klein">Der Knopf öffnet Ihr E-Mail-Programm mit der fertigen Anfrage. Dort schicken Sie sie ab. Es ist noch keine Buchung.</p>
-        <div class="kopie" id="kopie" hidden>
-          <p><b>Es hat sich kein E-Mail-Programm geöffnet?</b> Dann kopieren Sie Ihre Anfrage und schicken Sie sie an <a href="mailto:info@maltacamp.at">info@maltacamp.at</a>.</p>
-          <textarea id="kopie-text" rows="9" readonly aria-label="Ihre Anfrage zum Kopieren"></textarea>
-          <button class="knopf knopf-hell" type="button" id="kopie-knopf">Text kopieren</button>
-        </div>
-      </form>
     </div>
+    <form class="anf-karte" data-anfrage-form action="mailto:info@maltacamp.at" method="post" enctype="text/plain" novalidate>
+      <h3>Unverbindlich anfragen</h3>
+      <div class="anf-paar">
+        <label class="anf-feld"><span>Anreise</span><input type="date" name="anreise" lang="de"></label>
+        <label class="anf-feld"><span>Abreise</span><input type="date" name="abreise" lang="de"></label>
+      </div>
+      <fieldset class="anf-wahl"><legend>Unterkunft</legend>
+        <div class="anf-optionen">
+          <label><input type="radio" name="unterkunft" value="Stellplatz" checked><span>Stellplatz</span></label>
+          <label><input type="radio" name="unterkunft" value="Hotel"><span>Hotel</span></label>
+          <label><input type="radio" name="unterkunft" value="Mobile Home"><span>Mobile Home</span></label>
+        </div>
+      </fieldset>
+      <div class="anf-paar anf-nur-platz">
+        <label class="anf-feld"><span>Platzwunsch</span>
+          <select name="platzwunsch">
+            <option value="">Noch offen</option>
+            <option>Kategorie 1</option>
+            <option>Kategorie 2</option>
+            <option>Kategorie 3</option>
+            <option>Doppelplatz</option>
+          </select></label>
+        <label class="anf-feld"><span>Ihre Ausrüstung mit Länge</span><input type="text" name="ausruestung" autocomplete="off"></label>
+      </div>
+      <div class="anf-drei">
+        <label class="anf-feld"><span>Erwachsene</span><input type="number" name="erwachsene" min="1" max="12" value="2" inputmode="numeric"></label>
+        <label class="anf-feld"><span>Kinder</span><input type="number" name="kinder" min="0" max="10" value="0" inputmode="numeric"></label>
+        <label class="anf-feld"><span>Hunde</span><input type="number" name="hunde" min="0" max="4" value="0" inputmode="numeric"></label>
+      </div>
+      <label class="anf-feld"><span>Ihr Name</span><input type="text" name="name" autocomplete="name"></label>
+      <label class="anf-feld"><span>Nachricht, wenn Sie möchten</span><textarea name="nachricht" rows="3"></textarea></label>
+      <p class="anf-fehler" data-f="fehler" role="alert" hidden></p>
+      <button class="knopf anf-senden" type="submit">Anfrage per E-Mail senden</button>
+      <p class="anf-klein">Es öffnet sich Ihr E-Mail-Programm mit der fertigen Anfrage an info@maltacamp.at. Sie können vorher noch alles ändern. Es ist noch keine Buchung.</p>
+      <div class="anf-kopie" data-f="kopie" hidden>
+        <p><b>Es hat sich kein E-Mail-Programm geöffnet?</b> Dann kopieren Sie Ihre Anfrage und schicken Sie sie an <a href="mailto:info@maltacamp.at">info@maltacamp.at</a>.</p>
+        <textarea data-f="kopie-text" rows="9" readonly aria-label="Ihre Anfrage zum Kopieren"></textarea>
+        <button class="knopf knopf-2" type="button" data-f="kopie-knopf">Text kopieren</button>
+      </div>
+    </form>
   </div>
 </section>
 
 </main>
 
+<!-- Fuß nach Seecamping-Aufbau -->
 <footer class="fuss">
   <div class="w fuss-raster">
-    <img src="img/logo-quer-hell.svg" width="409" height="100" alt="Terrassencamping &amp; Hotel Maltatal" loading="lazy">
-    <address>Camping Maltatal GmbH<br>Malta 6, 9854 Malta<br>Kärnten, Österreich</address>
-    <p><a href="tel:+4347332340">+43 4733 2340</a><br><a href="mailto:info@maltacamp.at">info@maltacamp.at</a></p>
-    <p><a href="https://www.instagram.com/camping_maltatal" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/CampingMaltatal" rel="noopener">Facebook</a></p>
+    <svg class="fuss-schwung" width="300" height="29" aria-hidden="true" focusable="false" viewBox="0 0 420 40"><path d="M6.3 25.0 L15.7 22.9 L23.6 21.5 L34.0 20.0 L44.4 18.8 L54.7 17.7 L59.4 17.4 L65.8 17.4 L73.7 17.7 L83.2 18.6 L91.9 19.8 L103.8 21.6 L121.2 24.7 L131.3 27.0 L154.6 33.3 L165.0 35.6 L169.9 36.4 L174.8 36.9 L179.7 37.1 L185.4 37.0 L192.6 36.6 L199.9 35.9 L207.8 34.7 L218.1 32.9 L239.3 28.6 L244.8 27.3 L251.8 25.3 L270.2 19.7 L276.3 18.0 L280.9 16.9 L285.6 16.0 L290.3 15.4 L295.0 15.1 L300.5 14.9 L310.1 15.3 L320.4 16.2 L332.3 17.8 L369.5 23.4 L377.3 24.2 L399.6 26.0 L405.8 26.7 L412.2 27.8 L412.4 27.6 L412.5 27.2 L412.3 26.5 L411.9 26.2 L407.2 25.2 L400.8 23.5 L375.2 15.7 L369.6 14.2 L364.8 13.2 L353.7 11.4 L326.0 8.0 L313.2 6.9 L301.1 6.5 L295.4 6.6 L289.0 7.0 L284.1 7.6 L279.3 8.4 L269.9 10.5 L246.6 16.6 L239.6 18.1 L234.9 18.9 L214.3 22.1 L202.4 23.6 L192.1 24.6 L181.9 25.1 L172.5 24.9 L167.8 24.4 L163.1 23.8 L153.1 21.8 L133.8 17.0 L124.4 15.0 L117.2 13.8 L99.1 11.3 L86.3 9.8 L74.3 8.8 L63.9 8.4 L54.9 8.7 L50.1 9.2 L45.3 10.1 L39.9 11.4 L34.5 13.1 L14.1 20.5 L9.6 22.0 L5.6 23.0 L5.4 23.3 L5.4 24.0 L5.8 24.8 L6.2 25.0Z" fill="currentColor"/></svg>
+    <div class="fuss-marke"><picture><source type="image/webp" srcset="marke/logo-dunkel-480.webp 480w, marke/logo-dunkel-960.webp 960w, marke/logo-dunkel-1440.webp 1440w" sizes="(max-width: 759px) 250px, 330px"><img src="marke/logo-dunkel-960.png" srcset="marke/logo-dunkel-480.png 480w, marke/logo-dunkel-960.png 960w, marke/logo-dunkel-1440.png 1440w" sizes="(max-width: 759px) 250px, 330px" width="330" height="93" alt="Terrassencamping &amp; Hotel Maltatal" loading="lazy" decoding="async"></picture></div>
+    <div>
+      <h3>Terrassencamping &amp; Hotel Maltatal</h3>
+      <address>Camping Maltatal GmbH<br>Malta 6, 9854 Malta<br>Kärnten, Österreich</address>
+      <p><a href="tel:+4347332340">+43&nbsp;4733&nbsp;2340</a><br><a href="mailto:info@maltacamp.at">info@maltacamp.at</a></p>
+    </div>
+    <div>
+      <h3>Auf dieser Seite</h3>
+      <p><a href="#stellplaetze">Stellplätze</a><br><a href="#preise">Preise 2026</a><br><a href="#freibad">Freibad und Familie</a><br><a href="#restaurant">Restaurant Pfiff</a><br><a href="#unterkunft">Hotel und Mobile Homes</a><br><a href="#anfrage">Anreise und Anfrage</a></p>
+    </div>
+    <div>
+      <h3>Folgen Sie uns</h3>
+      <p><a href="https://www.instagram.com/camping_maltatal" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/CampingMaltatal" rel="noopener">Facebook</a></p>
+      <a class="knopf knopf-hell fuss-knopf" href="#anfrage">Anfrage senden</a>
+    </div>
   </div>
-  <div class="w fuss-unten"><span><a href="https://www.camping-maltatal.at/impressum/" rel="noopener">Impressum</a> und <a href="https://www.camping-maltatal.at/datenschutzerklaerung/" rel="noopener">Datenschutz</a></span><span>Entwurf von Lellino für Terrassencamping &amp; Hotel Maltatal</span></div>
+  <div class="w fuss-unten">
+    <p>Der Campingplatz öffnet wieder am 19. April.<br><span class="fuss-entwurf">Entwurf von Elias Haas für Terrassencamping &amp; Hotel Maltatal</span><br><span class="fuss-nachweis">Foto Kölnbreinspeicher: Fenyvesi Nikoletta (openwonders.hu), <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de" rel="noopener license">CC BY-SA 4.0</a></span></p>
+    <p class="fuss-recht"><a href="https://www.camping-maltatal.at/impressum/" rel="noopener">Impressum</a><a href="https://www.camping-maltatal.at/datenschutzerklaerung/" rel="noopener">Datenschutz</a></p>
+  </div>
 </footer>
 
 <div class="leiste" aria-label="Schnellzugriff">
-  <a class="leiste-anfrage" href="#anfrage">Anfrage senden</a>
-  <a class="leiste-tel" href="tel:+4347332340">Anrufen</a>
+  <a class="knopf leiste-anfrage" href="#anfrage">Anfrage senden</a>
+  <a class="knopf knopf-2 leiste-tel" href="tel:+4347332340"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>Anrufen</a>
 </div>
 
+<script src="rechner-kern.js" defer></script>
 <script src="script.js" defer></script>
 </body>
 </html>

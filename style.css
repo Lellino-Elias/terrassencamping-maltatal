@@ -1,483 +1,657 @@
-/* Terrassencamping & Hotel Maltatal · Startseite (Entwurf)
-   Marke: Terrasse für Terrasse. Tauernblau, Kalk, Besley + Instrument Sans. Form: gerade Kanten, Stufenkante. */
-@font-face{font-family:Besley;src:url(fonts/besley.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:Besley;src:url(fonts/besley-italic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
-@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+/* Terrassencamping & Hotel Maltatal · Startseite in Marke 2 „Mit Herz und Natur“ (Entwurf)
+   Marke: marke2/MARKE.md. Radio Canada Big, Maltagrün und Talrot aus dem Pinsel-Logo, rund und weich.
+   Schrift selbst gehostet (fonts/, aus github.com/google/fonts, SIL OFL, nur lateinisch, siehe ABGABE.md).
+   Stand 07.12.: die vom Inhaber gewählte Fassung (Titelbild „Schild“, Knöpfe „Kiesel“, Restaurant „Linien“, Familie „drei Farben“). */
+
+@font-face{font-family:"Radio Canada Big";src:url(fonts/radio-canada-big-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
-  --blau:#14284B;--nacht:#0E1D38;--malta:#1F6AA5;--rot:#B0284F;--rot-d:#93203F;--kalk:#FAF7F0;--dunst:#E1ECF3;--laerche:#E2B25C;--holz:#F0E4CC;--fels:#55607A;
-  --stufe-hell:#B5CDE0;
-  --linie:rgba(20,40,75,.18);
-  --serif:Besley,Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --rand:clamp(1.125rem,5vw,4.5rem);
-  --kopf:74px;
-  --s:clamp(18px,2.2vw,30px);            /* Höhe und Tiefe einer Stufe */
-  --ab:clamp(3rem,5.2vw,4.75rem);
+  --tinte:#1E2B23;--gruen:#186D30;--rot:#C42328;--rot-dunkel:#A81D22;
+  --gelb:#FAB731;--blau:#12708F;--wald:#163A24;--neben:#55615A;
+  --grund:#FFFDF8;--sonne:#FFF4DA;--wiese:#EEF5E8;--linie:#E4DFD2;--feld:#7C887F;
+  --r-knopf:12px;--r-feld:12px;--r-karte:20px;--r-bild:24px;--r-hero:28px;
+  --schrift:"Radio Canada Big",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --rand:clamp(1.125rem,5vw,4.5rem);          /* Handy 18 px, Desktop 72 px */
+  --kopf:92px;                                 /* Höhe des Kopfs beim Laden (er schrumpft beim Scrollen auf 76 px) */
+  --ab:clamp(3.5rem,7vw,6rem);                 /* Abschnitte: Handy 56 px, Desktop 96 px */
+  --weich:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf) + 12px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--kalk);color:var(--blau);font:400 1.0625rem/1.6 var(--sans);overflow-x:hidden}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(76px + 16px);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--grund);color:var(--tinte);font:400 1.0625rem/1.6 var(--schrift);font-variant-numeric:proportional-nums;overflow-x:hidden}
 @media (min-width:760px){body{font-size:1.1875rem}}
 img,picture{display:block;max-width:100%}
 img{height:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.012em;text-wrap:balance}
-p{margin:0 0 1em;max-width:34em;text-wrap:pretty}
-a{color:var(--malta);text-underline-offset:.18em}
-a:hover{color:var(--blau)}
-:focus-visible{outline:3px solid var(--malta);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;hyphens:manual}
+p{margin:0 0 1em;max-width:36em;text-wrap:pretty}
+a{color:var(--gruen);text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{color:var(--tinte)}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:3px;box-shadow:0 0 0 2px var(--tinte)}
 figure{margin:0}
 ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 address{font-style:normal}
-.sprung{position:absolute;left:-999px;top:0;background:var(--blau);color:#fff;padding:.8rem 1rem;z-index:100}
+button,input,select,textarea{font-family:inherit}
+.sprung{position:absolute;left:-999px;top:0;background:var(--tinte);color:#fff;padding:.8rem 1rem;z-index:100;border-radius:0 0 var(--r-knopf) 0}
 .sprung:focus{left:0}
 .w{width:min(100% - 2*var(--rand),81rem);margin-inline:auto}
 .ab{padding-block:var(--ab)}
-.kz{font:600 .9375rem/1.25 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--malta);margin:0 0 1.1rem}
-.laut{font-size:clamp(2.125rem,1.2rem + 3.3vw,3.75rem);line-height:1.08}
-.leise{font-size:clamp(1.75rem,1.3rem + 1.4vw,2.5rem);line-height:1.15}
-h3{font-size:clamp(1.375rem,1.2rem + .5vw,1.625rem);font-weight:600;line-height:1.25}
-.laut + p,.leise + p{margin-top:1.2rem}
-.zahl{display:block;font:500 clamp(3.25rem,2rem + 5vw,6.5rem)/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
-.klein,.hinweis{font-size:1rem;line-height:1.55;color:var(--fels)}
-.klein{max-width:62em}
-figcaption{font-size:1rem;line-height:1.45;color:var(--fels);margin-top:.7rem}
+.nw{white-space:nowrap}
 
-/* Knöpfe: Rechtecke, keine Pillen */
-.knopf{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.9rem 1.6rem;background:var(--rot);color:#fff;font:600 1.125rem/1.1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:background .2s}
-.knopf:hover{background:var(--rot-d);color:#fff}
-.knopf-2{background:transparent;color:var(--blau);box-shadow:inset 0 0 0 2px var(--blau)}
-.knopf-2:hover{background:var(--blau);color:#fff}
+/* ---------- Schriftstufen (MARKE.md 5). Keine Kennzeilen in Versalien mehr (07.12.) ---------- */
+.laut{font-size:clamp(2.25rem,1.2rem + 3.1vw,3.5rem);line-height:1.04;letter-spacing:-.025em}
+.leise{font-size:clamp(1.875rem,1.3rem + 1.6vw,2.5rem);line-height:1.09;letter-spacing:-.02em}
+h3{font-size:clamp(1.375rem,1.1rem + .7vw,1.625rem);font-weight:650;line-height:1.22;letter-spacing:-.01em}
+.laut + p,.leise + p{margin-top:1.25rem}
+.zahl{display:block;font:700 clamp(3.75rem,2.2rem + 5vw,6rem)/1 var(--schrift);letter-spacing:-.035em}
+.klein{font-size:1rem;line-height:1.5;color:var(--neben);max-width:62em}
+figcaption{font-size:1rem;line-height:1.5;color:var(--neben);margin-top:.625rem}
 
-/* Die Stufenkante */
-.stufe-ur{clip-path:polygon(0 0,100% 0,100% calc(100% - 2*var(--s)),calc(100% - 2*var(--s)) calc(100% - 2*var(--s)),calc(100% - 2*var(--s)) calc(100% - var(--s)),calc(100% - 4*var(--s)) calc(100% - var(--s)),calc(100% - 4*var(--s)) 100%,0 100%)}
-.stufe-ul{clip-path:polygon(0 0,100% 0,100% 100%,calc(4*var(--s)) 100%,calc(4*var(--s)) calc(100% - var(--s)),calc(2*var(--s)) calc(100% - var(--s)),calc(2*var(--s)) calc(100% - 2*var(--s)),0 calc(100% - 2*var(--s)))}
+/* ---------- Knöpfe (MARKE.md 7.1): rund, aber keine Pillen ---------- */
+/* Knöpfe „Kiesel“ (gewählt am 07.12.): weich und ungleichmäßig gerundet wie ein Bachkiesel, beim Darüberfahren rollt die Form leicht.
+   Gilt für alle großen Knöpfe, auch „Anfrage senden“ im Kopf. Der Zweitknopf ist hell gefüllt statt gerahmt. */
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;padding:0 1.625rem;border-radius:26px 17px 24px 15px / 21px 26px 17px 23px;background:var(--rot);color:#fff;font:600 1.0625rem/1.15 var(--schrift);text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,border-radius .45s var(--weich)}
+.knopf:hover{background:var(--rot-dunkel);color:#fff;border-radius:17px 26px 15px 24px / 26px 19px 23px 17px}
+.knopf-2{background:#E2EFD9;color:var(--gruen);border-color:#E2EFD9}
+.knopf-2:hover{background:var(--gruen);color:#fff;border-color:var(--gruen)}
+.knopf-hell{background:#fff;color:var(--tinte);border-color:#fff}
+.knopf-hell:hover{background:var(--wiese);color:var(--tinte);border-color:var(--wiese)}
+@media (min-width:760px){.knopf{font-size:1.125rem}}
 
-/* Fotos decken sich einmal auf. Text bewegt sich nie. */
-.js .zeig{opacity:0;transition:opacity .9s ease}
-.js .zeig.da{opacity:1}
-.js .zeig img{transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.js .zeig.da img{transform:none}
-.zeig{overflow:hidden}
-.abzug.zeig{overflow:visible}.js .abzug.zeig img{transform:none}
+/* Inhalte blenden einmal ein (MARKE.md 9). Höchstens drei nacheinander, je 60 ms. */
+.js .zeig{opacity:0;translate:0 16px;transition:opacity .5s var(--weich),translate .5s var(--weich)}
+.js .zeig.da{opacity:1;translate:0 0}
+.js .zeig:nth-child(2){transition-delay:60ms}.js .zeig:nth-child(3){transition-delay:120ms}
 
-/* ---------- Kopf ---------- */
-.kopf{position:fixed;inset:0 0 auto 0;height:var(--kopf);z-index:50;background:var(--kalk);border-bottom:1px solid var(--linie);display:flex;align-items:center;gap:1.5rem;padding-inline:var(--rand)}
-.kopf-logo{display:block;flex:none;margin-right:auto}
-.kopf-logo img{height:50px;width:auto}
-.logo-kompakt{display:none}
-.kopf-nav{display:flex;gap:clamp(.9rem,1.6vw,1.75rem)}
-.kopf-nav a,.kopf-tel{color:var(--blau);text-decoration:none;font:500 1rem/1 var(--sans);padding:.75rem 0;white-space:nowrap}
-.kopf-nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.kopf-tel{font-weight:700;font-variant-numeric:tabular-nums}
-.kopf-knopf{min-height:2.875rem;padding:.6rem 1.15rem;font-size:1rem}
-.kopf-menue{display:none;min-height:2.875rem;padding:0 1rem;background:none;border:2px solid var(--blau);color:var(--blau);font:600 1rem/1 var(--sans);cursor:pointer}
-@media (max-width:1339px){
-  .kopf-menue{display:block}
-  .kopf-nav{position:absolute;top:100%;left:0;right:0;background:var(--kalk);border-bottom:1px solid var(--linie);flex-direction:column;gap:0;padding:.5rem var(--rand) 1.25rem;display:none}
+/* ---------- Kopf (MARKE.md 10) ---------- */
+.kopf{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--kopf);display:flex;align-items:center;gap:1.75rem;padding-inline:clamp(1.5rem,3.4vw,3rem);background:var(--grund);border-bottom:1px solid var(--linie);transition:height .2s ease,box-shadow .2s ease}
+.kopf.kompakt{height:76px;box-shadow:0 2px 12px rgba(30,43,35,.08)}
+.kopf-logo{flex:none;display:block;margin-right:auto;border-radius:6px}
+.logo-voll img{width:232px;height:auto;transition:width .2s ease}
+.kopf.kompakt .logo-voll img{width:190px}
+.logo-symbol{display:none}
+.logo-symbol img{width:62px;height:auto}
+.kopf-nav{display:flex;gap:clamp(1rem,1.7vw,1.625rem)}
+.kopf-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;color:var(--tinte);text-decoration:none;font:500 1rem/1.2 var(--schrift);white-space:nowrap}
+.kopf-nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:2px;background:var(--gruen);transform:scaleX(0);transition:transform .2s ease}
+.kopf-nav a:hover::after,.kopf-nav a[aria-current="true"]::after{transform:none}
+.kopf-tel{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:var(--gruen);text-decoration:none;font:600 1.0625rem/1 var(--schrift);white-space:nowrap}
+.kopf-tel:hover{color:var(--tinte)}
+.kopf-knopf{min-height:3rem;padding:0 1.375rem;font-size:1.0625rem}
+.kopf-rund{display:none}
+.kopf-menue{display:none;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 1rem;background:none;border:1.5px solid var(--tinte);border-radius:var(--r-knopf);color:var(--tinte);font:600 1rem/1 var(--schrift);cursor:pointer}
+@media (max-width:1419px){
+  .kopf{gap:1.25rem}
+  .kopf-menue{display:inline-flex}
+  .kopf-nav{position:absolute;top:calc(100% + 1px);left:0;right:0;flex-direction:column;gap:0;padding:.25rem var(--rand) 1.25rem;background:var(--grund);border-bottom:1px solid var(--linie);box-shadow:0 14px 24px -18px rgba(30,43,35,.35);display:none}
   .kopf-nav.offen{display:flex}
-  .kopf-nav a{padding:1rem 0;border-bottom:1px solid var(--linie);font-size:1.125rem}
+  .kopf-nav a{min-height:3.5rem;font:600 1.375rem/1.2 var(--schrift);border-bottom:1px solid var(--linie)}
+  .kopf-nav a:last-child{border-bottom:0}
+  .kopf-nav a::after{left:0;right:auto;width:2.5rem;bottom:10px}
 }
 @media (max-width:759px){
-  :root{--kopf:64px}
-  .kopf{gap:.75rem}
-  .kopf-tel,.kopf-knopf,.logo-quer{display:none}
-  .logo-kompakt{display:block}
-  .kopf-logo img{height:40px}
+  :root{--kopf:68px}
+  .kopf{gap:.5rem;padding-inline:.75rem .875rem}
+  .kopf.kompakt{height:68px}
+  .logo-voll img,.kopf.kompakt .logo-voll img{width:164px}
+  .kopf-tel,.kopf-knopf{display:none}
+  /* geschrumpfter Kopf beim Scrollen: nur das Symbol, daneben ein Telefonknopf */
+  .kopf.kompakt .logo-voll{display:none}
+  .kopf.kompakt .logo-symbol{display:block}
+  .kopf.kompakt .kopf-rund{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;border:1.5px solid var(--gruen);border-radius:var(--r-knopf);color:var(--gruen)}
+}
+@media (max-width:359px){
+  .logo-voll{display:none}
+  .logo-symbol{display:block}
 }
 
-/* ---------- 1 Erster Bildschirm ---------- */
-.hero{position:relative;overflow:hidden;margin-top:var(--kopf);height:calc(100svh - var(--kopf));min-height:35rem;max-height:62.5rem;background:var(--dunst)}
-.hero-bild{position:absolute;inset:0;overflow:hidden;background:#55733F center/cover no-repeat}
-.hero-bild picture,.hero-bild img{width:100%;height:100%}
-.hero-bild img{object-fit:cover;object-position:0% 15%;filter:saturate(.86)}
-/* „Hier sind wir“ als Schildchen, die Spitze zeigt auf das Freibad */
-.pin{position:absolute;left:58%;top:66%;transform:translate(-50%,-100%);padding-bottom:1.7rem;pointer-events:none;white-space:nowrap;z-index:1}
-.pin b{display:block;background:var(--kalk);color:var(--blau);font:600 1.0625rem/1.2 var(--sans);padding:.6rem .85rem}
-.pin::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:1.7rem;margin-left:-1px;background:var(--kalk)}
-.pin::before{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;background:var(--rot);border:2px solid var(--kalk);border-radius:50%;z-index:1}
-@media (prefers-reduced-motion:no-preference){.pin::before{animation:ring 1.6s ease-out .9s 2}}
-@keyframes ring{from{box-shadow:0 0 0 0 rgba(250,247,240,.8)}to{box-shadow:0 0 0 22px rgba(250,247,240,0)}}
-.hero-tafel{position:absolute;left:0;bottom:0;width:clamp(30rem,36vw,40rem);background:var(--kalk);padding:calc(2*var(--s) + .9rem) clamp(1.5rem,2.6vw,2.75rem) clamp(1.25rem,2.8vh,2rem) var(--rand);
-  clip-path:polygon(0 0,calc(100% - 4*var(--s)) 0,calc(100% - 4*var(--s)) var(--s),calc(100% - 2*var(--s)) var(--s),calc(100% - 2*var(--s)) calc(2*var(--s)),100% calc(2*var(--s)),100% 100%,0 100%)}
-.hero-tafel .kz{margin-bottom:.9rem}
-h1{font-size:clamp(2.5rem,1.2rem + 2.6vw,4.25rem);line-height:1.04}
-.hero-satz{margin:1.1rem 0 1.5rem;max-width:30em}
+/* ---------- 1 Erster Bildschirm: Postkarte mit Schild (MARKE.md 6.2 und 8, gewählt am 07.12.) ----------
+   Bei 1280×650, 1366×680, 1440×810, 1772×848 und 1920×936 stehen Überschrift, Satz und beide Knöpfe ganz im ersten Bildschirm.
+   Ab 1024 px steht der Text als Schild auf Morgenweiß in einer weichen Aussparung unten links im Foto (wie „Der Platz von oben“).
+   Foto und Pinselkreis teilen sich den Rahmen .hero-karte: --px/--py ist zugleich object-position des Fotos und Position des
+   Kreises, so sitzt der Kreis bei jeder Größe genau auf dem Freibad. Unter 1024 px stehen Foto und Text untereinander. */
+.hero{container-type:inline-size;padding-top:var(--kopf)}
+.hero-raster{--oben:20px;--seite:24px;--h1:2.75rem;display:grid;grid-template-columns:minmax(0,1fr);padding:var(--oben) var(--seite) 0}
+.hero-karte{--px:49.901%;--py:85.992%;   /* hero-m2: Beckenmitte bei x 2012 von 4032, y 1590 von 1849 */
+  grid-area:1/1;position:relative;height:clamp(20rem,50svh,32rem);border-radius:var(--r-hero);overflow:hidden;container-type:inline-size;
+  background:#5E7F49 var(--lqip) var(--px) var(--py)/cover no-repeat;isolation:isolate}
+.hero-foto,.hero-foto picture,.hero-foto img{width:100%;height:100%}
+.hero-foto img{object-fit:cover;object-position:var(--px) var(--py)}
+/* Pinselkreis „Hier sind wir“: die Mitte des gemalten Kreises sitzt genau auf --px/--py (Kreismitte im SVG bei 49,1 % / 48,3 %) */
+.pin{position:absolute;left:var(--px);top:var(--py);width:clamp(8rem,7.4cqw,12.5rem);transform:translate(-49.1%,-48.3%);pointer-events:none;z-index:1}
+.pin-kreis{display:block;width:100%;height:auto;color:var(--gelb);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.pin b{position:absolute;left:49.1%;bottom:calc(100% - 2px);transform:translateX(-50%);background:#fff;color:var(--tinte);font:600 1rem/1 var(--schrift);padding:.5rem .75rem;border-radius:10px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.js .pin{opacity:0;scale:.92}
+.js .pin.da{opacity:1;scale:1;transition:opacity .45s var(--weich),scale .45s var(--weich)}
+/* Text (untereinander: Handy und Tablet) */
+.hero-text{grid-area:2/1;padding:1.5rem 6px 0;min-width:0}
+h1{font-size:var(--h1);line-height:.98;letter-spacing:-.03em;max-width:14em}
+.hero-satz{font-size:1.25rem;line-height:1.5;margin:1rem 0 1.25rem;max-width:30em}
 .knoepfe{display:flex;flex-wrap:wrap;gap:.75rem}
-.hero-saison{margin:1rem 0 0;font-size:1rem;color:var(--fels)}
-.hero-belege-handy{display:none}
-.hero-belege{position:absolute;right:0;bottom:0;display:flex;gap:1.75rem;background:var(--blau);color:#fff;padding:1rem var(--rand) 1rem 1.75rem;font-size:1rem;line-height:1.3}
-.hero-belege b{font-weight:700;margin-right:.3em}
-@media (max-height:719px) and (min-width:760px){
-  h1{font-size:clamp(2.25rem,1rem + 2.9vw,3.5rem)}
-  .hero-satz{margin:.8rem 0 1.1rem;font-size:1.0625rem}
-  .hero-tafel{padding-top:calc(2*var(--s) + .6rem)}
+.hero-saison{margin:.875rem 0 0;font-size:1rem;color:var(--neben)}
+/* Auszeichnungen: die Grafiken von ADAC und ANWB und camping.info als Text. Untereinander als ruhige Zeile unter dem Text. */
+.hero-belege{grid-area:3/1;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.125rem;margin:1.5rem 0 0;padding:0 6px;font-size:1rem;line-height:1.25;color:var(--neben)}
+.hero-belege img{width:auto;height:2.5rem}
+.hero-belege b{font-weight:700;color:var(--tinte)}
+.beleg-text{padding-left:1.125rem;border-left:1px solid var(--linie)}
+@media (min-width:760px) and (max-width:1023px){
+  .hero-raster{--h1:clamp(3rem,6.4cqw,3.75rem)}
+  .hero-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;padding-inline:0}
+  .hero-rechts{padding-top:.25rem}
+  .hero-satz{margin-top:0}
+  .hero-belege{padding:0}
 }
-@media (max-width:1239px){.hero-belege li:last-child{display:none}}
-@media (max-width:1023px){.hero-belege{display:none}.hero-belege-handy{display:block;margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid var(--linie);font-size:1rem;line-height:1.45}.hero-tafel{width:min(36rem,54vw)}}
-@media (max-width:899px){
-  .hero{height:auto;min-height:0;max-height:none;background:var(--kalk)}
-  .hero-bild{position:relative;height:46svh;min-height:17.5rem;max-height:26rem}
-  .hero-bild img{object-position:30% 62%}
-  .hero-belege{display:none}.hero-belege-handy{display:block;margin:1.1rem 0 0;padding-top:1rem;border-top:1px solid var(--linie);font-size:1rem;line-height:1.45}
-  .hero-tafel{position:relative;width:100%;margin-top:calc(-2*var(--s));padding:calc(2*var(--s) + .6rem) var(--rand) 1.75rem;
-    clip-path:polygon(0 0,62% 0,62% var(--s),81% var(--s),81% calc(2*var(--s)),100% calc(2*var(--s)),100% 100%,0 100%)}
-  .hero-satz{margin:.9rem 0 1.2rem}
+@media (max-width:759px){
+  .hero-raster{--oben:12px;--seite:12px;--h1:2.75rem}
+  .hero-karte{--px:49.977%;--py:72.016%;   /* hero-m2-handy: Beckenmitte bei x 1110 von 2221, y 1454 von 2019 */
+    height:clamp(15rem,100svh - 31.5rem,20.625rem);border-radius:20px;background-image:var(--lqip-handy)}
+  .pin{width:96px}
+  .pin b{padding:.45rem .65rem}
+  .hero-text{padding:1.25rem 6px 0}
+  h1{line-height:1;letter-spacing:-.025em}
+  .hero-satz{font-size:1.1875rem;margin:.75rem 0 1rem}
+  .knoepfe .knopf:first-child{display:none}   /* „Anfrage senden“ steht in der festen Leiste */
   .knoepfe .knopf{flex:1 1 100%}
+  .hero-belege{margin-top:1.125rem;gap:.625rem .875rem}
+  .hero-belege img{height:2.25rem}
+  .beleg-text{padding-left:.875rem}
+}
+@media (max-width:374px){.hero-raster{--h1:2.5rem}}
+
+@media (min-width:1024px){
+  .hero-raster{--h1:clamp(2.75rem,min(6.6svh,3.6cqw),4.75rem)}
+  /* Auszeichnungen als helle Leiste oben rechts im Foto */
+  .hero-belege{grid-area:1/1;align-self:start;justify-self:end;z-index:2;flex-wrap:nowrap;gap:0;margin:20px 20px 0 0;padding:.5rem .5rem .5rem .625rem;background:rgba(255,253,248,.95);border-radius:16px;color:var(--tinte)}
+  .hero-belege li{padding:0 .5rem}
+  .hero-belege img{height:2.75rem}
+  .beleg-text{margin-left:.375rem;padding:0 .625rem 0 1rem !important;white-space:nowrap}
+
+  /* --- Schild: Postkarte so hoch wie der erste Bildschirm; die Überschrift steht auf Morgenweiß in einer Aussparung
+     unten links. Weiche Übergänge an beiden Ecken der Aussparung (::before, ::after), Radius wie die Postkarte.
+     Das Schild ist höchstens halb so breit wie das Foto minus Platz für den Kreis, der Kreis bleibt frei. */
+  .hero .hero-raster{--kh:max(26rem,100svh - var(--kopf) - var(--oben) - 24px);
+    --kw:min(100cqw - 2*var(--seite),var(--kh)*2.6);
+    grid-template-columns:var(--kw);justify-content:center}
+  .hero .hero-karte{height:var(--kh)}
+  .hero .hero-text{grid-area:1/1;align-self:end;justify-self:start;position:relative;z-index:2;width:min(46rem,50% - 6.5rem);
+    padding:clamp(1.5rem,2.3cqw,2.25rem) clamp(1.75rem,2.6cqw,2.75rem) 0 0;background:var(--grund);border-top-right-radius:var(--r-hero)}
+  .hero .hero-text::before,.hero .hero-text::after{content:"";position:absolute;width:var(--r-hero);height:var(--r-hero);pointer-events:none;
+    background:radial-gradient(circle at 100% 0,transparent calc(var(--r-hero) - .5px),var(--grund) var(--r-hero))}
+  .hero .hero-text::before{left:0;bottom:100%}
+  .hero .hero-text::after{left:100%;bottom:0}
+  .hero .hero-satz{margin:1.125rem 0 1.25rem}
+  .hero .hero-saison{margin-top:.75rem}
 }
 
-@media (max-width:759px){.hero-bild img{object-position:50% 62%}}
-
-/* ---------- 2 Stellplätze: die Kategorien steigen als Kalk-Fläche ins Foto ---------- */
-.stell{padding-top:var(--ab)}
-.stell-kopf{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,5vw,5rem);align-items:start;margin-left:max(var(--rand),calc((100% - 81rem)/2))}
-.stell-text{padding-top:clamp(0rem,2vw,2rem)}
-.stell-bild img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.stell-flaeche{position:relative;background:var(--kalk);margin-top:calc(-3*var(--s));padding:calc(3*var(--s) + 1.75rem) 0 var(--ab);
-  clip-path:polygon(0 calc(3*var(--s)),45% calc(3*var(--s)),45% calc(2*var(--s)),51% calc(2*var(--s)),51% var(--s),57% var(--s),57% 0,100% 0,100% 100%,0 100%)}
-.stell-unten{display:grid;grid-template-columns:4fr 8fr;gap:clamp(1.5rem,5vw,5rem);align-items:start}
-.kat-kopf .hinweis{margin:1rem 0 0}
-.kat > div{display:grid;grid-template-columns:9.5rem 1fr;gap:1rem;padding:.75rem 0;border-top:1px solid var(--linie)}
-.kat > div:last-child{border-bottom:1px solid var(--linie)}
-.kat dt{font:600 1.125rem/1.4 var(--serif)}
-.liste{border-top:1px solid var(--linie)}
-.liste li{padding:.7rem 0;border-bottom:1px solid var(--linie)}
+/* ---------- 2 Stellplätze (07.12.: der Block „Drei Kategorien und ein Doppelplatz“ ist gestrichen, er stand im Rechner noch einmal;
+   Bodenhinweis und Hunde-Angabe stehen jetzt unter den Platzkärtchen im Preis-Abschnitt) ---------- */
+.stell-kopf{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.stell-bild img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-bild)}
+.hinweis{margin:0;padding:.875rem 1.125rem;background:var(--sonne);border-radius:14px;font-size:1rem;line-height:1.5;color:var(--tinte);max-width:40em}
 @media (max-width:759px){
-  .stell-kopf,.stell-unten{grid-template-columns:1fr}
-  .stell-kopf{margin-inline:0;gap:1.75rem}
-  .stell-text{padding-inline:var(--rand)}
-  .stell-flaeche{margin-top:calc(-2*var(--s));padding-top:calc(2*var(--s) + 1.25rem);clip-path:polygon(0 calc(2*var(--s)),19% calc(2*var(--s)),19% var(--s),38% var(--s),38% 0,100% 0,100% 100%,0 100%)}
-  .stell-unten{gap:1.25rem}
-  .kat > div{grid-template-columns:1fr;gap:.2rem;padding:.7rem 0}
+  .stell-kopf{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  .stell-bild img{border-radius:18px}
 }
 
-/* ---------- 5 Sanitär: Foto breit, die Texttafel steigt hinein ---------- */
-.sani{position:relative}
-.sani-bild img{width:100%;aspect-ratio:21/8;object-fit:cover}
-.sani-tafel{position:absolute;left:0;bottom:0;width:min(33rem,48%);background:var(--kalk);padding:calc(2*var(--s) + .9rem) clamp(1.5rem,3vw,2.75rem) 0 0;
-  clip-path:polygon(0 0,calc(100% - 4*var(--s)) 0,calc(100% - 4*var(--s)) var(--s),calc(100% - 2*var(--s)) var(--s),calc(100% - 2*var(--s)) calc(2*var(--s)),100% calc(2*var(--s)),100% 100%,0 100%)}
-.sani-tafel p{margin:.8rem 0 0}
-@media (max-width:899px){
-  .sani-tafel{position:relative;width:auto;margin-top:calc(-2*var(--s));padding:calc(2*var(--s) + .75rem) 0 0;clip-path:polygon(0 0,62% 0,62% var(--s),81% var(--s),81% calc(2*var(--s)),100% calc(2*var(--s)),100% 100%,0 100%)}
-  .sani-bild img{aspect-ratio:16/9}
+/* ---------- 3 Preise: Rechner (Aufbau Variante 1 aus vorschau-r3, Gestaltung Marke 2) ---------- */
+.preise{background:var(--wiese)}
+.pr fieldset{border:0;margin:0;padding:0;min-width:0}
+.pr legend{padding:0}
+.pr-kopf{max-width:46rem;margin-bottom:clamp(2rem,3.5vw,2.75rem)}
+.pr-frage{display:block;font:650 clamp(1.375rem,1.1rem + .7vw,1.625rem)/1.22 var(--schrift);letter-spacing:-.01em;margin:0 0 1rem}
+.pr-unterfrage{display:block;font:600 1rem/1.3 var(--schrift);margin:0 0 .5rem}
+/* Platzkärtchen */
+.pr .pr1-karten{margin-bottom:1rem}
+.pr1-raster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.pr-karte{position:relative;display:flex;min-width:0}
+.pr-karte input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.pr-karte > span{position:relative;flex:1;display:flex;flex-direction:column;gap:.5rem;padding:1.375rem 1.5rem 1.375rem;background:#fff;border:2px solid var(--linie);border-radius:var(--r-karte);transition:background-color .2s,border-color .2s,color .2s}
+.pr-karte > span::after{content:"";position:absolute;right:1.25rem;top:1.375rem;width:1.625rem;height:1.625rem;border-radius:50%;border:2px solid var(--feld);background:#fff center/62% no-repeat;transition:border-color .2s}
+.pr-karte-titel{display:flex;align-items:center;gap:.25rem;min-height:1.8rem;padding-right:2.5rem}
+.pr-karte b{font:650 1.5rem/1.2 var(--schrift);letter-spacing:-.01em;color:var(--gruen);transition:color .2s}
+/* „i“ bei Kategorie 1 und 2: liegt über dem unsichtbaren Auswahlfeld, wählt die Karte also nicht aus. Tippfläche 44 px, sichtbar ein 26-px-Kreis. */
+.pr-info{position:relative;z-index:2;flex:none;width:44px;height:44px;margin:-10px -8px -10px -2px;display:grid;place-items:center;padding:0 0 1px;border:0;border-radius:50%;background:none;color:var(--gruen);font:700 1rem/1 var(--schrift);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pr-info::before{content:"";position:absolute;inset:9px;z-index:-1;border:2px solid currentColor;border-radius:50%;background:var(--wiese);transition:background-color .2s,border-color .2s}
+.pr-info:hover{color:#fff}
+.pr-info:hover::before{background:var(--gruen);border-color:var(--gruen)}
+.pr-info[aria-expanded="true"]::before{background:var(--gruen);border-color:var(--gruen)}
+.pr-info[aria-expanded="true"]{color:#fff}
+.pr-karte input:checked + span .pr-info{color:#fff}
+.pr-karte input:checked + span .pr-info::before{border-color:#fff;background:rgba(255,255,255,.14)}
+.pr-karte input:checked + span .pr-info:hover::before,.pr-karte input:checked + span .pr-info[aria-expanded="true"]::before{background:#fff;border-color:#fff}
+.pr-karte input:checked + span .pr-info:hover,.pr-karte input:checked + span .pr-info[aria-expanded="true"]{color:var(--gruen)}
+.pr-karte em{font-style:normal;font-size:1.125rem;line-height:1.5;transition:color .2s}
+.pr-karte strong{margin-top:auto;padding-top:.875rem;border-top:1px solid var(--linie);font:700 1.875rem/1.05 var(--schrift);letter-spacing:-.025em;transition:border-color .2s}
+.pr-karte strong span{display:block;font:400 1rem/1.3 var(--schrift);letter-spacing:0;color:var(--neben);margin-bottom:.3rem;transition:color .2s}
+.pr-karte input:hover + span{border-color:var(--gruen)}
+.pr-karte input:checked + span{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.pr-karte input:checked + span b,.pr-karte input:checked + span em{color:#fff}
+.pr-karte input:checked + span strong{border-top-color:rgba(255,255,255,.35)}
+.pr-karte input:checked + span strong span{color:#DDEBDD}
+.pr-karte input:checked + span::after{border-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23186D30' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pr-karte input:focus-visible + span{outline:3px solid var(--gelb);outline-offset:3px;box-shadow:0 0 0 2px var(--tinte)}
+/* Eingaben links in einer weißen Karte, Ergebnis rechts */
+.pr1-unten{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,3vw,2.5rem);align-items:start}
+.pr1-eingaben{background:#fff;border-radius:var(--r-bild);padding:clamp(1.25rem,2.4vw,2rem)}
+.pr-block + .pr-block{margin-top:1.75rem;padding-top:1.75rem;border-top:1px solid var(--linie)}
+.pr-daten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.875rem;max-width:30rem}
+.pr-feld{display:grid;gap:.375rem;min-width:0}
+.pr-feld span{font:600 1rem/1.3 var(--schrift)}
+.pr input[type=date]{-webkit-appearance:none;appearance:none;width:100%;min-width:0;height:3.375rem;padding:0 .875rem;border:1.5px solid var(--feld);border-radius:var(--r-feld);background:#fff;color:var(--tinte);font-size:1.125rem;transition:border-color .2s,box-shadow .2s}
+.pr input[type=date]:focus{outline:0;border-color:var(--gruen);box-shadow:0 0 0 3px rgba(24,109,48,.18)}
+.pr-naechte{margin:.625rem 0 0;font:600 1.1875rem/1.3 var(--schrift);color:var(--gruen);min-height:1.3em}
+.pr-wer{border-top:1px solid var(--linie)}
+.zaehler{display:grid;grid-template-columns:minmax(0,1fr) 3rem 3.25rem 3rem;align-items:center;gap:.375rem;padding:.625rem 0;border-bottom:1px solid var(--linie)}
+.zaehler span{font-size:1.125rem;line-height:1.3}
+.zaehler button{width:3rem;height:3rem;border-radius:50%;border:2px solid var(--gruen);background:#fff;color:var(--gruen);font:600 1.5rem/1 var(--schrift);cursor:pointer;display:grid;place-items:center;padding:0 0 2px;transition:background-color .2s,color .2s}
+.zaehler button:hover{background:var(--gruen);color:#fff}
+.zaehler button:disabled{border-color:#C9CEC9;color:#9AA39C;background:#fff;cursor:default}
+.zaehler output{text-align:center;font:700 1.5rem/1 var(--schrift)}
+.pr-hinweis{margin:.75rem 0 0;font-size:1rem;line-height:1.5;color:var(--neben);max-width:44em}
+.pr-hinweis:empty{display:none}
+/* Schalter (MARKE.md 7.3) */
+.pr-optionen{display:grid;gap:.5rem}
+.pr-vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pr-zwei{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pr-wahl{position:relative;display:flex;min-width:0}
+.pr-wahl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pr-wahl > span{flex:1;display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.375rem .625rem;background:#fff;border:1.5px solid var(--feld);border-radius:var(--r-knopf);font:500 1.0625rem/1.2 var(--schrift);text-align:center;transition:background-color .2s,color .2s,border-color .2s}
+.pr-wahl input:hover + span{border-color:var(--gruen)}
+.pr-wahl input:checked + span{background:var(--gruen);border-color:var(--gruen);color:#fff;font-weight:600}
+.pr-wahl input:focus-visible + span{outline:3px solid var(--gelb);outline-offset:3px;box-shadow:0 0 0 2px var(--tinte)}
+.pr-strom-zeile{display:flex;flex-wrap:wrap;align-items:flex-end;gap:1rem 2rem;margin-top:1.25rem}
+.pr-strom{flex:0 1 15rem}
+/* Kontrollkästchen (MARKE.md 7.2) */
+.haken{display:inline-flex;align-items:center;gap:.75rem;min-height:3.25rem;cursor:pointer;font-size:1.125rem}
+.haken input{-webkit-appearance:none;appearance:none;flex:none;width:1.625rem;height:1.625rem;margin:0;border:2px solid var(--feld);border-radius:7px;background:#fff center/70% no-repeat;cursor:pointer;transition:background-color .2s,border-color .2s}
+.haken input:checked{background-color:var(--gruen);border-color:var(--gruen);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5 5L20 6.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.haken span{font-weight:500}
+/* Ergebnis */
+.pr-ergebnis{background:#fff;border-radius:var(--r-bild);padding:clamp(1.375rem,2.6vw,2.125rem)}
+.pr1-ergebnis{position:sticky;top:calc(76px + 1.25rem)}
+.pe-titel{font:600 1.125rem/1.3 var(--schrift);color:var(--tinte);margin:0 0 .375rem;max-width:none}   /* 07.12.: ohne Versalien */
+.pe-summe{margin:0;max-width:none}
+.pe-summe strong{font:700 clamp(2.75rem,1.9rem + 2.6vw,4rem)/1 var(--schrift);letter-spacing:-.03em;color:var(--gruen)}
+.pe-spanne strong{font-size:clamp(2.25rem,1.6rem + 1.8vw,3rem)}
+.pe-zeit,.pe-gruppen,.pe-tipp{margin:.75rem 0 0;font-size:1.125rem;line-height:1.5;max-width:none}
+.pe-gruppen{margin-top:.25rem}
+.pe-gruppen span{display:block;color:var(--neben);font-size:1rem;margin-top:.125rem}
+.pe-rabatt{margin:1.125rem 0 0;padding:.875rem 1.125rem;background:var(--sonne);border-radius:14px}
+.pe-rabatt p{margin:0;font-size:1rem;line-height:1.5;max-width:none}
+.pe-rabatt b{display:block;font:650 1.25rem/1.3 var(--schrift);margin-bottom:.25rem}
+.pe-details{margin-top:1.125rem;border-top:1px solid var(--linie)}
+.pe-details summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3rem;cursor:pointer;list-style:none;font:600 1.0625rem/1.3 var(--schrift);border-radius:6px}
+.pe-details summary::-webkit-details-marker{display:none}
+.pe-details summary::after{content:"";flex:none;width:.75rem;height:.75rem;border-right:2.5px solid var(--gruen);border-bottom:2.5px solid var(--gruen);rotate:45deg;translate:0 -3px;transition:rotate .2s}
+.pe-details[open] summary::after{rotate:225deg;translate:0 3px}
+.pe-details dl{margin:0}
+.pe-details dl > div{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5625rem 0;border-bottom:1px solid var(--linie);font-size:1.0625rem;line-height:1.35}
+.pe-details dt small{display:block;font-size:1rem;color:var(--neben);margin-top:.125rem}
+.pe-details dd{white-space:nowrap;text-align:right}
+.pe-details .pe-gesamt{font-weight:700;border-bottom:2px solid var(--tinte)}
+.pe-details .pe-bar dd{color:var(--gruen);font-weight:600}
+.pe-hinweis{margin:1rem 0 0;font-size:1rem;line-height:1.5;color:var(--neben);max-width:none}
+.pe-notiz{margin:.875rem 0 0;padding:.75rem 1rem;background:var(--sonne);border-radius:14px;font-size:1rem;line-height:1.5;max-width:none}
+.pe-knopf{width:100%;margin-top:1.25rem;white-space:normal;text-align:center}
+.pr-fuss{margin:2rem 0 0}
+/* Bodenhinweis und Hunde-Angabe unter den Platzkärtchen (07.12., vorher im Stellplatz-Abschnitt) */
+.pr-zusatz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:1rem;margin-bottom:clamp(2rem,4vw,3rem)}
+.pr-zusatz .hinweis{max-width:none;padding:1rem 1.25rem 1.0625rem}
+.hinweis-titel{display:block;font:650 1.0625rem/1.35 var(--schrift);margin-bottom:.25rem}
+/* Kleines Fenster mit dem Foto der Terrassen-Stellplätze (Popover, Lage setzt script.js neben das „i“) */
+.pr-foto{display:none;position:fixed;inset:auto;margin:0;padding:.625rem;width:min(25rem,calc(100vw - 1.5rem));border:0;border-radius:var(--r-karte);background:#fff;color:var(--tinte);box-shadow:0 18px 50px rgba(30,43,35,.26),0 0 0 1px rgba(30,43,35,.06);overflow:visible}
+.pr-foto.offen{display:block}
+.pr-foto:popover-open{display:block}
+.pr-foto::backdrop{background:transparent}
+.pr-foto img{width:100%;height:auto;aspect-ratio:1740/1080;object-fit:cover;border-radius:14px;background:var(--wiese)}
+.pr-foto figcaption{margin:.5rem .375rem .125rem}
+.pr-foto-zu{position:absolute;top:1.125rem;right:1.125rem;width:2.75rem;height:2.75rem;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(255,253,248,.95);color:var(--tinte);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.pr-foto-zu:hover{background:#fff;color:var(--gruen)}
+@media (prefers-reduced-motion:no-preference){
+  .pr-foto:popover-open{transition:opacity .2s var(--weich),translate .2s var(--weich)}
+  @starting-style{.pr-foto:popover-open{opacity:0;translate:0 6px}}
 }
-@media (max-width:759px){.sani{width:100%}.sani-tafel{padding-inline:var(--rand)}}
-
-/* ---------- 3 Freibad und Familie ---------- */
-.bad{padding-bottom:var(--ab)}
-.bad-bild{position:relative;height:min(80vh,56rem);min-height:26rem}
-.bad-bild picture,.bad-bild img{width:100%;height:100%}
-.bad-bild img{object-fit:cover;object-position:50% 40%}
-.bad-bild figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:6rem var(--rand) clamp(1.5rem,4vh,2.75rem);color:#fff;font:500 clamp(1.5rem,1rem + 1.9vw,2.75rem)/1.15 var(--serif);letter-spacing:-.01em;background:linear-gradient(rgba(14,29,56,0),rgba(14,29,56,.62));text-shadow:0 1px 12px rgba(14,29,56,.55)}
-.bad-raster{display:grid;grid-template-columns:7fr 4fr;gap:clamp(2rem,6vw,6rem);align-items:end;margin-top:clamp(2.5rem,5vw,4rem)}
-.bad-text .zahl{font-size:clamp(3rem,1.6rem + 4.6vw,6rem);margin-bottom:.9rem;white-space:nowrap}
-.bad-leiter img{width:100%;aspect-ratio:1;object-fit:cover;object-position:12% 50%}
-.drei-formate{display:grid;grid-template-columns:5fr 3fr 4fr;gap:clamp(1rem,2.6vw,2.5rem);margin-top:clamp(2rem,4vw,3.25rem);align-items:start}
-.drei-formate img{width:100%;object-fit:cover}
-.f-quer img{aspect-ratio:3/2}.f-hoch img{aspect-ratio:4/5;object-position:60% 50%}.f-quadrat img{aspect-ratio:1}
-.f-quer{margin-top:var(--s)}.f-quadrat{margin-top:calc(.5*var(--s))}
+.pr-fuss a{font-weight:600;padding-block:.75rem}   /* größere Tippfläche, ohne die Zeile zu verschieben */
+@media (min-width:760px){.pe-details dl > div{font-size:1.125rem}}
+@media (max-width:1199px){.pr1-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1023px){.pr1-unten{grid-template-columns:minmax(0,1fr)}.pr1-ergebnis{position:static}}
 @media (max-width:759px){
-  .bad-bild{height:60svh;min-height:22rem}
-  .bad-bild img{object-position:50% 50%}
-  .bad-raster{grid-template-columns:1fr;gap:1.5rem;align-items:start}
-  .bad-leiter{margin-inline:calc(-1*var(--rand))}
-  .bad-leiter img{aspect-ratio:3/2}
-  .drei-formate{grid-template-columns:1fr 1fr;row-gap:1.5rem}
-  .f-quer{grid-column:1/-1;margin-top:0}
-  .f-quadrat{margin-top:0}
-  .f-hoch img,.f-quadrat img{aspect-ratio:4/5}
+  .pr1-raster{grid-template-columns:minmax(0,1fr);gap:.625rem}
+  .pr-karte > span{padding:1rem 1.125rem}
+  .pr-karte > span::after{top:1.0625rem;right:1rem}
+  .pr-karte b{font-size:1.375rem}
+  .pr-zusatz{grid-template-columns:minmax(0,1fr);gap:.625rem}
+  .pr-karte em{font-size:1.0625rem}
+  .pr-karte strong{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:1.5rem;padding-top:.625rem;margin-top:.25rem}
+  .pr-karte strong span{margin:0}
+  .pr1-eingaben{padding:1.125rem 1rem 1.25rem}
+  .pr-daten{gap:.625rem}
+  .pr input[type=date]{font-size:1.0625rem;padding-inline:.625rem}
+  .zaehler{grid-template-columns:minmax(0,1fr) 2.75rem 2.5rem 2.75rem;gap:.25rem}
+  .zaehler span{font-size:1.0625rem}
+  .zaehler button{width:2.75rem;height:2.75rem}
+  .pr-vier{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pr-wahl > span{font-size:1rem}
+  .pr-strom{flex:1 1 100%}
+  .pr-ergebnis{padding:1.25rem 1.125rem 1.375rem}
 }
 
-/* ---------- 4 Preise: die Preis-Terrassen ---------- */
-.preise{background:var(--dunst);padding-block:clamp(3.5rem,7vw,6rem)}
-.rechner{display:grid;grid-template-columns:minmax(17rem,4.4fr) 7.6fr;gap:clamp(2rem,5vw,5rem);align-items:start}
-.preise-links .laut + p{margin-bottom:1.5rem}
-.wahl{display:grid;gap:0;border-top:1px solid var(--linie)}
-.zaehler{display:grid;grid-template-columns:1fr 2.75rem 2.5rem 2.75rem;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--linie)}
-.zaehler button{width:2.75rem;height:2.75rem;border:2px solid var(--blau);background:transparent;color:var(--blau);font:500 1.5rem/1 var(--sans);cursor:pointer}
-.zaehler button:hover{background:var(--blau);color:#fff}
-.zaehler button:disabled{opacity:.3;cursor:default;background:transparent;color:var(--blau)}
-.zaehler output{text-align:center;font:600 1.375rem/1 var(--serif);font-variant-numeric:tabular-nums}
-.feld{display:grid;grid-template-columns:4.5rem 1fr;align-items:center;gap:.75rem;padding:.5rem 0;border-bottom:1px solid var(--linie)}
-select,input,textarea{font:400 1.0625rem/1.3 var(--sans);color:var(--blau);background:#fff;border:1.5px solid var(--blau);border-radius:0;padding:.7rem .8rem;width:100%;min-width:0;min-height:3rem}
-.haken{display:flex;align-items:center;gap:.75rem;padding:.7rem 0;cursor:pointer}
-.haken input{width:1.6rem;height:1.6rem;min-height:0;padding:0;accent-color:var(--blau)}
-
-.profil{position:relative;height:21rem;display:flex;align-items:flex-end;padding-top:3rem;margin-bottom:4.75rem;border-bottom:2px solid var(--blau)}
-.seg{position:relative;flex:var(--tage) 1 0;height:calc(var(--p)*100%);transition:height .35s cubic-bezier(.2,.7,.2,1);cursor:pointer;min-width:0;color:var(--blau)}
-.seg[data-s="0"]{background:#CADCEA}.seg[data-s="1"]{background:#9FBDD8}.seg[data-s="2"]{background:#5C8CBB;color:#fff}.seg[data-s="3"]{background:var(--blau);color:#fff}
-.seg.an{box-shadow:inset 0 7px 0 var(--rot)}
-.seg-preis{position:absolute;left:0;bottom:calc(100% + .4rem);font:500 1.5rem/1 var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--blau)}
-.seg-name{position:absolute;left:.55rem;top:.85rem;font:600 .9375rem/1 var(--sans);white-space:nowrap}
-.seg-name.kurz{left:0;right:0;top:auto;bottom:.5rem;text-align:center}
-.profil.flach .seg{height:0}
-.profil.flach .seg-preis,.profil.flach .seg-name{opacity:0}
-.seg-preis,.seg-name{transition:opacity .3s .5s}
-.seg{transition:height .6s cubic-bezier(.2,.7,.2,1)}
-.tick{position:absolute;top:100%;left:var(--l);height:.8rem;border-left:2px solid var(--blau);font:400 .9375rem/1 var(--sans);font-variant-numeric:tabular-nums}
-.tick span{position:absolute;top:1.05rem;left:0;transform:translateX(-50%);white-space:nowrap}
-.tick.tief{height:2.1rem}.tick.tief span{top:2.35rem}
-.tick.tiefer{height:3.4rem}.tick.tiefer span{top:3.65rem}
-.tick.erst span{transform:none}.tick.letzt span{transform:translateX(-100%)}
-.stufen{display:grid;gap:0;border-top:1px solid var(--linie)}
-.stufen button{position:relative;display:grid;grid-template-columns:1.1rem 5.25rem 1fr auto;gap:.9rem;align-items:center;width:100%;padding:.8rem .9rem .8rem 0;border:0;border-bottom:1px solid var(--linie);border-left:7px solid transparent;padding-left:.8rem;background:transparent;color:var(--blau);font:400 1.0625rem/1.35 var(--sans);text-align:left;cursor:pointer}
-.stufen button i{width:1.1rem;height:1.1rem;background:var(--c)}
-.stufen button b{font:600 1.125rem/1.2 var(--serif)}
-.stufen button strong{font:500 1.5rem/1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
-.stufen button[aria-checked="true"]{border-left-color:var(--rot);background:rgba(255,255,255,.6)}
-.stufen button:hover:not([aria-checked="true"]){background:rgba(255,255,255,.35)}
-.beleg-tipp{margin:1rem 0 0;color:var(--fels);font-size:1rem}
-.beleg{display:grid;grid-template-columns:7fr 5fr;gap:.75rem clamp(1.5rem,3vw,3rem);align-items:end;margin-top:1.75rem}
-.beleg[hidden]{display:none}
-.beleg h3{grid-column:1/-1}
-.beleg dl > div{display:flex;justify-content:space-between;gap:1.5rem;padding:.4rem 0;border-bottom:1px solid var(--linie);font-size:1.0625rem}
-.beleg dd{font-variant-numeric:tabular-nums;white-space:nowrap}
-.beleg-summe{display:grid;gap:.4rem;max-width:none;margin:0 0 1.1rem}
-.beleg-summe span{color:var(--fels);font-size:1rem}
-.beleg-summe strong{font:500 clamp(2.5rem,2rem + 2vw,3.5rem)/1 var(--serif);font-variant-numeric:tabular-nums}
-.beispiel{max-width:none;margin:clamp(2rem,4vw,3rem) 0 0;padding-top:clamp(1.25rem,2.5vw,2rem);border-top:1px solid var(--linie)}
-.preise .klein{margin:.9rem 0 0}
-@media (max-width:1023px){
-  .rechner{grid-template-columns:1fr}
-  .beleg{grid-template-columns:1fr}
-}
-@media (max-width:759px){
-  .profil{display:none}
-  /* Am Handy: vier Stufen untereinander, Länge nach Preis */
-  .stufen{border-top:0;gap:.5rem}
-  .stufen button{grid-template-columns:1fr auto;gap:.15rem 1rem;border:0;padding:.85rem .9rem;background:linear-gradient(90deg,var(--c) calc(var(--p)*(100% - 7rem)),rgba(255,255,255,.6) 0);color:var(--blau)}
-  .stufen button i{display:none}
-  .stufen button b{grid-column:1}.stufen button span{grid-column:1;grid-row:2;font-size:1rem}
-  .stufen button strong{grid-column:2;grid-row:1/3;align-self:center}
-  .stufen button[data-s="2"] b,.stufen button[data-s="2"] span,.stufen button[data-s="3"] b,.stufen button[data-s="3"] span{color:#fff}
-  .stufen button[aria-checked="true"]{background:linear-gradient(90deg,var(--c) calc(var(--p)*(100% - 7rem)),rgba(255,255,255,.6) 0);box-shadow:inset 0 0 0 4px var(--rot)}
-  .stufen button span{max-width:calc(var(--p)*(100vw - 2*var(--rand) - 7rem) - 1.2rem)}
-}
-
-/* ---------- 5 Der Platz von oben ---------- */
+/* ---------- 4 Der Platz von oben (randlos) ---------- */
 .luft-bild{position:relative}
 .luft-bild img{width:100%;aspect-ratio:3600/1822;object-fit:cover}
-.luft-titel{position:absolute;left:0;top:0;background:var(--kalk);padding:1rem 1.75rem 1.1rem var(--rand);font-size:clamp(1.375rem,1rem + 1.2vw,2.125rem);z-index:2}
-.marken li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-100%);padding-bottom:1.6rem}
-.marken span{display:block;background:var(--kalk);color:var(--blau);font:600 1rem/1.2 var(--sans);padding:.6rem .8rem;white-space:nowrap}
-.marken li::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:1.6rem;background:var(--kalk)}
-.marken li::before{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-4px;background:var(--laerche);border:2px solid var(--kalk);border-radius:50%;z-index:1}
-.js .marken li{opacity:0;transition:opacity .5s}
+.luft-titel{position:absolute;left:0;top:clamp(1.25rem,3vw,2.5rem);z-index:2;margin:0;padding:.875rem 1.75rem 1rem var(--rand);background:var(--grund);border-radius:0 20px 20px 0}
+.marken li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-100%);padding-bottom:1.125rem}
+.marken span{display:block;background:#fff;color:var(--tinte);font:600 1rem/1.2 var(--schrift);padding:.5rem .75rem;border-radius:10px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.marken li::after{content:"";position:absolute;left:50%;bottom:4px;width:2px;height:.875rem;margin-left:-1px;background:#fff}
+.marken li::before{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--gruen);box-shadow:0 0 0 2px #fff;z-index:1}
+.js .marken li{opacity:0;transition:opacity .45s var(--weich)}
 .js .luft-bild.da .marken li{opacity:1}
-.js .luft-bild.da .marken li:nth-child(2){transition-delay:.15s}.js .luft-bild.da .marken li:nth-child(3){transition-delay:.3s}.js .luft-bild.da .marken li:nth-child(4){transition-delay:.45s}.js .luft-bild.da .marken li:nth-child(5){transition-delay:.6s}
+.js .luft-bild.da .marken li:nth-child(2){transition-delay:60ms}.js .luft-bild.da .marken li:nth-child(3){transition-delay:120ms}.js .luft-bild.da .marken li:nth-child(4){transition-delay:180ms}.js .luft-bild.da .marken li:nth-child(5){transition-delay:240ms}
+.js .luft-bild.zeig{translate:none}
 .marken-liste{display:none}
 @media (min-width:760px) and (max-width:1100px){
   .marken li:nth-child(4){transform:translate(-85%,-100%)}
-  .marken li:nth-child(4)::after{left:85%}.marken li:nth-child(4)::before{left:85%}
+  .marken li:nth-child(4)::after,.marken li:nth-child(4)::before{left:85%}
 }
 @media (max-width:759px){
-  .luft{padding-top:clamp(3rem,9vw,4rem)}
-  .luft-titel{position:static;padding:0 var(--rand) 1rem;background:none}
+  .luft{padding-top:var(--ab)}
+  .luft-titel{position:static;padding:0 var(--rand) 1rem;background:none;border-radius:0}
   .luft-bild{display:flex;flex-direction:column}
   .luft-bild picture{order:2;position:relative}
   .luft-bild img{aspect-ratio:2088/2025}
   .luft-bild .marken{position:absolute;left:0;right:0;bottom:0;aspect-ratio:2088/2025;z-index:2;margin:0;counter-reset:m}
   .marken li{left:var(--hx);top:var(--hy);transform:translate(-50%,-50%);padding:0;counter-increment:m}
   .marken li::after,.marken li::before{display:none}
-  .marken span{font-size:0;padding:0;width:2.1rem;height:2.1rem;display:grid;place-items:center;background:var(--kalk);border:2px solid var(--blau)}
-  .marken span::before{content:counter(m);font:600 1.0625rem/1 var(--serif)}
-  .marken-liste{display:grid;grid-template-columns:1fr;gap:.5rem;counter-reset:m;padding-top:1.25rem;font-size:1rem;line-height:1.3}
-  .marken-liste li{counter-increment:m;display:flex;gap:.6rem;align-items:baseline}
-  .marken-liste li::before{content:counter(m);flex:none;width:1.7rem;height:1.7rem;display:grid;place-items:center;border:2px solid var(--blau);font:600 .9375rem/1 var(--serif)}
+  .marken span{font-size:0;color:#fff;padding:0;width:1.75rem;height:1.75rem;display:grid;place-items:center;border-radius:50%;background:var(--gruen);box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.25)}
+  .marken span::before{content:counter(m);font:700 1rem/1 var(--schrift);color:#fff}
+  .marken-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem 1rem;counter-reset:m;padding-top:1.25rem;font-size:1rem;line-height:1.3}
+  .marken-liste li{counter-increment:m;display:flex;gap:.625rem;align-items:center}
+  .marken-liste li::before{content:counter(m);flex:none;width:1.75rem;height:1.75rem;display:grid;place-items:center;border-radius:50%;background:var(--gruen);color:#fff;font:700 1rem/1 var(--schrift)}
 }
 
-/* ---------- 7 Restaurant: Foto links bündig mit der Kennzeile, Pizza ragt hinein ---------- */
-.pfiff{background:var(--holz)}
-.pfiff-kopf{display:grid;grid-template-columns:6fr 6fr;gap:clamp(2.5rem,6vw,6rem);align-items:start;margin-right:max(var(--rand),calc((100% - 81rem)/2))}
-.pfiff-bilder{position:relative;margin-bottom:2.5rem}
-.pfiff-bild img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:60% 60%}
-.pfiff-pizza{position:absolute;right:-2.5rem;bottom:-2.5rem;width:min(17.5rem,42%);border:8px solid var(--holz)}
-.pfiff-pizza img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.pfiff-preis{display:flex;gap:1.5rem;align-items:center;margin:1.75rem 0}
-.pfiff-preis img{width:7.5rem;height:auto;flex:none}
-.pfiff-preis p{margin:0;line-height:1.45}
-.pfiff-preis b{display:block;font:500 1.625rem/1.2 var(--serif);margin-bottom:.4rem}
-.pfiff .liste{border-color:rgba(20,40,75,.28)}.pfiff .liste li{border-color:rgba(20,40,75,.28)}
+/* ---------- 5 Sanitär ---------- */
+.sani{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,4.5vw,3.5rem);align-items:center}
+.sani-bild img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r-bild)}
+.sani-tafel p{margin:1rem 0 0}
+@media (max-width:899px){.sani{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
+@media (max-width:759px){.sani-bild img{border-radius:18px}}
+
+/* ---------- 6 Freibad und Familie ---------- */
+.bad{padding-bottom:var(--ab)}
+.bad-bild{position:relative;height:min(80vh,56rem);min-height:26rem;overflow:hidden}
+.bad-bild picture,.bad-bild img{width:100%;height:100%}
+.bad-bild img{object-fit:cover;object-position:50% 40%}
+/* 07.12.: kein grüner Farbfilter mehr über dem Wasser. Nur ein neutraler, dunkler Schatten im unteren Teil hinter der Schrift,
+   das Wasser bleibt blau und hell (Kontrast der weißen Schrift gemessen mit tools/kontrast-foto.mjs, siehe ABGABE.md). */
+.bad-bild::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(12,16,14,0) 52%,rgba(12,16,14,.2) 70%,rgba(12,16,14,.58) 100%)}
+.bad-bild figcaption{position:absolute;left:0;right:0;bottom:clamp(1.75rem,5vh,3rem);z-index:1;margin:0 auto;color:#fff;font:700 clamp(1.875rem,1.3rem + 1.6vw,2.5rem)/1.09 var(--schrift);letter-spacing:-.02em;text-wrap:balance}
+.bad-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,6vw,5rem);align-items:center;margin-top:clamp(2.5rem,5vw,4.5rem)}
+.schwung{display:block;width:300px;max-width:70%;height:auto;color:var(--blau);margin-bottom:1rem}
+.bad-text .zahl{color:var(--blau);white-space:nowrap;margin-bottom:1rem}
+.bad-leiter img{width:100%;aspect-ratio:1;object-fit:cover;object-position:12% 50%;border-radius:var(--r-bild)}
+.drei-formate{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:clamp(1rem,2.4vw,2rem);margin-top:clamp(2.5rem,4.5vw,3.5rem);align-items:start}
+.drei-formate img{width:100%;object-fit:cover;border-radius:var(--r-bild)}
+.f-quer img{aspect-ratio:3/2}.f-hoch img{aspect-ratio:4/5;object-position:60% 50%}.f-quadrat img{aspect-ratio:1}
 @media (max-width:759px){
-  .pfiff-kopf{grid-template-columns:1fr;margin-right:0;gap:1.25rem}
-  .pfiff-text{padding-inline:var(--rand)}
-  .pfiff-bild img{aspect-ratio:16/10;object-position:50% 60%}
-  .pfiff-pizza{right:var(--rand);bottom:-2rem;width:40%;border-width:6px}
-  .pfiff-preis img{width:5.5rem}
-  .pfiff-preis b{font-size:1.375rem}
+  .bad-bild{height:60svh;min-height:22rem}
+  .bad-bild img{object-position:50% 50%}
+  .bad-raster{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .bad-leiter img{aspect-ratio:16/9;border-radius:18px}
+  .drei-formate{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:1.5rem}
+  .drei-formate img{border-radius:18px}
+  .f-quer{grid-column:1/-1}
+  .f-hoch img,.f-quadrat img{aspect-ratio:4/5}
 }
 
-/* ---------- 8 Hotel und Mobile Homes: Hotel breit mit Zimmer, Mobile Homes schmal ---------- */
-.unter{padding-bottom:var(--ab)}
-.unter-titel{margin-bottom:clamp(1.5rem,3vw,2.5rem)}
-.unter-raster{display:grid;grid-template-columns:7fr 5fr;gap:clamp(1.5rem,4vw,4rem);align-items:start}
-.unter-bilder{position:relative;margin-bottom:1.75rem}
-.unter-hotel .unter-bilder > figure:first-child img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.unter-zimmer{position:absolute;right:1.5rem;bottom:-1.75rem;width:36%;border:8px solid var(--kalk)}
-.unter-zimmer img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.unter-mobil img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.unter-mobil{margin-top:clamp(0rem,2vw,2rem)}
-.unter-text{padding-top:1.1rem;max-width:34rem}
-.unter-text h3{margin-bottom:.6rem}
-.ab-preis{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;margin:1rem 0 0;padding-top:.9rem;border-top:1px solid var(--linie);max-width:none}
-.ab-preis strong{font:500 clamp(2.25rem,1.8rem + 1.4vw,3rem)/1 var(--serif);font-variant-numeric:tabular-nums}
-.ab-preis span:last-child{color:var(--fels);font-size:1rem}
-.weiter{margin:.7rem 0 0}
-.weiter a{font-weight:600}
+/* ---------- 7 Restaurant ---------- */
+.pfiff{background:var(--sonne)}
+.pfiff-kopf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2.5rem,6vw,5rem);align-items:center}
+.pfiff-bilder{position:relative;padding:0 2.5rem 2.5rem 0}
+.pfiff-bild img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:60% 60%;border-radius:var(--r-bild)}
+.pfiff-pizza{position:absolute;right:0;bottom:0;width:min(17.5rem,42%);border:6px solid var(--sonne);border-radius:30px;background:var(--sonne)}
+.pfiff-pizza img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-bild)}
+.pfiff-preis{display:flex;gap:1.125rem;align-items:center;margin:1.75rem 0;padding:1rem 1.375rem;background:#fff;border:1px solid var(--linie);border-radius:var(--r-karte)}
+.pfiff-preis img{width:auto;height:4rem;flex:none}
+.pfiff-preis p{margin:0;font-size:1.125rem;line-height:1.45}
+.pfiff-preis b{display:block;font:650 1.25rem/1.25 var(--schrift);margin-bottom:.25rem}
+/* Die drei Angaben ohne Aufzählungspunkte (07.12.): Zeilen mit feinen Linien, die wichtigen Angaben fett */
+.pfiff-infos{border-top:1px solid #E8D9B4}
+.pfiff-infos li{padding:.75rem 0;border-bottom:1px solid #E8D9B4;max-width:36em}
+.pfiff-infos strong{font-weight:650}
 @media (max-width:759px){
-  .unter-raster{grid-template-columns:1fr;gap:2.25rem}
-  .unter .w{width:100%}.unter-titel,.unter-text{padding-inline:var(--rand)}
-  .unter-mobil{margin-top:0}
-  .unter-mobil img{aspect-ratio:16/10}
-  .unter-zimmer{right:var(--rand);border-width:6px}
+  .pfiff-kopf{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+  .pfiff-bilder{padding:0 1.25rem 2rem 0}
+  .pfiff-bild img{aspect-ratio:16/11;border-radius:18px}
+  .pfiff-pizza{width:44%;border-radius:24px}
+  .pfiff-pizza img{border-radius:18px}
+  .pfiff-preis{padding:.875rem 1rem}
+  .pfiff-preis img{height:3.5rem}
+  .pfiff-preis p{font-size:1rem}
+}
+
+/* ---------- 8 Hotel und Mobile Homes ---------- */
+.unter-titel{margin-bottom:clamp(1.5rem,3vw,2.25rem)}
+.unter-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.25rem,2.4vw,1.75rem);align-items:stretch}
+.unter-karte{background:#fff;border:1px solid var(--linie);border-radius:var(--r-bild);overflow:hidden}
+.unter-bilder{position:relative}
+.unter-haupt img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.unter-mobil .unter-haupt img{aspect-ratio:4/3}
+.unter-zimmer{position:absolute;right:1.5rem;bottom:-1.75rem;width:36%;border:6px solid #fff;border-radius:24px;background:#fff;z-index:1}
+.unter-zimmer img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.unter-text{padding:1.5rem 1.75rem 1.75rem}
+.unter-hotel .unter-text{padding-top:2.25rem}
+.unter-text h3{margin-bottom:.625rem;padding-right:38%}
+.unter-mobil .unter-text h3{padding-right:0}
+.unter-text > p{font-size:1.125rem;line-height:1.55}
+.ab-preis{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .625rem;margin:1.125rem 0 0;padding-top:1rem;border-top:1px solid var(--linie);max-width:none}
+.ab-preis span:first-child{font-size:1.125rem}
+.ab-preis strong{font:700 clamp(2.75rem,2rem + 2vw,3.5rem)/1 var(--schrift);letter-spacing:-.03em;color:var(--gruen)}
+.ab-preis span:last-child{color:var(--neben);font-size:1rem}
+.weiter{margin:.625rem 0 0}
+.weiter a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:899px){.unter-raster{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:759px){
+  .unter-karte{border-radius:18px}
+  .unter-text{padding:1.25rem 1.125rem 1.375rem}
+  .unter-hotel .unter-text{padding-top:2rem}
+  .unter-zimmer{right:1rem;width:40%;border-radius:18px}
+  .unter-zimmer img{border-radius:12px}
+  .unter-text h3{padding-right:0}
+  .unter-mobil .unter-haupt img{aspect-ratio:16/10}
+  .unter-text > p{font-size:1.0625rem}
   .ab-preis span:last-child{flex-basis:100%}
 }
 
-/* ---------- 9 Familie: drei Generationen als drei ansteigende Flächen, Fotos als Papierabzüge ---------- */
-.fam{background:var(--holz)}
-.fam-kopf{max-width:62rem;margin-bottom:clamp(1.5rem,3vw,2.5rem)}
-.gen{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;hyphens:manual}
-.gen li{display:flex;flex-direction:column;align-items:center}
-.gen-stufe{width:100%;padding:1.3rem clamp(1rem,2vw,1.75rem) 1.5rem}
-.gen-stufe p{margin:.45rem 0 0;line-height:1.5}
-.gen-1 .gen-stufe{background:#E4D2AE;min-height:10.5rem}
-.gen-2 .gen-stufe{background:#CFB889;min-height:13rem}
-.gen-3 .gen-stufe{background:var(--blau);color:#fff;min-height:15.5rem}
-.abzug{background:#fff;padding:.55rem .55rem 0;box-shadow:0 14px 30px -18px rgba(20,40,75,.65);margin-bottom:1.25rem;rotate:-2deg;width:min(15.5rem,74%)}
-.gen-2 .abzug{rotate:1.5deg;width:min(16.25rem,78%)}
-.gen-3 .abzug{rotate:-1deg;width:min(19rem,80%)}
-.abzug.zeig{overflow:visible}
-.js .abzug.zeig img{transform:none}
-.abzug img{width:100%;aspect-ratio:940/788;object-fit:cover}
-.abzug-gross img{aspect-ratio:1}
-.abzug figcaption{font:italic 500 1rem/1.25 var(--serif);color:var(--blau);text-align:center;margin:0;padding:.55rem 0 .7rem}
+/* ---------- 9 Familie: Stufen (07.12., nach der Idee aus Marke 1, rund und in den Farben von Marke 2) ----------
+   Die drei Generationen steigen wie Stufen an: Foto und Name stehen jeweils eine Stufe höher.
+   Drei weiche Stufen, von Sand über Wiesengrün zu Maltagrün (gewählt am 07.12.).
+   Am Laptop liegen die Stufen in einem Raster mit festen Stufenhöhen (Subgrid), dadurch steigen sie immer gleichmäßig an,
+   egal wie lang die Texte sind. Darunter stehen sie untereinander, leicht eingerückt. */
+.fam{background:var(--sonne)}
+.fam-kopf{max-width:62rem;margin-bottom:clamp(1.75rem,3vw,2.5rem)}
+.gen{--r:var(--r-hero);--stufe-1:#F4E2B2;--stufe-2:#D9E7C7;--stufe-3:var(--gruen);display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+.gen li{display:flex;flex-direction:column;align-items:center;min-width:0}
+/* Abzüge: weißer Rand mit runden Ecken, Bildzeile im Rand, nicht gedreht */
+.abzug{position:relative;z-index:1;width:min(15.5rem,72%);margin-bottom:-1.5rem;padding:8px 8px 0;background:#fff;border-radius:18px;box-shadow:0 16px 30px -20px rgba(30,43,35,.6),0 0 0 1px rgba(30,43,35,.06)}
+.abzug img{width:100%;aspect-ratio:940/788;object-fit:cover;border-radius:11px}
+.abzug-gross{width:min(19rem,82%)}
+.abzug-gross img{aspect-ratio:1;object-position:50% 30%}
+.abzug figcaption{margin:0;padding:.5rem .25rem .625rem;text-align:center;line-height:1.3}
+.gen-text{align-self:stretch;padding:2.5rem clamp(1.25rem,2.2vw,2rem) 1.75rem;border-radius:var(--r);color:var(--tinte)}
+.gen-text p{margin:.5rem 0 0;font-size:1.125rem;line-height:1.55}
+.gen-1 .gen-text{background:var(--stufe-1)}
+.gen-2 .gen-text{background:var(--stufe-2)}
+.gen-3 .gen-text{background:var(--stufe-3);color:#fff}
 .belege{margin-top:clamp(2.5rem,4.5vw,3.5rem)}
 .belege h3{margin-bottom:1rem}
-.belege ul{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(1rem,2.4vw,2.25rem)}
-.belege li{border-top:2px solid var(--blau);padding-top:.7rem;font-size:1.125rem;line-height:1.4}
-.belege b{display:block;font:500 clamp(2.25rem,1.6rem + 1.8vw,3.25rem)/1 var(--serif);font-variant-numeric:tabular-nums;margin-bottom:.35rem}
-.belege p{margin:1.25rem 0 0;max-width:none}
-@media (max-width:759px){
-  .gen{grid-template-columns:1fr;gap:1.75rem}
-  .gen li{align-items:stretch}
-  .gen .abzug{align-self:center;margin-bottom:-1.25rem;position:relative;z-index:1;width:68%}
-  .gen-3 .abzug{width:86%}
-  .gen-stufe{min-height:0 !important;padding-top:2.25rem}
-  .gen-2{margin-left:var(--s)}.gen-3{margin-left:calc(2*var(--s))}
-  .gen-1{margin-right:calc(2*var(--s))}.gen-2{margin-right:var(--s)}
-  .belege ul{grid-template-columns:1fr 1fr;row-gap:1.25rem}
+.belege ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.125rem}
+.belege li{background:#fff;border:1px solid var(--linie);border-radius:var(--r-karte);padding:1.25rem 1.375rem 1.375rem;font-size:1.125rem;line-height:1.45}
+.belege b{display:block;font:700 clamp(2.75rem,2rem + 2vw,3.5rem)/1 var(--schrift);letter-spacing:-.03em;color:var(--gruen);margin-bottom:.5rem}
+/* 07.12.: oben in jeder Karte ein gleich hohes Feld. ADAC, ANWB und ACSI zeigen dort ihre echte Grafik (alle gleich hoch),
+   camping.info hat kein Logo: dort steht die Zahl, unten bündig mit den Grafiken. */
+.belege .beleg-marke{display:flex;align-items:flex-end;height:4.5rem;margin-bottom:.875rem}
+.belege .beleg-marke picture{display:block;height:100%}
+.belege .beleg-marke img{display:block;height:100%;width:auto}
+.belege .beleg-zahl b{margin:0 0 -.09em;line-height:1;font-size:3.75rem}
+.belege p{margin:1.375rem 0 0;max-width:none}
+@media (max-width:1023px){
+  .gen-2{margin-left:1.5rem}.gen-3{margin-left:3rem}
+  .gen-1{margin-right:3rem}.gen-2{margin-right:1.5rem}
+  .belege ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-
-/* ---------- 10 Umgebung: ein großes Bild, daneben ruhig die Ziele, Höhenlinien im Grund ---------- */
-.umg{background:var(--kalk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 420' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%231F6AA5' stroke-width='1.3' opacity='.16'%3E%3Cpath d='M0 380 C200 330 340 372 560 342 S960 282 1200 306'/%3E%3Cpath d='M0 310 C210 258 350 300 580 268 S970 206 1200 232'/%3E%3Cpath d='M0 240 C220 186 370 228 600 194 S980 130 1200 158'/%3E%3Cpath d='M0 170 C230 114 380 156 620 120 S990 54 1200 84'/%3E%3Cpath d='M0 100 C240 42 390 84 640 46 S1000 -22 1200 10'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;padding-bottom:clamp(3rem,5.5vw,4.5rem)}
-.umg-raster{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.umg-bild img{width:100%;aspect-ratio:2/1;object-fit:cover}
-.umg-bild figcaption{font-size:.9375rem}
-.ziele{margin-top:1.25rem;border-top:1px solid var(--linie)}
-.ziele > div{padding:.8rem 0;border-bottom:1px solid var(--linie)}
-.ziele dt{font:600 1.1875rem/1.3 var(--serif);display:flex;align-items:center;gap:.6rem}
-.ziele dt::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--laerche);border:2px solid var(--blau);flex:none}
-.ziele dd{margin-top:.2rem;padding-left:1.3rem}
-@media (max-width:759px){
-  .umg-raster{grid-template-columns:1fr;gap:1.5rem;width:100%}
-  .umg-bild figcaption,.umg-text{padding-inline:var(--rand)}
+@media (min-width:1024px){
+  .gen{--stufe:3.5rem;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto var(--stufe) var(--stufe) auto;gap:0}
+  .gen li{grid-row:1/5;display:grid;grid-template-rows:subgrid;justify-items:center;align-items:end}
+  .gen .abzug{margin-bottom:1.25rem}
+  .gen-2 .abzug{width:min(16.25rem,76%)}
+  .gen-1 .abzug{grid-row:1/4}.gen-1 .gen-text{grid-row:4/5}
+  .gen-2 .abzug{grid-row:1/3}.gen-2 .gen-text{grid-row:3/5}
+  .gen-3 .abzug{grid-row:1/2}.gen-3 .gen-text{grid-row:2/5}
+  .gen-text{padding-top:1.625rem;border-radius:var(--r) var(--r) 0 0}
 }
-
-/* ---------- Schluss und Anfrage ---------- */
-.schluss-bild img{width:100%;aspect-ratio:3000/840;object-fit:cover;object-position:50% 70%}
-.schluss-block{background:var(--blau);color:#fff;position:relative;margin-top:calc(-1*clamp(3rem,7vw,6rem));padding:calc(2*var(--s) + clamp(2rem,4vw,3.5rem)) 0 clamp(3.5rem,7vw,6rem);
-  clip-path:polygon(0 calc(2*var(--s)),calc(4*var(--s) + var(--rand)) calc(2*var(--s)),calc(4*var(--s) + var(--rand)) var(--s),calc(8*var(--s) + var(--rand)) var(--s),calc(8*var(--s) + var(--rand)) 0,100% 0,100% 100%,0 100%)}
-.schluss-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5vw,5rem);align-items:start}
-.schluss-raster > *{min-width:0}
-.schluss-text .laut{font-size:clamp(2rem,1.2rem + 2.6vw,3.25rem)}
-.schluss a{color:#fff}
-.gross-tel{margin:1.5rem 0 .3rem}
-.gross-tel a{font:500 clamp(2.125rem,1.4rem + 2.2vw,3.5rem)/1.05 var(--serif);text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
-.infos{margin-top:1.75rem;border-top:1px solid rgba(255,255,255,.3)}
-.infos > div{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.3);font-size:1rem;line-height:1.5}
-.infos dt{font:600 1.0625rem/1.4 var(--serif)}
-.schluss .klein{color:#C9D6E8}
-.anfrage{display:grid;gap:.9rem}
-.anfrage label{display:grid;gap:.35rem;font:600 1rem/1.3 var(--sans);min-width:0}
-.anfrage .opt{font-weight:400;color:#C9D6E8}
-.anfrage input,.anfrage select,.anfrage textarea{border-color:#fff}
-.paar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
-.drei-sp{grid-template-columns:repeat(3,minmax(0,1fr))}
-.anfrage .knopf{justify-self:start;margin-top:.4rem;min-width:14rem}
-.anfrage .klein{margin:0}
-.fehler{margin:0;padding:.7rem .9rem;background:#fff;color:#8A1C3A;font-weight:600;font-size:1rem;border-left:6px solid var(--rot)}
-.mehr{border-top:1px solid rgba(255,255,255,.3);border-bottom:1px solid rgba(255,255,255,.3)}
-.mehr summary{cursor:pointer;padding:.85rem 0;font:600 1.0625rem/1.3 var(--sans);list-style-position:inside}
-.mehr[open]{padding-bottom:1rem}
-.mehr[open] > *:not(summary){margin-top:.9rem}
-.kopie{background:rgba(255,255,255,.1);padding:1.1rem 1.2rem 1.25rem;display:grid;gap:.8rem}
-.kopie[hidden],.fehler[hidden]{display:none}
-.kopie p{margin:0;max-width:none;font-size:1rem}
-.knopf-hell{background:#fff;color:var(--blau);min-height:3rem}
-.knopf-hell:hover{background:var(--dunst);color:var(--blau)}
-@media (max-width:759px){
-  .schluss-bild img{aspect-ratio:1680/1240}
-  .schluss-block{margin-top:calc(-2*var(--s));clip-path:polygon(0 calc(2*var(--s)),19% calc(2*var(--s)),19% var(--s),38% var(--s),38% 0,100% 0,100% 100%,0 100%)}
-  .schluss-raster{grid-template-columns:minmax(0,1fr)}
-  .anfrage .paar:not(.drei-sp){grid-template-columns:minmax(0,1fr)}
-  .anfrage .paar:first-child{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .anfrage .knopf{justify-self:stretch}
-  .anfrage input[type=date]{padding-inline:.5rem;font-size:1rem}
-  .infos > div{grid-template-columns:1fr;gap:.1rem}
-}
-
-/* ---------- Fuß ---------- */
-.fuss{background:var(--nacht);color:#DCE5F2;padding:clamp(2.5rem,5vw,4rem) 0 2rem;font-size:1rem;line-height:1.6;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%232A78B5' stroke-width='1.2' opacity='.45'%3E%3Cpath d='M0 190 C200 150 340 185 560 160 S960 110 1200 130'/%3E%3Cpath d='M0 150 C210 108 350 142 580 116 S970 66 1200 88'/%3E%3Cpath d='M0 110 C220 66 370 100 600 72 S980 22 1200 46'/%3E%3Cpath d='M0 70 C230 24 380 58 620 30 S990 -18 1200 6'/%3E%3C/g%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat}
-.fuss a{color:#fff}
-.fuss-raster{display:grid;grid-template-columns:2fr 1.3fr 1.2fr 1fr;gap:2rem;align-items:start}
-.fuss-raster img{width:min(17rem,100%);height:auto}
-.fuss p{margin:0}
-.fuss-unten{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.2);font-size:.9375rem;color:#B9C6DA}
-@media (max-width:759px){.fuss-raster{grid-template-columns:1fr 1fr}.fuss-raster img{grid-column:1/-1}.fuss{padding-bottom:6rem}}
-
-/* ---------- Aktionsleiste am Handy ---------- */
-.leiste{display:none}
-@media (max-width:759px){
-  .leiste{position:fixed;inset:auto 0 0 0;z-index:40;display:grid;grid-template-columns:1.3fr 1fr;box-shadow:0 -6px 20px -10px rgba(14,29,56,.5)}
-  .leiste a{display:grid;place-items:center;min-height:3.75rem;padding-bottom:env(safe-area-inset-bottom);color:#fff;text-decoration:none;font:600 1.125rem/1 var(--sans)}
-  .leiste-anfrage{background:var(--rot)}.leiste-tel{background:var(--blau)}
-}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .zeig,.js .zeig img,.js .marken li{opacity:1;transform:none;transition:none}
-  .seg{transition:none}
-}
-
-/* ---------- Feinschliff Handy ---------- */
-@media (max-width:759px){
-  .hero-tafel .knoepfe .knopf:first-child{display:none}   /* „Anfrage senden“ steht in der festen Leiste */
-}
-
-/* ---------- Lesetext ab Tablet mindestens 18 px ---------- */
-@media (min-width:760px){
-  .sani-tafel p,.gen-stufe p,.pfiff-preis p,.beleg dl > div,.infos > div,.stufen button,.ziele dd,.belege li,.feld span,.zaehler span,.haken span{font-size:1.125rem}
-  .stufen button span{font-size:1.125rem}
-}
-
-/* ---------- Kürzer am Handy ---------- */
-@media (max-width:759px){
-  :root{--ab:2.75rem}
-  .hero-bild{height:41svh}
-  .schluss-bild img{aspect-ratio:16/9}
-  .marken-liste{grid-template-columns:1fr 1fr;gap:.5rem .9rem}
-}
-
-/* Hero-Tafel kompakt: Knöpfe nebeneinander */
-@media (min-width:900px){
-  .hero-tafel .knopf{min-height:3.125rem;padding:.75rem 1.05rem;font-size:1.0625rem}
-  .hero-tafel .knoepfe{flex-wrap:nowrap;gap:.6rem}
-  .hero-satz{margin:.9rem 0 1.25rem}
-}
-.bad-bild figcaption{text-wrap:balance}
 @media (max-width:759px){
   .gen{gap:1.25rem}
-  .gen .abzug{width:58%}
-  .gen-3 .abzug{width:74%}
-  .bad-leiter img{aspect-ratio:16/9}
+  .gen-2{margin-left:1rem;margin-right:1rem}.gen-3{margin-left:2rem}.gen-1{margin-right:2rem}
+  .gen-text{padding:2.25rem 1.125rem 1.375rem;border-radius:20px}
+  .gen-text p{font-size:1.0625rem}
+  .abzug{width:min(14rem,74%)}
+  .abzug-gross{width:min(16rem,80%)}
+  .belege ul{gap:.75rem}
+  .belege li{padding:1rem 1.125rem 1.125rem;font-size:1rem}
+  .belege .beleg-marke{height:3.5rem;margin-bottom:.75rem}
+  .belege .beleg-zahl b{font-size:3rem}
+}
+
+/* ---------- 10 Umgebung ---------- */
+.umg{background:var(--wiese)}
+.umg-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+/* Umgebungsfoto: unbearbeitetes Original (3840 × 1707, nur skaliert, tools/bild-umgebung.py). Der Ausschnitt entsteht nur hier:
+   Rahmen 2 : 1, das Foto füllt ihn, der schmale Rand links fällt weg (wie im bisherigen Schnitt). Darum ist sizes im HTML
+   um das Verhältnis 2,25 : 2 größer als die Rahmenbreite. */
+.umg-bild img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:95% 50%;border-radius:var(--r-bild)}
+.ziele{margin-top:1.25rem;border-top:1px solid #D5E2CC}
+.ziele > div{padding:.75rem 0;border-bottom:1px solid #D5E2CC}
+.ziele dt{font:650 1.25rem/1.3 var(--schrift)}
+.ziele dd{margin-top:.25rem}
+.ziele b{color:var(--gruen);font-weight:700}
+@media (max-width:899px){.umg-raster{grid-template-columns:minmax(0,1fr);gap:1.5rem}}
+@media (max-width:759px){.umg-bild img{border-radius:18px}}
+
+/* ---------- 11 Anfrage (Seecamping-Aufbau, MARKE.md 10) ---------- */
+.anf{background:var(--sonne);padding-bottom:var(--ab)}
+.anf-bild{position:relative;height:35rem;margin:0;overflow:hidden}
+.anf-bild picture,.anf-bild img{width:100%;height:100%}
+.anf-bild img{object-fit:cover;object-position:50% 40%}
+.anf-bild::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(22,58,36,.12) 15%,rgba(22,58,36,.78) 100%)}
+.anf-bild figcaption{position:absolute;left:0;right:0;bottom:170px;z-index:1;margin:0 auto;color:#fff}
+.anf-titel{font-size:clamp(2.75rem,.8rem + 5.2vw,5.25rem);line-height:.98;letter-spacing:-.03em;max-width:11em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.anf-raster{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:clamp(2.5rem,5vw,4rem);align-items:start}
+.anf-raster > *{min-width:0}
+.anf-info{padding-top:3.5rem}
+.anf-saison{font-size:1.25rem;line-height:1.5;margin:0;max-width:none}
+.anf-saison strong{font-weight:600}
+.anf-block{margin-top:1.75rem;padding-top:1.625rem;border-top:1px solid #E8D9B4}
+.anf-block h3{margin-bottom:.5rem}
+.anf-block > p{margin:0 0 .5rem}
+.anf-kontakt{display:grid;gap:.875rem;margin-top:1.125rem}
+.anf-kontakt span{display:block;font-size:1rem;color:var(--neben);margin-bottom:.125rem}
+.anf-kontakt a{display:inline-flex;align-items:center;min-height:44px;color:var(--tinte);text-decoration:underline;text-decoration-color:var(--gruen);text-underline-offset:.2em}
+.anf-kontakt a:hover{color:var(--gruen)}
+.anf-tel{font:700 clamp(2.25rem,1.6rem + 1.8vw,2.75rem)/1.1 var(--schrift);letter-spacing:-.02em;text-decoration-thickness:4px !important;white-space:nowrap}
+.anf-mail{font:600 clamp(1.375rem,1.1rem + .8vw,1.625rem)/1.3 var(--schrift);text-decoration-thickness:3px !important}
+.anf-navi{font-weight:700;margin:.25rem 0 .25rem !important}
+.anf-route{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.anf-route svg{flex:none}
+.anf-zeiten{display:grid;grid-template-columns:auto 1fr;gap:.375rem 1.25rem;margin:1rem 0 0;padding-top:1rem;border-top:1px solid #E8D9B4}
+.anf-zeiten > div{display:contents}
+.anf-zeiten dt{font-weight:600}
+/* Schwebende Formularkarte (MARKE.md 7.5), ragt 130 px ins Foto */
+.anf-karte{position:relative;z-index:2;margin-top:-130px;background:#fff;border-radius:var(--r-hero);padding:clamp(1.5rem,2.6vw,2.25rem) clamp(1.375rem,2.6vw,2.25rem) clamp(1.5rem,2.4vw,2rem);display:grid;gap:1.125rem;box-shadow:0 18px 60px rgba(30,43,35,.18);scroll-margin-top:calc(76px + 1rem)}
+.anf-karte > *{min-width:0}
+.anf-karte h3{font-size:clamp(1.875rem,1.3rem + 1.6vw,2.5rem);font-weight:700;line-height:1.09;letter-spacing:-.02em}
+.anf-feld{display:grid;gap:.375rem;min-width:0}
+.anf-feld > span,.anf-wahl legend{font:600 1rem/1.3 var(--schrift)}
+.anf-karte input:not([type=radio]),.anf-karte select,.anf-karte textarea{width:100%;min-width:0;height:3.375rem;padding:0 1rem;border:1.5px solid var(--feld);border-radius:var(--r-feld);background:#fff;color:var(--tinte);font-size:1.125rem;transition:border-color .2s,box-shadow .2s}
+.anf-karte input[type=date]{-webkit-appearance:none;appearance:none}
+.anf-karte select{-webkit-appearance:none;appearance:none;padding-right:2.75rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23186D30' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1rem center}
+.anf-karte textarea{height:7.5rem;padding:.75rem 1rem;line-height:1.45;resize:vertical}
+.anf-karte input:focus,.anf-karte select:focus,.anf-karte textarea:focus{outline:0;border-color:var(--gruen);box-shadow:0 0 0 3px rgba(24,109,48,.18)}
+.anf-karte [aria-invalid="true"]{border-color:var(--rot) !important}
+.anf-paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.anf-drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.anf-nur-platz[hidden]{display:none}
+.anf-wahl{border:0;margin:0;padding:0;min-width:0}
+.anf-wahl legend{padding:0;margin-bottom:.375rem}
+.anf-optionen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.anf-optionen label{position:relative;display:flex;min-width:0}
+.anf-optionen input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.anf-optionen span{flex:1;display:grid;place-items:center;min-height:3rem;padding:.375rem;border:1.5px solid var(--feld);border-radius:var(--r-knopf);background:#fff;font:500 1.0625rem/1.2 var(--schrift);text-align:center;transition:background-color .2s,color .2s,border-color .2s}
+.anf-optionen input:hover + span{border-color:var(--gruen)}
+.anf-optionen input:checked + span{background:var(--gruen);border-color:var(--gruen);color:#fff;font-weight:600}
+.anf-optionen input:focus-visible + span{outline:3px solid var(--gelb);outline-offset:3px;box-shadow:0 0 0 2px var(--tinte)}
+.anf-senden{width:100%;min-height:3.625rem;font-size:1.1875rem;margin-top:.25rem}
+.anf-klein{font-size:1rem;line-height:1.5;color:var(--neben);margin:0;max-width:none}
+.anf-fehler{margin:0;color:var(--rot);font-weight:600;font-size:1rem;line-height:1.45;max-width:none}
+.anf-fehler[hidden],.anf-kopie[hidden]{display:none}
+.anf-kopie{background:var(--sonne);border-radius:14px;padding:1rem 1.125rem 1.125rem;display:grid;gap:.75rem}
+.anf-kopie p{margin:0;font-size:1rem;max-width:none}
+.anf-kopie textarea{height:auto !important;min-height:12rem}
+.anf-kopie .knopf{justify-self:start}
+@media (max-width:899px){
+  .anf-raster{grid-template-columns:minmax(0,1fr)}
+  .anf-info{order:2;padding-top:2.5rem}
+}
+@media (max-width:759px){
+  .anf-bild{height:300px}
+  .anf-bild img{object-position:50% 60%}
+  .anf-bild::after{background:linear-gradient(180deg,rgba(22,58,36,.2) 0%,rgba(22,58,36,.58) 45%,rgba(22,58,36,.86) 100%)}
+  .anf-bild figcaption{bottom:72px}
+  .anf-titel{font-size:clamp(2.25rem,10.4vw,2.75rem);line-height:1}
+  .anf-karte{margin:-50px -6px 0;border-radius:22px;padding:1.375rem 1.125rem 1.375rem;gap:1rem;box-shadow:0 12px 36px rgba(30,43,35,.16)}
+  .anf-paar{gap:.625rem}
+  .anf-nur-platz{grid-template-columns:minmax(0,1fr)}
+  .anf-drei{gap:.625rem}
+  .anf-karte input:not([type=radio]),.anf-karte select,.anf-karte textarea{font-size:1.0625rem}
+  .anf-karte input[type=date]{padding-inline:.625rem}
+  .anf-optionen span{font-size:1rem}
+}
+
+/* ---------- Fuß (Seecamping-Aufbau, Waldgrün) ---------- */
+.fuss{background:var(--wald);color:#E9EFE9;padding-top:clamp(4.5rem,8vw,5.75rem);font-size:1.125rem;line-height:1.75}
+.fuss-raster{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:2.5rem clamp(1.5rem,3.4vw,3rem);align-items:start}
+.fuss-schwung{position:absolute;left:0;top:clamp(-3.25rem,-4vw,-2.5rem);width:300px;max-width:60%;height:auto;color:#4E9BB8}
+.fuss-marke img{width:min(330px,100%);height:auto}
+.fuss h3{font:600 1.125rem/1.3 var(--schrift);letter-spacing:0;color:var(--gelb);margin:0 0 .75rem}
+.fuss p,.fuss address{margin:0;max-width:none}
+.fuss address + p{margin-top:.5rem}
+.fuss a:not(.knopf){display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - .5rem)/0 1.5px no-repeat;transition:background-size .3s}
+.fuss a:not(.knopf):hover{background-size:100% 1.5px}
+.fuss :focus-visible{box-shadow:none}
+.fuss-knopf{margin-top:1.125rem;min-height:3rem}
+.fuss-unten{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 2rem;margin-top:clamp(3rem,5vw,3.5rem);padding-block:1.25rem 1.5rem;border-top:1px solid rgba(255,255,255,.2);font-size:1rem;line-height:1.5;color:#B9C7BC}
+.fuss-unten a:not(.knopf){color:#E9EFE9}
+.fuss-recht{display:flex;gap:1.5rem}
+.fuss-nachweis a:not(.knopf){margin-block:-11px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media (max-width:1023px){.fuss-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:759px){
+  .fuss{padding-bottom:5.5rem;font-size:1.0625rem}
+  .fuss-raster{grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  .fuss-marke img{width:250px}
+  .fuss-unten{flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- Feste Leiste am Handy ---------- */
+.leiste{display:none}
+@media (max-width:759px){
+  .leiste{position:fixed;inset:auto 0 0 0;z-index:40;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(255,253,248,.96);border-top:1px solid var(--linie);transition:transform .25s var(--weich),visibility .25s}
+  .leiste .knopf{min-height:3.25rem;font-size:1.0625rem;padding:0 .625rem}
+  .leiste.weg{transform:translateY(110%);visibility:hidden}
+}
+
+/* ---------- Ohne Bewegung ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+  .js .zeig,.js .marken li,.js .pin{opacity:1;translate:none;scale:none}
 }
